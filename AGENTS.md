@@ -86,7 +86,7 @@
 | React Native 패키지 연결과 버전 (팝업 제보 화면) | [React Native 패키지](Docs/development/react-native.md) |
 | Swift 코드 작성 규칙 | [Swift 스타일](Docs/development/swiftstyle.md) |
 | 테스트 타깃과 실행 명령 | [테스트](Docs/development/testing.md) |
-| 이슈·브랜치·커밋·PR 규칙, push 전 리뷰 hook | [Git 작업 흐름](Docs/development/gitflow.md) |
+| Git Flow 분기·병합·릴리스, 이슈·커밋·PR 규칙, push 전 리뷰 hook | [Git 작업 흐름](Docs/development/gitflow.md) |
 | TestFlight 업로드, 스토어 문구·스크린샷, 출시 준비 스킬 | [앱스토어 출시](Docs/development/app-store-release.md) |
 | 커밋·PR의 AI 작성 표기 | [AI 작성 표기 규칙](Docs/development/ai-attribution.md) |
 | 한국어 문서 윤문 | [한국어 윤문 원칙](Docs/development/korean-editing.md) · [문서 윤문 예시](Docs/development/examples/korean-editing-examples.md) |
@@ -117,7 +117,8 @@
 | API 계약, DTO, Domain entity, public protocol, DI 등록, TCA path·destination, 모듈 의존성, Tuist 설정, Info.plist·entitlements·signing을 바꾼다. | 작은 수정처럼 보여도 계획에 영향 범위를 명시하고 승인을 받는다. |
 | 기능 방향, 구현 방향, 리팩터링 방향, 버그 수정 방향을 묻는다. | 구현하지 않고 Role Prompt Workflow를 적용한다. |
 | 원인이 PopPangListKit(우리 라이브러리) 안에 있다. | 앱 코드로 우회하지 않는다. 작업을 멈추고 증상·원인·수정 방향을 설명한 뒤 "이 부분을 고쳐야 합니다. 승인하시겠습니까?"라고 묻는다. 승인하면 [PopPangListKit](Docs/architecture/poppang-listkit.md#라이브러리를-고쳐야-할-때) 절차로 라이브러리 저장소에서 고치고 PR을 만든다. |
-| 커밋 메시지나 PR 본문을 쓴다. | [Git 작업 흐름](Docs/development/gitflow.md)을 따른다. PR 제목은 이슈 제목과 같게 쓴다. AI 공동 작성자 트레일러, 생성 문구, 세션 링크를 넣지 않는다. |
+| 커밋 메시지나 PR 본문을 쓴다. | [Git 작업 흐름](Docs/development/gitflow.md)을 따른다. 일반 작업 커밋은 소문자 타입의 `type: 한글 설명`으로 쓴다(`feat`, `fix`, `refactor`, `docs`, `chore`, `ci`). PR 제목은 이슈 제목과 같게 쓰고, squash 커밋 제목은 확정한 PR 제목의 대소문자를 그대로 유지한다. squash 제목을 일반 커밋 형식으로 바꾸지 않는다. AI 공동 작성자 트레일러, 생성 문구, 세션 링크를 넣지 않는다. |
+| 브랜치를 만들거나 PR 병합 대상을 정한다. | 기본 브랜치는 `develop`이다. 일반 작업은 `develop`에서 분기해 `develop`으로 PR을 보낸다. `release/*`는 `develop`, `hotfix/*`는 `main`에서 분기해 `main`으로 PR을 보낸다. 릴리스·긴급 수정 병합 후 `main → develop` 동기화 PR을 merge commit으로 병합한다. `main`과 `develop`에는 직접 커밋하지 않는다. |
 | 한국어 문서나 PR 설명을 쓰거나 다듬는다. | [한국어 윤문 원칙](Docs/development/korean-editing.md)을 따른다. 원문의 의미·사실·보호 구간을 유지하고, `Projects/` 코드로 확인한 내용만 쓴다. |
 | push 전 리뷰 hook이 설정되어 있지 않다. | `git config core.hooksPath`가 `.githooks`가 아니고 `git config project-docs.gitHooks`가 `declined`가 아니면, 작업을 시작할 때 사용자에게 설정할지 한 번 묻는다. 승낙하면 `npx --yes --package=github:indextrown/codex-skillbook -- project-docs hooks ios-uikit --apply`를 실행한다. 거절하면 `git config project-docs.gitHooks declined`로 기록하고 다시 묻지 않는다. |
 | push했는데 hook이 `FAIL`을 냈다. | 지적된 문제를 고치고 다시 push한다. `git push --no-verify`는 사용자가 요청할 때만 쓴다. |

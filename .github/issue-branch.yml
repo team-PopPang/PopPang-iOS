@@ -1,18 +1,29 @@
 branchName: '#${issue.number}'
+defaultBranch: develop
+# 브랜치 삭제는 workflow에서 일반 작업 브랜치만 처리한다.
+autoDeleteBranch: false
 branches:
+  - label: "🔥 hotfix"
+    name: main
+    prefix: hotfix/
+    prTarget: main
   - label: "✨ feature"
+    name: develop
     prefix: feature/
   - label: "🔧 fix"
+    name: develop
     prefix: fix/
-  - label: "🔥 hotfix"
-    prefix: hotfix/
   - label: '⚙️ chore'
+    name: develop
     prefix: chore/
   - label: '🔨 refactor'
+    name: develop
     prefix: refactor/
   - label: '✅ test'
+    name: develop
     prefix: test/
   - label: '📃 docs'
+    name: develop
     prefix: docs/
 autoCloseIssue: true
 commentMessage: 'Branch ${branchName} created for issue: ${issue.title}'
