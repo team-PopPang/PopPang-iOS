@@ -23,9 +23,22 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }}  # 인증용 토큰 (권한 있는 토큰 사용)
 
-  # ✅ PR이 병합되었을 경우 자동으로 브랜치 삭제하는 작업
+  # develop에 병합된 같은 저장소의 일반 작업 브랜치만 지운다.
+  # main/develop과, 동기화가 끝나지 않은 release/hotfix는 보존한다.
   delete_merged_branch:
-    if: github.event.pull_request.merged == true  # PR이 머지된 경우에만 실행
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.base.ref == 'develop' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (
+        startsWith(github.event.pull_request.head.ref, 'feature/') ||
+        startsWith(github.event.pull_request.head.ref, 'fix/') ||
+        startsWith(github.event.pull_request.head.ref, 'chore/') ||
+        startsWith(github.event.pull_request.head.ref, 'refactor/') ||
+        startsWith(github.event.pull_request.head.ref, 'test/') ||
+        startsWith(github.event.pull_request.head.ref, 'docs/')
+      )
     runs-on: ubuntu-latest
     steps:
       - name: Delete Merged Branch  # 스텝 이름
