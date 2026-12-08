@@ -1,11 +1,11 @@
 import DSKit
-import Kingfisher
 import SwiftUI
 
 /// 팝업 사진을 원본 비율 그대로 전체 화면에 보여 준다.
 ///
 /// 상세 화면 사진은 450pt 높이에 맞춰 잘려 보인다. 세로로 긴 포스터도 위아래가 잘리지 않게
-/// 화면 안에 맞춰(`.fit`) 그리고, 좌우로 넘겨 다른 사진을 본다.
+/// 화면 안에 맞춰(`.fit`) 그리고, 좌우로 넘겨 다른 사진을 본다. 포스터의 작은 글자를 읽을 수 있게
+/// 두 손가락으로 벌리거나 두 번 탭해 확대한다(`ZoomableRemoteImage`).
 /// `selectedIndex`는 상세 화면 사진 슬라이더와 같은 값이라, 닫으면 마지막에 본 사진이 상세 화면에 남는다.
 struct PopupPhotoViewer: View {
     @Environment(\.dismiss) private var dismiss
@@ -20,15 +20,11 @@ struct PopupPhotoViewer: View {
 
             TabView(selection: $selectedIndex) {
                 ForEach(Array(imageUrlList.enumerated()), id: \.offset) { index, imageUrl in
-                    KFImage(URL(string: imageUrl))
-                        .placeholder {
-                            ProgressView()
-                                .tint(.white)
-                        }
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .tag(index)
+                    ZoomableRemoteImage(
+                        url: URL(string: imageUrl),
+                        isActive: index == selectedIndex
+                    )
+                    .tag(index)
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
