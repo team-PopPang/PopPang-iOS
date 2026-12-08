@@ -43,6 +43,8 @@ PopPang 저장소에서 구현 전에 Researcher, Planner, Reviewer 관점을 �
 6. 최종 추천 방향과 다음 단계를 요약한다.
 7. 파일 생성, 수정, 삭제 없이 응답을 마친다.
 
+Claude Code에서는 조사 범위가 여러 모듈에 걸치면 3단계를 `poppang-researcher` 서브에이전트에 맡길 수 있다. 5단계는 계획을 만든 세션이 자기 계획을 좋게 보지 않도록 `poppang-reviewer` 서브에이전트에 계획 전문을 넘겨 검토받는다. 4단계 Planner는 대화 맥락이 필요하므로 메인 세션이 한다. 기준은 [AI 작업 흐름](../../../Docs/development/ai-workflow.md#서브에이전트)에 있다.
+
 ## 출력 형식
 
 아래 형식을 사용한다.
@@ -70,4 +72,4 @@ PopPang 저장소에서 구현 전에 Researcher, Planner, Reviewer 관점을 �
 - API 계약, DTO, public protocol, DI 구조, 모듈 의존성, Tuist 설정 변경을 가볍게 제안하지 않는다.
 - `tuist generate`, `make regen`처럼 파일을 생성하거나 갱신할 수 있는 명령을 승인 없이 실행하지 않는다.
 - 구현 단계의 세부 코드 변경을 확정 사실처럼 말하지 않는다.
-- 코드 변경으로 `Docs/architecture/architecture.md`, `Docs/architecture/tca-navigation.md`, `Docs/etc/static-dynamic-linking.md`, `Docs/etc/Troubleshotting.md` 같은 기준 문서가 달라져야 하는데도 문서 영향 여부를 생략하지 않는다.
+- 코드 변경으로 `Docs/architecture/architecture.md`, `Docs/architecture/tca-navigation.md`, `Docs/architecture/modules.md` 같은 기준 문서가 달라져야 하는데도 문서 영향 여부를 생략하지 않는다.
