@@ -42,7 +42,7 @@ Claude Code는 설정으로 자동 표기를 끌 수 있다. 아래 값을 기�
 | 이 컴퓨터의 모든 프로젝트 | `~/.claude/settings.json` |
 | 이 저장소에서 나만 | `.claude/settings.local.json` |
 
-설정 파일이 이미 있으면 `permissions`, `hooks`, `env` 같은 기존 항목을 유지하고 `attribution`만 추가한다. 파일 전체를 덮어쓰지 않는다. 현재 저장소에는 `.claude/settings.json`이 없다. 팀 공통으로 둘지는 팀이 정한다.
+이 저장소의 `.claude/settings.json`에는 위 값이 들어 있어서, 이 저장소에서 Claude Code를 쓰면 따로 설정하지 않아도 자동 표기가 꺼진다. 개인 설정 파일에 같은 값을 넣을 때는 `permissions`, `hooks`, `env` 같은 기존 항목을 유지하고 `attribution`만 추가한다. 파일 전체를 덮어쓰지 않는다. 하네스 전체 구성은 [AI 작업 흐름](ai-workflow.md#하네스-구성)에 있다.
 
 설정은 자동 표기만 막는다. 에이전트가 직접 쓰는 메시지에도 이 문서의 규칙을 적용하고, 게시 전에 실제 내용을 확인한다.
 
