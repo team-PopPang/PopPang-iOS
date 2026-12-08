@@ -9,7 +9,7 @@ struct PopupSourceSection: View {
     var body: some View {
         HStack {
             Text("SNS · 홈페이지", bundle: .module)
-                .ppTextStyle(.body1)
+                .popupDetailText(.sectionTitle)
                 .foregroundStyle(PPColor.textPrimary)
             Spacer()
             PopupSourceButton(link: link)
@@ -17,7 +17,8 @@ struct PopupSourceSection: View {
     }
 }
 
-/// 인스타그램은 인스타 아이콘, X는 글자 "X", 그 밖의 웹 주소는 지구본이다. 접근성 라벨은 Android와 같다.
+/// 인스타그램은 인스타 아이콘, X는 글자 "X", 그 밖의 웹 주소는 집 모양 홈페이지 아이콘이다.
+/// Figma 시안의 지구본 버튼은 쓰지 않는다. 접근성 라벨은 Android와 같다.
 struct PopupSourceButton: View {
     @Environment(\.openURL) private var openURL
 
@@ -46,15 +47,13 @@ struct PopupSourceButton: View {
     private var icon: some View {
         switch link {
         case .instagram:
-            DSKitResource.image("insta")
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(width: Self.iconSize, height: Self.iconSize)
+            PopupDetailIcon.instagram.image(size: Self.iconSize)
         case .x:
             Text(verbatim: "X")
                 .ppTextStyle(.title1, weight: .medium)
         case .website:
-            Image(systemName: "globe")
+            DSKitResource.image("homepage")
+                .renderingMode(.template)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .frame(width: Self.iconSize, height: Self.iconSize)

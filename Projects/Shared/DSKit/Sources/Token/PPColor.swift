@@ -8,6 +8,8 @@ public enum PPColor {
     public static let brand = Color.mainOrange
     /// 브랜드 색을 옅게 깐 배경
     public static let brandSubtle = Color.subOrange2
+    /// 브랜드 색보다 진한 주황. 피그마 "팝업 상세 v2 (개선안)"(2432:8829)의 공유 버튼과 방문 정보 아이콘이 쓰는 `#E8590C`다.
+    public static let brandStrong = Color(hex: "#E8590C")
 
     /// 본문 글자
     public static let textPrimary = Color.mainBlack

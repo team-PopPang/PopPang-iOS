@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import Domain
 import Foundation
+import NMapsMap
 import PopupDetailFeatureV2
 import SwiftUI
 
@@ -9,10 +10,21 @@ import SwiftUI
 ///
 /// 실제 앱처럼 `NavigationStack`에서 상세를 push로 연다. 그래야 상세의 뒤로 가기 버튼(툴바)이 보인다.
 /// 실행하면 상세가 바로 열린 상태로 시작하고, 뒤로 가면 시작 화면에서 다시 열 수 있다.
-/// 카드 선택 · 더보기는 상세가 delegate로 알리고 상위 스택(`MainTabFeature`)이 화면을 쌓는다. 이 데모에는 그 스택이 없어서
-/// 카드와 더보기를 눌러도 화면이 바뀌지 않는다. 카드 이동은 앱에서 확인한다.
+/// 카드 선택 · 더보기는 상세가 delegate로 알리고, 앱에서는 탭 공통 스택(`MainTabFeature`)이 화면을 쌓는다.
+/// 데모는 같은 delegate를 받는 작은 스택(`PopupDetailDemoFeature`)으로 더보기 목록과 카드 상세를 쌓는다.
+/// 가짜 client는 데모 전체가 하나를 함께 써서, `-demoDetail failed`는 처음 연 상세의 첫 요청만 실패한다.
 @main
 struct PopupDetailFeatureV2DemoApp: App {
+    /// 앱(`AppSDKInitializer`)처럼 지도 키를 먼저 넣어야 지도 미리보기가 그려진다.
+    /// Secrets.xcconfig가 없어 값이 비거나 치환되지 않았으면 넣지 않고, 지도 상자는 격자만 보인다.
+    init() {
+        if let clientID = Bundle.main.object(forInfoDictionaryKey: "NMFClientID") as? String,
+           clientID.isEmpty == false,
+           clientID.hasPrefix("$(") == false {
+            NMFAuthManager.shared().ncpKeyId = clientID
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
             PopupDetailDemoRootView()
@@ -20,51 +32,89 @@ struct PopupDetailFeatureV2DemoApp: App {
     }
 }
 
-/// 데모 화면 이동 경로
-private enum PopupDetailDemoRoute: Hashable {
-    case detail(popupUuid: String)
+/// 데모 화면 스택. 앱의 탭 공통 스택(`MainTabFeature`)처럼 상세와 더보기 목록의 delegate를 받아 화면을 쌓는다.
+@Reducer
+struct PopupDetailDemoFeature {
+    @Reducer
+    enum Path {
+        case detail(PopupDetailFeature)
+        case collection(PopupCollectionFeature)
+    }
+
+    @ObservableState
+    struct State {
+        /// 실행하면 데모 상세가 바로 열린 상태로 시작한다.
+        var path = StackState<Path.State>([.detail(.init(popupUuid: PopupDetail.popupDetailDemo.popupUuid))])
+    }
+
+    enum Action {
+        case openDetailTapped
+        case path(StackActionOf<Path>)
+    }
+
+    var body: some ReducerOf<Self> {
+        Reduce { state, action in
+            switch action {
+            case .openDetailTapped:
+                state.path.append(.detail(.init(popupUuid: PopupDetail.popupDetailDemo.popupUuid)))
+                return .none
+
+            case let .path(.element(_, action: .detail(.delegate(.moreTapped(kind, popups))))):
+                state.path.append(.collection(.init(kind: kind, popups: popups)))
+                return .none
+
+            case let .path(.element(_, action: .detail(.delegate(.popupSelected(popupUuid))))),
+                 let .path(.element(_, action: .collection(.delegate(.popupSelected(popupUuid))))):
+                state.path.append(.detail(.init(popupUuid: popupUuid)))
+                return .none
+
+            case let .path(.element(id, action: .detail(.delegate(.deactivated)))):
+                state.path.pop(from: id)
+                return .none
+
+            case .path:
+                return .none
+            }
+        }
+        .forEach(\.path, action: \.path)
+    }
 }
 
 private struct PopupDetailDemoRootView: View {
-    @State private var path: [PopupDetailDemoRoute] = [.detail(popupUuid: PopupDetail.popupDetailDemo.popupUuid)]
-    /// 실행 인자는 처음에 한 번만 읽는다.
-    private let mode = DemoDetailMode.fromLaunchArguments()
+    /// 실행 인자는 처음에 한 번만 읽고, 가짜 client는 데모 전체가 하나를 함께 쓴다.
+    @State private var store = Store(initialState: PopupDetailDemoFeature.State()) {
+        PopupDetailDemoFeature()
+    } withDependencies: {
+        $0.popupDetailClient = .demo(mode: DemoDetailMode.fromLaunchArguments())
+    }
 
     var body: some View {
-        NavigationStack(path: $path) {
+        PopupDetailDemoStackView(store: store)
+    }
+}
+
+private struct PopupDetailDemoStackView: View {
+    @Bindable var store: StoreOf<PopupDetailDemoFeature>
+
+    var body: some View {
+        NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
             Button("팝업 상세 열기") {
-                path.append(.detail(popupUuid: PopupDetail.popupDetailDemo.popupUuid))
+                store.send(.openDetailTapped)
             }
             .navigationTitle("PopupDetail 데모")
-            .navigationDestination(for: PopupDetailDemoRoute.self) { route in
-                switch route {
-                case .detail(let popupUuid):
-                    PopupDetailDemoScreen(popupUuid: popupUuid, mode: mode)
-                }
+        } destination: { store in
+            switch store.case {
+            case .detail(let store):
+                PopupDetailFeatureView(store: store)
+            case .collection(let store):
+                PopupCollectionFeatureView(store: store)
             }
         }
     }
 }
 
-/// 상세 하나. Store와 가짜 client를 `@State`로 한 번만 만들어, 상위 화면이 다시 그려져도 상세 상태가 유지된다.
-private struct PopupDetailDemoScreen: View {
-    @State private var store: StoreOf<PopupDetailFeature>
-
-    init(popupUuid: String, mode: DemoDetailMode) {
-        _store = State(initialValue: Store(initialState: PopupDetailFeature.State(popupUuid: popupUuid)) {
-            PopupDetailFeature()
-        } withDependencies: {
-            $0.popupDetailClient = .demo(mode: mode)
-        })
-    }
-
-    var body: some View {
-        PopupDetailFeatureView(store: store)
-    }
-}
-
 private extension PopupDetailClient {
-    /// 데모용 가짜 client. 상세를 열 때마다 하나씩 만들어 실패 모드가 그 화면의 첫 요청부터 적용된다.
+    /// 데모용 가짜 client. 데모 전체가 하나를 함께 쓰므로 실패 모드는 처음 연 상세의 첫 요청에만 적용된다.
     static func demo(mode: DemoDetailMode) -> Self {
         let attempts = DemoAttemptCounter()
         return PopupDetailClient(
@@ -82,10 +132,10 @@ private extension PopupDetailClient {
             },
             increaseViewCount: { _ in },
             getRelatedPopupList: { _ in
-                [.relatedPopupDetailDemo, .nearbyPopupDetailDemo]
+                Popup.relatedPopupDetailDemoList
             },
             getNearbyPopupList: { _ in
-                [.nearbyPopupDetailDemo, .relatedPopupDetailDemo]
+                Popup.nearbyPopupDetailDemoList
             },
             addFavorite: { _ in },
             removeFavorite: { _ in },
@@ -172,55 +222,58 @@ private extension PopupDetail {
 }
 
 private extension Popup {
-    static let relatedPopupDetailDemo = Popup(
-        popupUuid: "related-popup-detail-demo",
-        name: "여의도 디저트 팝업",
-        startDate: .popupDetailDemoDate(year: 2026, month: 8, day: 1),
-        endDate: .popupDetailDemoDate(year: 2026, month: 8, day: 7),
-        openTime: "10:30",
-        closeTime: "20:00",
-        address: "서울 영등포구 여의도동",
-        roadAddress: "서울 영등포구 여의대로 108",
-        region: "서울",
-        latitude: 37.5259,
-        longitude: 126.9284,
-        instaPostId: nil,
-        instaPostUrl: nil,
-        captionSummary: "팝업 상세 화면의 추천 카드 확인을 위한 데모입니다.",
-        imageUrlList: [
-            "https://poppang.co.kr/images/20251021-165057_18386722330126645/LH_메이커스_스튜디오_팝업스토어_소문내기_이벤트_1.jpg",
-        ],
-        mediaType: .image,
-        favoriteCount: 18,
-        viewCount: 96,
-        isFavorited: true,
-        recommendList: ["디저트"]
-    )
+    /// "이런 팝업은 어때요?" 카드. 가로로 넘기는 모습을 볼 수 있게 5개를 둔다.
+    static let relatedPopupDetailDemoList: [Popup] = [
+        demoCard(id: "related-1", name: "여의도 디저트 팝업", category: "디저트", from: (8, 1), to: (8, 7), imageIndex: 1),
+        demoCard(id: "related-2", name: "성수 향수 공방 팝업", category: "뷰티", from: (8, 5), to: (8, 18), imageIndex: 2),
+        demoCard(id: "related-3", name: "한남 빈티지 마켓", category: "패션", from: (8, 9), to: (8, 24), imageIndex: 1),
+        demoCard(id: "related-4", name: "잠실 캐릭터 굿즈 팝업", category: "캐릭터", from: (8, 12), to: (8, 31), imageIndex: 2),
+        demoCard(id: "related-5", name: "을지로 사진관 팝업", category: "라이프", from: (8, 15), to: (9, 6), imageIndex: 1),
+    ]
 
-    static let nearbyPopupDetailDemo = Popup(
-        popupUuid: "nearby-popup-detail-demo",
-        name: "여의도 한강 굿즈 팝업",
-        startDate: .popupDetailDemoDate(year: 2026, month: 8, day: 3),
-        endDate: .popupDetailDemoDate(year: 2026, month: 8, day: 20),
-        openTime: "11:00",
-        closeTime: "21:00",
-        address: "서울 영등포구 여의도동",
-        roadAddress: "서울 영등포구 여의동로 330",
-        region: "서울",
-        latitude: 37.5284,
-        longitude: 126.9327,
-        instaPostId: nil,
-        instaPostUrl: nil,
-        captionSummary: "팝업 상세 화면의 근처 팝업 카드 확인을 위한 데모입니다.",
-        imageUrlList: [
-            "https://poppang.co.kr/images/20251021-165057_18386722330126645/LH_메이커스_스튜디오_팝업스토어_소문내기_이벤트_2.jpg",
-        ],
-        mediaType: .image,
-        favoriteCount: 7,
-        viewCount: 31,
-        isFavorited: false,
-        recommendList: ["굿즈"]
-    )
+    /// "이 근처 다른 팝업" 카드. 5개를 둔다.
+    static let nearbyPopupDetailDemoList: [Popup] = [
+        demoCard(id: "nearby-1", name: "여의도 한강 굿즈 팝업", category: "굿즈", from: (8, 3), to: (8, 20), imageIndex: 2),
+        demoCard(id: "nearby-2", name: "IFC 베이커리 페어", category: "푸드", from: (8, 6), to: (8, 16), imageIndex: 1),
+        demoCard(id: "nearby-3", name: "여의도 북 큐레이션", category: "라이프", from: (8, 10), to: (8, 28), imageIndex: 2),
+        demoCard(id: "nearby-4", name: "더현대 키링 팝업", category: "굿즈", from: (8, 14), to: (8, 30), imageIndex: 1),
+        demoCard(id: "nearby-5", name: "여의나루 플리마켓", category: "패션", from: (8, 20), to: (9, 3), imageIndex: 2),
+    ]
+
+    /// 카드에 보이는 값(포스터, 카테고리, 이름, 기간)만 바꾼 데모 팝업. 포스터는 데모 상세 사진 2장을 번갈아 쓴다.
+    static func demoCard(
+        id: String,
+        name: String,
+        category: String,
+        from start: (month: Int, day: Int),
+        to end: (month: Int, day: Int),
+        imageIndex: Int
+    ) -> Popup {
+        Popup(
+            popupUuid: "\(id)-popup-detail-demo",
+            name: name,
+            startDate: .popupDetailDemoDate(year: 2026, month: start.month, day: start.day),
+            endDate: .popupDetailDemoDate(year: 2026, month: end.month, day: end.day),
+            openTime: "11:00",
+            closeTime: "20:00",
+            address: "서울 영등포구 여의도동",
+            roadAddress: "서울 영등포구 여의대로 108",
+            region: "서울",
+            latitude: 37.5259,
+            longitude: 126.9284,
+            instaPostId: nil,
+            instaPostUrl: nil,
+            captionSummary: "팝업 상세 화면의 카드 확인을 위한 데모입니다.",
+            imageUrlList: [
+                "https://poppang.co.kr/images/20251021-165057_18386722330126645/LH_메이커스_스튜디오_팝업스토어_소문내기_이벤트_\(imageIndex).jpg",
+            ],
+            mediaType: .image,
+            favoriteCount: 0,
+            viewCount: 0,
+            isFavorited: false,
+            recommendList: [category]
+        )
+    }
 }
 
 private extension Date {

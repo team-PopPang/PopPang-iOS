@@ -8,14 +8,14 @@ struct PopupIntroSection: View {
 
     var body: some View {
         if Self.isVisible(detail) {
-            VStack(alignment: .leading, spacing: PPSpacing.s12) {
+            VStack(alignment: .leading, spacing: PPSpacing.s15) {
                 Text("팝업 소개", bundle: .module)
-                    .ppTextStyle(.body1)
+                    .popupDetailText(.sectionTitle)
                     .foregroundStyle(PPColor.textPrimary)
 
                 if detail.captionSummary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false {
                     Text(detail.captionSummary)
-                        .ppTextStyle(.body1, weight: .regular)
+                        .popupDetailText(.body)
                         .foregroundStyle(PPColor.textPrimary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -35,24 +35,26 @@ struct PopupIntroSection: View {
 }
 
 /// "이런 분께 추천해요" 테두리 카드. 문구 형식을 아직 몰라서 받은 그대로 한 덩어리로 보여 주고 줄바꿈만 살린다 (D-13).
+/// 제목은 작은 회색 글자, 항목은 진한 글자다 (Figma 2432:8902).
 struct PopupRecommendedAudienceCard: View {
     let text: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: PPSpacing.s8) {
             Text("이런 분께 추천해요", bundle: .module)
-                .ppTextStyle(.body2)
-                .foregroundStyle(PPColor.textPrimary)
-            Text(text)
-                .ppTextStyle(.body3)
+                .popupDetailText(.recommendTitle)
                 .foregroundStyle(PPColor.textSecondary)
+            Text(text)
+                .popupDetailText(.recommendItem)
+                .foregroundStyle(PPColor.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(PPSpacing.s15)
+        .padding(.vertical, PPSpacing.s15)
+        .padding(.horizontal, PPSpacing.s20)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(
-            RoundedRectangle(cornerRadius: PPRadius.medium)
-                .stroke(PPColor.border, lineWidth: 1)
+            RoundedRectangle(cornerRadius: PPRadius.large)
+                .stroke(PPColor.divider, lineWidth: 1)
         )
     }
 }

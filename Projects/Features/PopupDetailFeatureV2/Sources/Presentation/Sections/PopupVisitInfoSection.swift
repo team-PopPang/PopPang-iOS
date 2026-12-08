@@ -8,14 +8,14 @@ struct PopupTitleSection: View {
     let detail: PopupDetail
 
     var body: some View {
-        VStack(alignment: .leading, spacing: PPSpacing.s8) {
+        VStack(alignment: .leading, spacing: PPSpacing.s12) {
             // 디자인과 카드처럼 첫 카테고리 하나만 보여 준다 (Q4).
             if let category = detail.recommendList.first {
                 PopupCategoryTag(text: category)
             }
 
             Text(detail.name)
-                .ppTextStyle(.title2)
+                .popupDetailText(.title)
                 .foregroundStyle(PPColor.textPrimary)
                 .lineLimit(2)
         }
@@ -31,13 +31,21 @@ struct PopupVisitInfoSection: View {
     /// 주소를 복사했을 때. 화면이 "복사되었습니다."를 보여 준다.
     let onCopyAddress: () -> Void
 
-    private static let iconSize: CGFloat = 18
+    /// 정보 줄 아이콘 크기와, 아이콘을 담는 칸 크기. 칸이 줄 높이(36)를 정한다 (Figma 2432:8861).
+    private static let iconSize: CGFloat = 20
+    private static let iconBoxSize: CGFloat = 36
+    private static let copyIconSize: CGFloat = 16
+    private static let copyButtonSize: CGFloat = 34
+    private static let directionsIconSize: CGFloat = 18
+    private static let directionsHeight: CGFloat = 46
 
     var body: some View {
-        VStack(alignment: .leading, spacing: PPSpacing.s12) {
-            addressRow
-            periodRow
-            openingHoursRow
+        VStack(alignment: .leading, spacing: PPSpacing.s15) {
+            VStack(alignment: .leading, spacing: PPSpacing.s4) {
+                addressRow
+                periodRow
+                openingHoursRow
+            }
             mapPreview
             directionsButton
         }
@@ -52,15 +60,15 @@ struct PopupVisitInfoSection: View {
         let lines = Self.addressLines(address: detail.address, roadAddress: detail.roadAddress)
         if let primary = lines.primary {
             HStack(alignment: .top, spacing: PPSpacing.s10) {
-                infoIcon("mappin.and.ellipse", label: Text("운영 장소", bundle: .module))
+                infoIcon(.pin, label: Text("운영 장소", bundle: .module))
 
-                VStack(alignment: .leading, spacing: PPSpacing.s4) {
+                VStack(alignment: .leading, spacing: PPSpacing.s4 / 2) {
                     Text(primary)
-                        .ppTextStyle(.body1, weight: .regular)
+                        .popupDetailText(.infoPrimary)
                         .foregroundStyle(PPColor.textPrimary)
                     if let secondary = lines.secondary {
                         Text(secondary)
-                            .ppTextStyle(.body3)
+                            .popupDetailText(.infoSecondary)
                             .foregroundStyle(PPColor.textSecondary)
                     }
                 }
@@ -70,11 +78,14 @@ struct PopupVisitInfoSection: View {
                     UIPasteboard.general.string = detail.roadAddress
                     onCopyAddress()
                 } label: {
-                    DSKitResource.image("copy")
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .foregroundStyle(PPColor.textTertiary)
-                        .frame(width: Self.iconSize, height: Self.iconSize)
+                    PopupDetailIcon.copy.image(size: Self.copyIconSize)
+                        .foregroundStyle(PPColor.textPrimary)
+                        .frame(width: Self.copyButtonSize, height: Self.copyButtonSize)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: PPRadius.medium)
+                                .stroke(PPColor.border, lineWidth: 1)
+                        )
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(PressableButtonStyle())
                 .accessibilityLabel(Text("주소 복사", bundle: .module))
@@ -95,22 +106,24 @@ struct PopupVisitInfoSection: View {
 
     private var periodRow: some View {
         HStack(spacing: PPSpacing.s10) {
-            infoIcon("calendar", label: Text("운영 날짜", bundle: .module))
+            infoIcon(.calendar, label: Text("운영 날짜", bundle: .module))
             Text(PopupDetailFormat.period(start: detail.startDate, end: detail.endDate))
-                .ppTextStyle(.body1, weight: .regular)
+                .popupDetailText(.infoPrimary)
                 .foregroundStyle(PPColor.textPrimary)
         }
     }
 
-    /// 시작 · 종료 시각이 둘 다 있을 때만 그린다. 배지는 서울 시각으로 매 분 다시 판정한다 (D-4).
+    /// 시작 · 종료 시각이 둘 다 있을 때만 그린다. 배지는 줄 오른쪽 끝에 두고, 서울 시각으로 매 분 다시 판정한다 (D-4).
     @ViewBuilder
     private var openingHoursRow: some View {
         if let hours = PopupDetailFormat.openingHours(open: detail.openTime, close: detail.closeTime) {
             HStack(spacing: PPSpacing.s10) {
-                infoIcon("clock", label: Text("운영 시간", bundle: .module))
+                infoIcon(.clock, label: Text("운영 시간", bundle: .module))
                 Text(verbatim: hours)
-                    .ppTextStyle(.body1, weight: .regular)
+                    .popupDetailText(.infoPrimary)
                     .foregroundStyle(PPColor.textPrimary)
+
+                Spacer(minLength: 0)
 
                 TimelineView(.everyMinute) { context in
                     if PopupOpenStatus.isOpen(
@@ -123,8 +136,6 @@ struct PopupVisitInfoSection: View {
                         PopupOpenBadge()
                     }
                 }
-
-                Spacer(minLength: 0)
             }
         }
     }
@@ -156,10 +167,8 @@ struct PopupVisitInfoSection: View {
                 openNaverMap(link)
             } label: {
                 HStack(spacing: PPSpacing.s5) {
-                    Image(systemName: "location")
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: Self.iconSize, height: Self.iconSize)
+                    PopupDetailIcon.navigation.image(size: Self.directionsIconSize)
+                        .accessibilityHidden(true)
                     Group {
                         switch link {
                         case .route:
@@ -168,10 +177,10 @@ struct PopupVisitInfoSection: View {
                             Text("지도 앱에서 주소 검색", bundle: .module)
                         }
                     }
-                    .ppTextStyle(.body1, weight: .bold)
+                    .popupDetailText(.directions)
                 }
                 .foregroundStyle(PPColor.textPrimary)
-                .frame(maxWidth: .infinity, minHeight: 46)
+                .frame(maxWidth: .infinity, minHeight: Self.directionsHeight)
                 .overlay(
                     RoundedRectangle(cornerRadius: PPRadius.medium)
                         .stroke(PPColor.border, lineWidth: 1)
@@ -194,12 +203,11 @@ struct PopupVisitInfoSection: View {
         openURL(link.url)
     }
 
-    private func infoIcon(_ systemName: String, label: Text) -> some View {
-        Image(systemName: systemName)
-            .resizable()
-            .aspectRatio(contentMode: .fit)
-            .frame(width: Self.iconSize, height: Self.iconSize)
-            .foregroundStyle(PPColor.brand)
+    /// 진한 주황 선 아이콘(시안 색). 칸(36) 가운데에 두어 글자 첫 줄과 높이를 맞춘다.
+    private func infoIcon(_ icon: PopupDetailIcon, label: Text) -> some View {
+        icon.image(size: Self.iconSize)
+            .foregroundStyle(PPColor.brandStrong)
+            .frame(width: Self.iconBoxSize, height: Self.iconBoxSize)
             .accessibilityLabel(label)
     }
 }
@@ -208,7 +216,7 @@ struct PopupVisitInfoSection: View {
 struct PopupOpenBadge: View {
     var body: some View {
         Text("운영 중", bundle: .module)
-            .ppTextStyle(.caption1, weight: .bold)
+            .popupDetailText(.openBadge)
             .foregroundStyle(PPColor.success)
             .padding(.vertical, PPSpacing.s4 / 2)
             .padding(.horizontal, PPSpacing.s5)

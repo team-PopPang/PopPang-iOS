@@ -3,7 +3,8 @@ import DSKit
 import Kingfisher
 import SwiftUI
 
-/// 비슷한 팝업 · 근처 팝업 · 더보기 목록이 함께 쓰는 카드. 포스터, 카테고리 칩(첫 값), 이름 한 줄, "MM.dd ~ MM.dd"를 보여 준다.
+/// 비슷한 팝업 · 근처 팝업 · 더보기 목록이 함께 쓰는 카드. 포스터, 회색 카테고리 칩(첫 값), 이름 한 줄, "MM.dd ~ MM.dd"를 보여 준다.
+/// 모양은 Figma 상세 시안의 `PopupCard/Poster`(2432:8930)를 따른다.
 struct PopupPosterCard: View {
     let popup: Popup
     /// 가로 목록에서는 고정 너비, 2열 목록에서는 `nil`로 칸을 채운다.
@@ -15,7 +16,7 @@ struct PopupPosterCard: View {
     static let posterAspectRatio: CGFloat = 3 / 4
 
     var body: some View {
-        VStack(alignment: .leading, spacing: PPSpacing.s5) {
+        VStack(alignment: .leading, spacing: 0) {
             Color.clear
                 .aspectRatio(Self.posterAspectRatio, contentMode: .fit)
                 .overlay {
@@ -25,21 +26,28 @@ struct PopupPosterCard: View {
                         .aspectRatio(contentMode: .fill)
                 }
                 .clipShape(RoundedRectangle(cornerRadius: PPRadius.medium))
+                .overlay(
+                    // 밝은 포스터도 배경과 구분되게 아주 옅은 테두리를 두른다.
+                    RoundedRectangle(cornerRadius: PPRadius.medium)
+                        .stroke(PPColor.textStrong.opacity(0.04), lineWidth: 1)
+                )
 
             if let category = popup.recommendList.first {
-                PopupCategoryTag(text: category)
-                    .padding(.top, PPSpacing.s5)
+                PopupCardCategoryChip(text: category)
+                    .padding(.top, PPSpacing.s12)
             }
 
             Text(popup.name)
-                .ppTextStyle(.body3, weight: .medium)
+                .popupDetailText(.cardName)
                 .foregroundStyle(PPColor.textPrimary)
                 .lineLimit(1)
+                .padding(.top, popup.recommendList.isEmpty ? PPSpacing.s12 : PPSpacing.s10)
 
             Text(PopupDetailFormat.cardPeriod(start: popup.startDate, end: popup.endDate))
-                .ppTextStyle(.caption1)
+                .popupDetailText(.cardPeriod)
                 .foregroundStyle(PPColor.textSecondary)
                 .lineLimit(1)
+                .padding(.top, PPSpacing.s4)
         }
         .frame(width: width, alignment: .leading)
         .frame(maxWidth: width == nil ? .infinity : nil, alignment: .leading)
@@ -47,8 +55,26 @@ struct PopupPosterCard: View {
     }
 }
 
+/// 카드의 회색 카테고리 칩. 상세 제목 위의 주황 칩(`PopupCategoryTag`)과 구분한다.
+private struct PopupCardCategoryChip: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .popupDetailText(.cardChip)
+            .foregroundStyle(PPColor.textSecondary)
+            .lineLimit(1)
+            .padding(.vertical, PPSpacing.s4)
+            .padding(.horizontal, PPSpacing.s8)
+            .background(
+                RoundedRectangle(cornerRadius: PPRadius.small)
+                    .fill(PPColor.divider)
+            )
+    }
+}
+
 #Preview {
-    HStack(alignment: .top, spacing: PPSpacing.s10) {
+    HStack(alignment: .top, spacing: PPSpacing.s12) {
         PopupPosterCard(popup: .popupMock)
         PopupPosterCard(popup: .popupMock2)
     }

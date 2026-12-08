@@ -3,7 +3,7 @@ import DSKit
 import SwiftUI
 
 /// 상세 아래 카드 목록 섹션. 제목, "더보기", 가로 카드 목록이다. 목록이 비면 그리지 않는다 (R12, R13).
-/// 가로 목록은 화면 끝까지 닿고, 제목과 첫 카드만 화면 좌우 여백만큼 들여 쓴다.
+/// 가로 목록은 화면 끝까지 닿고, 제목과 첫 카드만 화면 좌우 여백만큼 들여 쓴다. "더보기"는 회색 글자와 › 아이콘이다.
 struct PopupCardListSection: View {
     let kind: PopupCollectionKind
     let popups: [Popup]
@@ -12,23 +12,28 @@ struct PopupCardListSection: View {
 
     var body: some View {
         if popups.isEmpty == false {
-            VStack(alignment: .leading, spacing: PPSpacing.s15) {
+            VStack(alignment: .leading, spacing: PPSpacing.s20) {
                 HStack {
                     Text(kind.title)
-                        .ppTextStyle(.body1)
+                        .popupDetailText(.sectionTitle)
                         .foregroundStyle(PPColor.textPrimary)
                     Spacer()
                     Button(action: onMore) {
-                        Text("더보기", bundle: .module)
-                            .ppTextStyle(.body4)
-                            .foregroundStyle(PPColor.textSecondary)
+                        HStack(spacing: PPSpacing.s4 / 2) {
+                            Text("더보기", bundle: .module)
+                                .popupDetailText(.more)
+                            PopupDetailIcon.chevronRight.image(size: Self.moreIconSize)
+                                .accessibilityHidden(true)
+                        }
+                        .foregroundStyle(PPColor.textSecondary)
+                        .contentShape(Rectangle())
                     }
                     .buttonStyle(PressableButtonStyle())
                 }
-                .padding(.horizontal, PPSpacing.screenHorizontal)
+                .padding(.horizontal, PopupDetailLayout.horizontalPadding)
 
                 ScrollView(.horizontal, showsIndicators: false) {
-                    LazyHStack(alignment: .top, spacing: PPSpacing.s10) {
+                    LazyHStack(alignment: .top, spacing: PPSpacing.s12) {
                         // 같은 팝업이 두 번 와도 화면이 깨지지 않게 순서로 구분한다.
                         ForEach(Array(popups.enumerated()), id: \.offset) { _, popup in
                             Button {
@@ -40,10 +45,13 @@ struct PopupCardListSection: View {
                         }
                     }
                 }
-                .contentMargins(.horizontal, PPSpacing.screenHorizontal, for: .scrollContent)
+                .contentMargins(.horizontal, PopupDetailLayout.horizontalPadding, for: .scrollContent)
             }
         }
     }
+
+    /// "더보기" 옆 › 아이콘 크기
+    private static let moreIconSize: CGFloat = 16
 }
 
 extension PopupCollectionKind {

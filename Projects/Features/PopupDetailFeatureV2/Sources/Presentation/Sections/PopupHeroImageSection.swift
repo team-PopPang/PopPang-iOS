@@ -5,6 +5,7 @@ import SwiftUI
 
 /// 대표 이미지. 사진을 옆으로 넘기고, 왼쪽 아래에 조회수, 오른쪽 아래에 사진 번호, 관리자에게는 오른쪽 위에 비활성화 버튼을 보여 준다.
 /// 위로 당기면 이미지가 늘어난다. 기본 페이지 점은 사진 번호와 겹치는 정보라 숨긴다 (D-9, D-10).
+/// 높이와 배지 모양은 Figma 상세 시안(2432:8829)을 따른다.
 struct PopupHeroImageSection: View {
     let detail: PopupDetail
     let isAdmin: Bool
@@ -14,7 +15,9 @@ struct PopupHeroImageSection: View {
 
     @State private var selectedIndex = 0
 
-    static let height: CGFloat = 450
+    static let height: CGFloat = 340
+    /// 조회수 · 사진 번호 배지 배경. 사진 위에서도 흰 글자가 읽히게 어둡게 깐다.
+    private static let badgeBackground = PPColor.textPrimary.opacity(0.85)
 
     var body: some View {
         GeometryReader { geo in
@@ -41,8 +44,8 @@ struct PopupHeroImageSection: View {
                     Spacer()
                     photoNumber
                 }
-                .padding(.horizontal, PPSpacing.s20)
-                .padding(.bottom, PPSpacing.s20)
+                .padding(.horizontal, PPSpacing.s15)
+                .padding(.bottom, PPSpacing.s15)
                 .offset(y: -pull)
             }
             .frame(width: geo.size.width, height: Self.height, alignment: .top)
@@ -62,15 +65,20 @@ struct PopupHeroImageSection: View {
     }
 
     private var viewCountBadge: some View {
-        Text("\(detail.viewCount)명이 봤어요", bundle: .module)
-            .ppTextStyle(.body4)
-            .foregroundStyle(PPColor.textPrimary)
-            .padding(.vertical, PPSpacing.s5)
-            .padding(.horizontal, PPSpacing.s20)
-            .background(PPColor.background.opacity(0.8))
-            .clipShape(Capsule())
-            .applyShadow(color: PPColor.textStrong, alpha: 0.05, x: 0, y: 4, blur: 4)
+        HStack(spacing: PPSpacing.s5) {
+            PopupDetailIcon.eye.image(size: Self.badgeIconSize)
+                .accessibilityHidden(true)
+            Text("\(detail.viewCount)명이 봤어요", bundle: .module)
+                .popupDetailText(.badge)
+        }
+        .foregroundStyle(PPColor.background)
+        .padding(.vertical, PPSpacing.s8)
+        .padding(.leading, PPSpacing.s12)
+        .padding(.trailing, PPSpacing.s15)
+        .background(Capsule().fill(Self.badgeBackground))
     }
+
+    private static let badgeIconSize: CGFloat = 16
 
     /// 사진이 1장 이상이면 "현재 / 전체"를 보여 준다. 1장이어도 "1 / 1"이다.
     @ViewBuilder
@@ -78,12 +86,11 @@ struct PopupHeroImageSection: View {
         let count = detail.imageUrlList.count
         if count > 0 {
             Text(verbatim: "\(min(selectedIndex, count - 1) + 1) / \(count)")
-                .ppTextStyle(.body4)
+                .popupDetailText(.badge)
                 .foregroundStyle(PPColor.background)
-                .padding(.vertical, PPSpacing.s5)
-                .padding(.horizontal, PPSpacing.s10)
-                .background(PPColor.textStrong.opacity(0.5))
-                .clipShape(Capsule())
+                .padding(.vertical, PPSpacing.s8)
+                .padding(.horizontal, PPSpacing.s12)
+                .background(Capsule().fill(Self.badgeBackground))
                 .accessibilityLabel(Text("사진 \(min(selectedIndex, count - 1) + 1) / \(count)", bundle: .module))
         }
     }

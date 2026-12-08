@@ -109,7 +109,7 @@ public struct PopupDetailFeatureView: View {
                         )
 
                         PopupTitleSection(detail: detail)
-                            .padding(.horizontal, PPSpacing.screenHorizontal)
+                            .padding(.horizontal, PopupDetailLayout.horizontalPadding)
                             .padding(.vertical, PPSpacing.s20)
 
                         PopupDetailDivider()
@@ -117,21 +117,23 @@ public struct PopupDetailFeatureView: View {
                         PopupVisitInfoSection(detail: detail) {
                             withAnimation { showingCopyToast = true }
                         }
-                        .padding(.horizontal, PPSpacing.screenHorizontal)
-                        .padding(.vertical, PPSpacing.s20)
+                        .padding(.horizontal, PopupDetailLayout.horizontalPadding)
+                        .padding(.top, PPSpacing.s12)
+                        .padding(.bottom, PPSpacing.s24)
 
                         if PopupIntroSection.isVisible(detail) {
                             PopupDetailSectionBand()
                             PopupIntroSection(detail: detail)
-                                .padding(.horizontal, PPSpacing.screenHorizontal)
+                                .padding(.horizontal, PopupDetailLayout.horizontalPadding)
                                 .padding(.vertical, PPSpacing.s24)
                         }
 
                         if let sourceLink = detail.sourceLink {
                             PopupDetailSectionBand()
                             PopupSourceSection(link: sourceLink)
-                                .padding(.horizontal, PPSpacing.screenHorizontal)
-                                .padding(.vertical, PPSpacing.s20)
+                                .padding(.horizontal, PopupDetailLayout.horizontalPadding)
+                                .padding(.top, PPSpacing.s15)
+                                .padding(.bottom, PPSpacing.s24)
                         }
 
                         cardLists
@@ -163,13 +165,13 @@ public struct PopupDetailFeatureView: View {
         .background(PPColor.background)
     }
 
-    /// 비슷한 팝업과 근처 팝업. 하나라도 있으면 그 위에 구분 띠를 하나 둔다 (R12, R13).
+    /// 비슷한 팝업과 근처 팝업. 하나라도 있으면 그 위에 구분 띠를 하나 두고, 두 섹션 사이에는 띠 없이 여백만 둔다 (R12, R13).
     @ViewBuilder
     private var cardLists: some View {
         if store.relatedPopupList.isEmpty == false || store.nearbyPopupList.isEmpty == false {
             PopupDetailSectionBand()
 
-            VStack(alignment: .leading, spacing: PPSpacing.s24 + PPSpacing.s10) {
+            VStack(alignment: .leading, spacing: PPSpacing.s24 * 2) {
                 PopupCardListSection(
                     kind: .related,
                     popups: store.relatedPopupList,
@@ -189,7 +191,7 @@ public struct PopupDetailFeatureView: View {
     }
 
     /// 하단 공유 · 찜 막대에 가리지 않게 스크롤 끝에 남기는 높이
-    private static let bottomBarReservedHeight: CGFloat = 80
+    private static let bottomBarReservedHeight: CGFloat = PopupDetailBottomBar.height
 
     /// 없는 팝업일 때 (스펙 D-8). 서버 오류·네트워크 실패는 로딩을 보여 주며 계속 다시 요청한다 (D-10).
     private var notFoundView: some View {
@@ -239,56 +241,69 @@ struct PopupDetailSectionBand: View {
     }
 }
 
-/// 하단 공유 · 찜 막대. 모양과 동작은 바꾸지 않는다.
+/// 하단 공유 · 찜 막대. 흰 배경 위에 가는 선을 두고, 큰 주황 공유 버튼과 찜 하트 · 찜 수를 둔다 (Figma 2432:8946).
 private struct PopupDetailBottomBar: View {
     let detail: PopupDetail
     let onShare: () -> Void
     let onToggleLike: () -> Void
 
-    var body: some View {
-        HStack(spacing: 20) {
-            MainOrangeButton(
-                buttonTitle: String(localized: "친구에게 공유하기", bundle: .module),
-                textFont: .scdream(.medium, size: 12),
-                textLineHeightPt: 22,
-                isReversed: false,
-                height: 40,
-                action: onShare
-            )
+    private static let buttonHeight: CGFloat = 60
+    private static let heartSize: CGFloat = 30
+    /// 안전 영역 위로 막대가 차지하는 높이. 스크롤 끝 여백도 이 값을 쓴다.
+    static let height: CGFloat = PPSpacing.s15 + buttonHeight + PPSpacing.s5
 
-            VStack(spacing: 2) {
+    var body: some View {
+        HStack(spacing: PPSpacing.s12) {
+            Button(action: onShare) {
+                Text("친구에게 공유하기", bundle: .module)
+                    .popupDetailText(.share)
+                    .foregroundStyle(PPColor.background)
+                    .frame(maxWidth: .infinity, minHeight: Self.buttonHeight)
+                    .background(
+                        RoundedRectangle(cornerRadius: PPRadius.large)
+                            .fill(PPColor.brandStrong)
+                    )
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(PressableButtonStyle())
+
+            VStack(spacing: PPSpacing.s4 / 2) {
                 Button(action: onToggleLike) {
                     DSKitResource.image(detail.isFavorited ? "favorite_fill" : "favorite")
                         .renderingMode(.template)
                         .resizable()
                         .aspectRatio(contentMode: .fit)
-                        .frame(width: 25, height: 25)
-                        .foregroundStyle(detail.isFavorited ? Color.mainOrange : Color.black)
+                        .frame(width: Self.heartSize, height: Self.heartSize)
+                        .foregroundStyle(detail.isFavorited ? PPColor.brand : PPColor.textPrimary)
                 }
                 .buttonStyle(PressableButtonStyle())
 
-                Text("\(detail.favoriteCount)")
-                    .ppStyleFont(
-                        .scdream(.medium, size: 12),
-                        lineHeightPt: 15
-                    )
+                Text(verbatim: "\(detail.favoriteCount)")
+                    .popupDetailText(.favoriteCount)
+                    .foregroundStyle(PPColor.textPrimary)
             }
         }
-        .padding(.vertical, 10)
-        .padding(.horizontal, .contentPadding)
-        .padding(.trailing, 10)
-        .background(Color.mainGray4)
+        .padding(.top, PPSpacing.s15)
+        .padding(.bottom, PPSpacing.s5)
+        .padding(.horizontal, PopupDetailLayout.horizontalPadding)
+        .background(PPColor.background)
+        .overlay(alignment: .top) {
+            Rectangle()
+                .fill(PPColor.divider)
+                .frame(height: 1)
+        }
     }
 }
 
-/// 흰 원형 뒤로가기 버튼. 스크롤해도 상단 바에 고정된다 (R18, Q7).
+/// 흰 원형 뒤로가기 버튼(44pt, Figma 2432:8831). 스크롤해도 상단 바에 고정된다 (R18, Q7).
 ///
 /// 툴바 항목은 `ppToolbar`로 붙여 iOS 26 유리 배경을 끈다. 툴바 내용 안에서 `if #available`로 분기하지 않는다
 /// (`architecture.md`의 툴바 규칙).
 private struct PopupDetailBackButtonModifier: ViewModifier {
     let onBack: () -> Void
 
-    static let size: CGFloat = 36
+    static let size: CGFloat = 44
+    private static let iconSize: CGFloat = 24
 
     func body(content: Content) -> some View {
         content
@@ -297,12 +312,11 @@ private struct PopupDetailBackButtonModifier: ViewModifier {
             .ppToolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(action: onBack) {
-                        Image(systemName: "chevron.left")
-                            .font(.system(size: 16, weight: .semibold))
+                        PopupDetailIcon.back.image(size: Self.iconSize)
                             .foregroundStyle(PPColor.textPrimary)
                             .frame(width: Self.size, height: Self.size)
                             .background(Circle().fill(PPColor.background))
-                            .applyShadow(color: PPColor.textStrong, alpha: 0.15, x: 0, y: 2, blur: 6)
+                            .applyShadow(color: PPColor.textStrong, alpha: 0.08, x: 0, y: 2, blur: 10)
                     }
                     .buttonStyle(PressableButtonStyle())
                     .accessibilityLabel(Text("뒤로 가기", bundle: .module))
