@@ -31,7 +31,7 @@ Codex, Claude Code 같은 AI 에이전트가 이 저장소에서 지킬 규칙�
 | Reducer·State·Action·Effect·View 작성 규칙 | [TCA Feature 작성 규칙](Docs/architecture/tca-feature.md) |
 | 화면 전환 소유권, Path·Destination | [TCA Navigation](Docs/architecture/tca-navigation.md) |
 | Repository·Usecase 조립, feature-scoped client, Demo 주입 | [의존성 주입](Docs/architecture/dependency-injection.md) |
-| 서버 API 엔드포인트·요청·응답 명세. 항상 이 Swagger를 기준으로 본다. 로그인 계정은 6장의 예외 방법으로 읽는다. | [팀 Swagger](https://api.poppang.co.kr/team-docs/swagger-ui/index.html) |
+| 서버 API 엔드포인트·요청·응답 명세. 항상 이 Swagger를 기준으로 본다. 로그인 아이디와 비밀번호는 로컬 `Projects/App/Secrets.xcconfig`의 `SWAGGER_ID`, `SWAGGER_PASSWORD`에 있다. 읽는 방법은 6장의 예외를 따른다. | [팀 Swagger](https://api.poppang.co.kr/team-docs/swagger-ui/index.html) |
 | 서버 API V1→V2 전환 단계, V2 인증 헤더·토큰 처리 | [V2 API 마이그레이션](Docs/architecture/api-v2-migration.md) |
 | PopPangListKit으로 목록 화면 만들기 | [PopPangListKit](Docs/architecture/poppang-listkit.md) |
 | SheetKit으로 하단 시트 붙이기 | [SheetKit](Docs/architecture/sheet-kit.md) |
