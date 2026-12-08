@@ -4,7 +4,7 @@ import Foundation
 
 /// 팝업 단건 조회(`GET /api/v2/mobile/user/popups/{popupUuid}`) 응답
 ///
-/// 지금은 목록의 `PopupDTO`와 같은 키에 `isFavorited`가 있다. 상세 전용 값이 생기면 여기에 더한다.
+/// 목록의 `PopupDTO`와 같은 키에 `isFavorited`가 있다. 상세 전용 값은 여기에 더한다.
 /// null일 수 있는 값은 `PopupDTO`와 같은 기준으로 바꾼다.
 public struct PopupDetailDTO: Decodable, Sendable {
     public let popupUuid: String
@@ -27,6 +27,8 @@ public struct PopupDetailDTO: Decodable, Sendable {
     public let viewCount: Int
     public let isFavorited: Bool
     public let recommendList: [String]?
+    /// 추천 대상 문구. 서버가 문구를 쌓은 뒤 상세 응답에 넣기로 해서, 지금은 키가 없을 수 있다.
+    public let recommendedAudience: String?
 }
 
 public extension PopupDetailDTO {
@@ -51,7 +53,9 @@ public extension PopupDetailDTO {
             favoriteCount: favoriteCount,
             viewCount: viewCount,
             isFavorited: isFavorited,
-            recommendList: recommendList ?? []
+            recommendList: recommendList ?? [],
+            sourceLink: PopupFieldMapping.sourceLink(instaPostUrl: instaPostUrl, instaPostId: instaPostId),
+            recommendedAudience: PopupFieldMapping.recommendedAudience(recommendedAudience)
         )
     }
 }

@@ -33,7 +33,7 @@ API별 요청·응답·에러 코드는 서버 팀이 만든 마이그레이션 
 | 경로 규칙 | AFTER는 BEFORE의 `/api/v2` 뒤에 `/mobile`을 붙인 값이에요. method, 요청·응답 형식, 인증 종류는 그대로예요. |
 | 앱 코드 | `APIVersion.mobile`(기본 URL `https://poppang.co.kr/api/v2/mobile`)을 추가했어요. 앱이 쓰는 V2 target의 `apiVersion`을 `.mobile`로 바꾸고, `path`는 그대로 뒀어요. |
 | `.mobile` target | `AuthAPI`, `AuthTokenRefreshAPI`, `V2UserAPI`, `V2PopupAPI`, `V2FavoriteAPI`, `V2AlertAPI`, `V2AlertKeywordAPI`, `MigrationAPI`, `ServerHealthAPI` |
-| 확인 테스트 | `Data/Tests/MobileAPIRouteTests.swift`가 위 target의 모든 요청이 정리본 AFTER 40건 중 하나인지 확인해요. |
+| 확인 테스트 | `Data/Tests/MobileAPIRouteTests.swift`가 위 target의 모든 요청이 41건 중 하나인지 확인해요. 41건은 정리본 AFTER 40건에, 정리본 뒤에 생긴 상세의 근처 팝업 경로(`GET /api/v2/mobile/user/popups/{popupUuid}/nearby`)를 더한 수예요. |
 
 이 문서의 아래 표들은 V1→V2 전환 기록이라 경로를 `/api/v2/...`로 적었어요. 실제 호출 경로는 그 값의 `/api/v2` 뒤에 `/mobile`을 붙인 것이에요. 관리자 API는 예외예요.
 
@@ -283,6 +283,7 @@ V2 가입은 가입 OS(`signupOs`)를 보내지만, 그 전에 가입한 사용�
 | 단건 조회 | `GET /api/v2/user/popups/{popupUuid}` | 감싸지 않은 팝업 하나 (`PopupDetailDTO`) | `getPopupDetail(popupUuid:) -> PopupDetail` |
 | 조회 기록 | `POST /api/v2/popup/{popupUuid}/view` | 본문 쓰지 않음 | `increaseViewCount(popupUuid:)` |
 | 관련 팝업 | `GET /api/v2/user/popups/{popupUuid}/related` | 감싸지 않은 팝업 배열 (`PopupDTO`) | `getRelatedPopupList(popupUuid:)` |
+| 근처 팝업 | `GET /api/v2/user/popups/{popupUuid}/nearby` (query 없음, 정리본 밖) | 감싸지 않은 팝업 배열 (`PopupDTO`). 지금 팝업을 빼고 오늘 진행 중인 팝업을 가까운 순으로 최대 10개, 기준 좌표가 없으면 빈 배열 | `getNearbyPopupList(popupUuid:)` |
 | 찜 등록·해제 | #132의 V2 찜 | | `addFavorite(popupUuid:)`·`removeFavorite(popupUuid:)` |
 | 관리자 비활성화 | `PATCH /api/v2/admin/popup/{popupUuid}/deactivate` (query 없음) | 본문 없음 | `deactivatePopup(popupUuid:)` (`V2AdminAPI`) |
 

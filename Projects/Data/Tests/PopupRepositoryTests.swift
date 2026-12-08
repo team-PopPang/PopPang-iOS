@@ -134,6 +134,48 @@ struct PopupRepositoryTests {
         }
     }
 
+    // MARK: - 근처 팝업 (V2)
+
+    @Test("근처 팝업은 V2 경로에 query 없이 GET으로 보내고 Access Token을 쓴다")
+    func nearbyRequestMatchesV2Contract() throws {
+        let request = try MoyaProvider<V2PopupAPI>.defaultEndpointMapping(for: .nearby(popupUuid: "popup-1")).urlRequest()
+
+        #expect(request.url?.path == "/api/v2/mobile/user/popups/popup-1/nearby")
+        #expect(request.url?.query == nil)
+        #expect(request.httpMethod == "GET")
+        #expect(V2PopupAPI.nearby(popupUuid: "popup-1").resolvedAuthorization == .access)
+    }
+
+    @Test("근처 팝업은 감싸지 않은 팝업 배열을 읽고 Access Token을 보낸다")
+    func nearbyReadsPopupArray() async throws {
+        let context = PopupRepositoryContext(response: (200, "[\(PopupFixture.popup)]"))
+
+        let popups = try await context.repository.getNearbyPopupList(popupUuid: "popup-0")
+
+        #expect(popups.map(\.popupUuid) == ["popup-1"])
+        #expect(popups.first?.name == "성수 팝업")
+        #expect(context.recorder.authorizationHeaders == ["Bearer access"])
+        #expect(context.recorder.httpMethods == ["GET"])
+    }
+
+    @Test("기준 좌표가 없어 서버가 빈 배열을 주면 빈 배열을 돌려준다")
+    func nearbyReturnsEmptyArray() async throws {
+        let context = PopupRepositoryContext(response: (200, "[]"))
+
+        let popups = try await context.repository.getNearbyPopupList(popupUuid: "popup-0")
+
+        #expect(popups.isEmpty)
+    }
+
+    @Test("근처 팝업이 서버 오류로 실패하면 PopupError로 바꾼다")
+    func nearbyMapsServerErrorToPopupError() async {
+        let context = PopupRepositoryContext(response: (500, #"{"success":false,"code":9999,"message":"error","data":null}"#))
+
+        await #expect(throws: PopupError.failed) {
+            _ = try await context.repository.getNearbyPopupList(popupUuid: "popup-0")
+        }
+    }
+
     // MARK: - S03 상세 단건 조회 (V2)
 
     @Test("S03 단건 조회는 V2 경로에 GET으로 보내고 Access Token을 쓴다")
