@@ -1,0 +1,18 @@
+{
+  "title": "즐겨찾기 저장을 앱과 서버로 나눠 보기",
+  "center": { "label": "즐겨찾기를 저장하고 다른 기기에 보이기까지", "detail": "앱 · 동기화 서버" },
+  "sides": { "left": "앱이 하는 일", "right": "서버가 하는 일" },
+  "branches": [
+    { "side": "left", "tone": "ui", "label": "별 버튼 탭",
+      "items": ["목록 화면에서 별을 누르면 바로 켜져요", "오프라인이어도 켜진 채로 보여요"] },
+    { "side": "left", "tone": "storage", "label": "로컬에 먼저 저장",
+      "items": ["전송 대기 표시를 붙여요", "연결이 돌아오면 대기 중인 것부터 보내요"] },
+    { "side": "left", "tone": "domain", "label": "서버로 보내는 값",
+      "items": ["POST /bookmarks", "placeId · createdAt", "Authorization: Bearer accessToken"] },
+    { "side": "right", "tone": "server", "label": "동기화 서버",
+      "items": ["같은 placeId면 새로 만들지 않고 200", "5xx면 앱이 대기 표시를 그대로 둬요"] },
+    { "side": "right", "tone": "external", "label": "다른 기기",
+      "items": ["푸시 알림을 받아요", "다음 동기화 때 목록에 보여요"] }
+  ],
+  "source": "예시 값이에요."
+}

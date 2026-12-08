@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ov-svg" viewBox="0 0 520 330" role="img" aria-label="한눈에 보기 카드 템플릿" font-family="Pretendard, -apple-system, &quot;Apple SD Gothic Neo&quot;, &quot;Noto Sans KR&quot;, sans-serif">
+<!--
+  한눈에 보기 카드 템플릿. images/overview-1.svg ~ overview-4.svg로 복사해 고친다.
+  - viewBox 520x330은 그대로 둔다. 네 카드의 크기가 같아야 2x2 격자가 맞는다.
+  - 색은 아래 var(--ov-…)만 쓴다. HTML에서는 페이지가 라이트 · 다크 값을 넣고, 파일만 열면 뒤의 기본값(라이트)이 쓰인다.
+    --ov-fg 글자, --ov-muted 보조 글자, --ov-line 선 · 테두리, --ov-surface 바탕,
+    --ov-blue 기본 흐름, --ov-green 성공 · 추가, --ov-orange 주의 · 변경, --ov-red 실패 · 삭제, --ov-purple · --ov-teal 구분용
+    라이트 기본값(var 뒤에 쓸 값): --ov-fg #17232b, --ov-muted #5b6b78, --ov-line #c9d3db, --ov-surface #ffffff,
+    --ov-blue #1f6fb2, --ov-green #2f8a12, --ov-orange #c2410c, --ov-red #c8372b, --ov-purple #7c4dd8, --ov-teal #0e7490
+  - 글자 클래스: .h 소제목, .t 본문, .m 보조(근거 · 코드 위치), .w 색 상자 위 흰 글자. 선은 .ln, 화살표는 marker-end="url(#ov-arrow)".
+  - 이 주석과 아래 예시 도형은 지우고 이 카드의 그림으로 바꾼다. 맨 아래 .m 한 줄에는 기준(코드 위치, 커밋, 출처)을 적는다.
+-->
+<style>svg.ov-svg .t{fill:var(--ov-fg,#17232b);font-size:12.5px}svg.ov-svg .h{fill:var(--ov-fg,#17232b);font-size:13px;font-weight:700}svg.ov-svg .m{fill:var(--ov-muted,#5b6b78);font-size:11.5px}svg.ov-svg .w{fill:#ffffff;font-size:12.5px;font-weight:700}svg.ov-svg .ln{stroke:var(--ov-line,#c9d3db);stroke-width:2;fill:none}svg.ov-svg .ah{fill:var(--ov-line,#c9d3db)}</style>
+<defs><marker id="ov-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="100%" height="100%" fill="var(--ov-surface, #ffffff)"/>
+<text class="h" x="20" y="30">조건 → 결과 (예시)</text>
+<rect x="20" y="50" width="150" height="50" rx="8" fill="var(--ov-blue, #1f6fb2)"/><text class="w" x="36" y="80">조건 A</text>
+<line class="ln" x1="170" y1="75" x2="225" y2="75" marker-end="url(#ov-arrow)"/>
+<text class="t" x="235" y="72">결과 A</text><text class="m" x="235" y="90">보조 설명</text>
+<rect x="20" y="115" width="150" height="50" rx="8" fill="var(--ov-red, #c8372b)"/><text class="w" x="36" y="145">조건 B</text>
+<line class="ln" x1="170" y1="140" x2="225" y2="140" marker-end="url(#ov-arrow)"/>
+<text class="t" x="235" y="137">결과 B</text><text class="m" x="235" y="155">보조 설명</text>
+<rect x="20" y="180" width="150" height="50" rx="8" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="2"/><text class="t" x="36" y="210">그 밖</text>
+<line class="ln" x1="170" y1="205" x2="225" y2="205" marker-end="url(#ov-arrow)"/>
+<text class="t" x="235" y="202">지금 동작 그대로</text>
+<text class="m" x="20" y="318">기준: 코드 위치 · 커밋 · 출처</text>
+</svg>

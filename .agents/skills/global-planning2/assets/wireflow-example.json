@@ -1,0 +1,208 @@
+{
+  "title": "회원탈퇴 와이어플로우 예시(사용 API 포함)",
+  "rows": [
+    [
+      {
+        "id": "w1",
+        "label": "W1. 마이페이지 → 안내 팝업",
+        "items": [
+          {
+            "type": "map"
+          },
+          {
+            "type": "sheet",
+            "top": 170
+          },
+          {
+            "type": "text",
+            "y": 214,
+            "text": "‹",
+            "size": 16
+          },
+          {
+            "type": "text",
+            "x": 135,
+            "y": 214,
+            "text": "마이페이지",
+            "size": 15,
+            "weight": "bold",
+            "anchor": "middle"
+          },
+          {
+            "type": "text",
+            "x": 20,
+            "y": 262,
+            "text": "내 정보",
+            "size": 13
+          },
+          {
+            "type": "text",
+            "x": 20,
+            "y": 310,
+            "text": "회원탈퇴",
+            "size": 13,
+            "color": "danger"
+          },
+          {
+            "type": "dim"
+          },
+          {
+            "type": "popup",
+            "y": 250,
+            "h": 200
+          },
+          {
+            "type": "text",
+            "x": 135,
+            "y": 284,
+            "text": "탈퇴 전 확인해 주세요",
+            "size": 15,
+            "weight": "bold",
+            "anchor": "middle"
+          },
+          {
+            "type": "text",
+            "x": 34,
+            "y": 316,
+            "text": "· 구독 상품은 고객센터에서 해지해요",
+            "size": 11,
+            "color": "t2"
+          },
+          {
+            "type": "text",
+            "x": 34,
+            "y": 337,
+            "text": "· 같은 이메일로 다시 가입할 수 있어요",
+            "size": 11,
+            "color": "t2"
+          },
+          {
+            "type": "button",
+            "x": 34,
+            "w": 202,
+            "y": 380,
+            "label": "취소",
+            "kind": "secondary",
+            "col": 0,
+            "cols": 2
+          },
+          {
+            "type": "button",
+            "x": 34,
+            "w": 202,
+            "y": 380,
+            "label": "회원탈퇴",
+            "kind": "danger",
+            "col": 1,
+            "cols": 2
+          }
+        ],
+        "api": [],
+        "apiEmpty": "API 없음"
+      },
+      {
+        "id": "w2",
+        "label": "W2. 탈퇴 화면",
+        "items": [
+          {
+            "type": "map"
+          },
+          {
+            "type": "sheet",
+            "top": 170
+          },
+          {
+            "type": "text",
+            "x": 135,
+            "y": 214,
+            "text": "회원탈퇴",
+            "size": 15,
+            "weight": "bold",
+            "anchor": "middle"
+          },
+          {
+            "type": "heading",
+            "y": 258,
+            "text": "비밀번호를 입력해 주세요",
+            "sub": "본인 확인 뒤 바로 탈퇴해요"
+          },
+          {
+            "type": "field",
+            "y": 316,
+            "label": "비밀번호",
+            "value": "●●●●●●●●",
+            "error": "비밀번호가 맞지 않아요"
+          },
+          {
+            "type": "button",
+            "y": 530,
+            "label": "탈퇴하기",
+            "kind": "danger"
+          }
+        ],
+        "api": [
+          {
+            "when": "「탈퇴하기」 먼저",
+            "method": "POST",
+            "path": "/sso/v2/web/mypage/password-authenticate"
+          },
+          {
+            "when": "비밀번호 확인 성공 뒤",
+            "method": "DELETE",
+            "path": "/sso/v2/web/mypage/unactive-account"
+          }
+        ]
+      },
+      {
+        "id": "w3",
+        "label": "W3. 탈퇴 완료",
+        "items": [
+          {
+            "type": "map"
+          },
+          {
+            "type": "dim"
+          },
+          {
+            "type": "popup",
+            "y": 230,
+            "h": 150
+          },
+          {
+            "type": "text",
+            "x": 135,
+            "y": 272,
+            "text": "탈퇴가 완료됐어요",
+            "size": 15,
+            "weight": "bold",
+            "anchor": "middle"
+          },
+          {
+            "type": "button",
+            "x": 34,
+            "w": 202,
+            "y": 316,
+            "label": "확인"
+          }
+        ],
+        "api": [],
+        "apiEmpty": "API 없음"
+      }
+    ]
+  ],
+  "arrows": [
+    {
+      "from": "w1",
+      "to": "w2",
+      "label": "회원탈퇴",
+      "y": 400
+    },
+    {
+      "from": "w2",
+      "to": "w3",
+      "label": "탈퇴\n성공",
+      "y": 400
+    }
+  ],
+  "note": "실패하면 팝업만 띄우고 토큰과 로컬 데이터는 그대로 둬요."
+}

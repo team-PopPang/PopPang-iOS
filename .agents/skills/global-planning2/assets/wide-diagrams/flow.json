@@ -1,0 +1,15 @@
+{
+  "title": "즐겨찾기를 저장하고 다른 기기에 보이기까지",
+  "steps": [
+    { "label": "별 버튼 탭", "detail": "목록 화면", "tone": "ui" },
+    { "label": "로컬에 먼저 저장", "detail": "전송 대기 표시를 붙여요", "tone": "storage" },
+    { "label": "서버로 전송", "detail": "POST /bookmarks", "tone": "server" },
+    { "label": "대기 표시 지우기", "detail": "서버가 200을 주면", "tone": "domain" },
+    { "label": "다른 기기에서 보임", "detail": "다음 동기화 때", "tone": "external" }
+  ],
+  "edges": ["바로", "연결되면", "200", "푸시 알림"],
+  "branches": [
+    { "from": 3, "label": "오프라인이거나 5xx면", "note": "대기 표시를 그대로 두고 연결이 돌아오면 ③부터 다시 보내요" }
+  ],
+  "source": "예시 값이에요."
+}

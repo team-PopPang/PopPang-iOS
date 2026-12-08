@@ -149,6 +149,7 @@ echo '{"tool_name":"Read","tool_input":{"file_path":"/x/Projects/App/Secrets.xcc
 | `auto-commit-push` | "커밋해", "커밋하고 푸시해", "push까지 해줘" | `type: 한글 설명` 형식으로 커밋한다. push는 명시적으로 요청할 때만 한다. |
 | `auto-pr` | "PR 올려줘", "pr 생성해", "풀리퀘 만들어줘" | `.github/PULL_REQUEST_TEMPLATE.md`와 git log·diff로 본문을 쓰고 `gh pr create`로 게시한다. PR 생성 요청에는 현재 브랜치 push가 포함된다. |
 | `tca-refactor` | 기존 feature를 TCA로 옮기는 작업 | [TCA Navigation](../architecture/tca-navigation.md) 기준을 따른다. |
+| `global-planning2` | "테크 스펙 써줘", "이 스펙대로 개발해", "최신화해", `/global-planning2` | 조사(`gp-research-*`)·계획(`gp-plan`)·검토(`gp-review`) 서브에이전트로 `tech-spec.md`·`tech-spec.html`을 만들고, 승인된 단계를 구현하며 최신화한다. 역할 파일은 스킬의 `subagents/`에 있다. 스크립트는 `node`로 실행한다. 원본은 `indextrown/agent-skillbook`의 `skills/global-planning2`(`dc2cb09`)이고, 갱신할 때는 폴더째 바꾼다. |
 
 Claude Code 전용 스킬은 `.claude/skills/<name>/`에 실제 폴더로 둔다.
 

@@ -1,0 +1,16 @@
+{
+  "title": "즐겨찾기를 저장하면 누가 누구에게 무엇을 보내나",
+  "nodes": [
+    { "id": "app", "label": "앱", "detail": "목록 화면", "tone": "ui", "at": [0, 0] },
+    { "id": "local", "label": "로컬 저장소", "detail": "전송 대기 표시", "tone": "storage", "at": [0, 1] },
+    { "id": "server", "label": "동기화 서버", "detail": "POST /bookmarks", "tone": "server", "at": [2, 0] },
+    { "id": "other", "label": "다른 기기", "detail": "같은 계정", "tone": "external", "at": [2, 1] }
+  ],
+  "links": [
+    { "from": "app", "to": "local", "label": "먼저 저장", "items": ["placeId · createdAt"] },
+    { "from": "app", "to": "server", "label": "POST /bookmarks (req)", "items": ["placeId · createdAt", "+ accessToken"] },
+    { "from": "server", "to": "app", "label": "200 (res)", "items": ["대기 표시를 지워요"] },
+    { "from": "server", "to": "other", "label": "푸시 알림", "items": ["다음 동기화 때 목록에 보여요"], "dashed": true }
+  ],
+  "source": "예시 값이에요."
+}

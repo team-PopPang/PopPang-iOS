@@ -1,0 +1,20 @@
+{
+  "title": "즐겨찾기를 저장하고 다른 기기에서 읽기",
+  "participants": [
+    { "id": "screen", "label": "목록 화면", "detail": "저장한 기기", "tone": "ui" },
+    { "id": "repo", "label": "저장소", "detail": "앱 내부", "tone": "domain" },
+    { "id": "server", "label": "동기화 서버", "detail": "즐겨찾기 API", "tone": "server" },
+    { "id": "peer", "label": "다른 기기", "detail": "같은 계정", "tone": "external" }
+  ],
+  "steps": [
+    { "from": "screen", "to": "screen", "label": "목록에 바로 추가해요." },
+    { "from": "screen", "to": "repo", "label": "즐겨찾기와 저장 시각을 넘겨요." },
+    { "from": "repo", "to": "server", "label": "즐겨찾기 변경을 보내요.", "note": "연결이 되어 있을 때 전송해요." },
+    { "from": "server", "to": "repo", "label": "저장 결과를 반환해요.", "kind": "return" },
+    { "from": "peer", "to": "server", "label": "앱을 열면 최신 목록을 요청해요." },
+    { "from": "server", "to": "peer", "label": "변경이 반영된 목록을 보내요.", "kind": "return" }
+  ],
+  "failures": [
+    { "label": "전송에 실패하면 이 기기에 변경을 보관해요.", "note": "인터넷이 돌아오면 저장한 순서대로 다시 보내요." }
+  ]
+}
