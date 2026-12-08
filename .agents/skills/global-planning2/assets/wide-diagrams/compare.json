@@ -1,0 +1,28 @@
+{
+  "title": "Android와 iOS의 결제 확정 비교",
+  "columns": ["앱이 서버로 보내는 것", "진짜인지 확인", "결제 확정"],
+  "arrows": true,
+  "rows": [
+    {
+      "label": "Android",
+      "detail": "Google Play",
+      "tone": "external",
+      "cells": [
+        "purchaseToken",
+        { "text": "서버가 Google API 호출", "note": "토큰만으로는 내용을 몰라요", "mark": "diff" },
+        { "text": "3일 안에 acknowledge", "note": "안 하면 자동 환불", "mark": "diff" }
+      ]
+    },
+    {
+      "label": "iOS",
+      "detail": "StoreKit 2",
+      "tone": "ui",
+      "cells": [
+        "서명된 거래(JWS)",
+        { "text": "서버가 서명 검사", "note": "Apple 인증서로 확인해요", "mark": "diff" },
+        { "text": "finish()", "note": "기한 · 자동 환불 없음", "mark": "diff" }
+      ]
+    }
+  ],
+  "source": "예시 값이에요."
+}

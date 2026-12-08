@@ -1,0 +1,15 @@
+{
+  "title": "메모 고정 흐름",
+  "subtitle": "목록에서 메모를 누르면 상세가 열리고, 상세에서 고정할 수 있어요.",
+  "screens": [
+    { "id": "list", "label": "S1. 메모 목록", "file": "screens/list.html", "col": 0, "row": 0 },
+    { "id": "detail", "label": "S2. 메모 상세", "tag": "(새 화면)", "file": "screens/detail.html", "col": 1, "row": 0 }
+  ],
+  "legend": { "col": 0, "row": 1, "note": "값은 예시예요." },
+  "arrows": [
+    { "from": "list", "to": "detail", "y": 150, "label": "메모 탭" }
+  ],
+  "boxes": [
+    { "screen": "detail", "x": 12, "y": 740, "w": 366, "h": 60, "label": "고정 버튼", "at": "above" }
+  ]
+}

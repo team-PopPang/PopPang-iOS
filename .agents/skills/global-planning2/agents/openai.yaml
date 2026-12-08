@@ -1,0 +1,4 @@
+interface:
+  display_name: "Global Planning 2"
+  short_description: "그림 카드와 요약으로 검토하고, 구현 세부 내용은 필요할 때 펼쳐 보는 테크 스펙"
+  default_prompt: "$global-planning2 그림 카드 네 장과 요약만 보고도 범위와 동작을 판단할 수 있는 테크 스펙을 만들어 줘."
