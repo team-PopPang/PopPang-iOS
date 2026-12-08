@@ -11,6 +11,7 @@
 - `.codex/hooks.json`의 작업 로그는 Claude Code 세션에서 기록되지 않는다.
 - 커밋 메시지와 PR 본문에 `Co-Authored-By: Claude ...` 트레일러와 `Generated with Claude Code` 문구를 넣지 않는다. 자동 표기를 끄는 설정은 [AI 작성 표기 규칙](Docs/development/ai-attribution.md#claude-code-설정)을 본다.
 - `!`로 실행하는 셸에는 `mise activate`가 적용되지 않을 수 있다. Tuist 명령은 `mise exec -- tuist <명령>`으로 실행한다.
+- 서버 API 명세(Swagger)는 항상 https://api.poppang.co.kr/team-docs/swagger-ui/index.html 를 참고한다. 로그인 아이디와 비밀번호는 로컬의 `Projects/App/Secrets.xcconfig`(`SWAGGER_ID`, `SWAGGER_PASSWORD`)에 있다. 이 파일은 git에서 제외되므로 커밋이나 PR, 문서에 값을 옮겨 적지 않는다.
 
 ## 이 파일을 고치는 기준
 
