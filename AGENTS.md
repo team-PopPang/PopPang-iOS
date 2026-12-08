@@ -31,6 +31,7 @@ Codex, Claude Code 같은 AI 에이전트가 이 저장소에서 지킬 규칙�
 | Reducer·State·Action·Effect·View 작성 규칙 | [TCA Feature 작성 규칙](Docs/architecture/tca-feature.md) |
 | 화면 전환 소유권, Path·Destination | [TCA Navigation](Docs/architecture/tca-navigation.md) |
 | Repository·Usecase 조립, feature-scoped client, Demo 주입 | [의존성 주입](Docs/architecture/dependency-injection.md) |
+| 서버 API 엔드포인트·요청·응답 명세. 항상 이 Swagger를 기준으로 본다. 로그인 계정은 6장의 예외 방법으로 읽는다. | [팀 Swagger](https://api.poppang.co.kr/team-docs/swagger-ui/index.html) |
 | 서버 API V1→V2 전환 단계, V2 인증 헤더·토큰 처리 | [V2 API 마이그레이션](Docs/architecture/api-v2-migration.md) |
 | PopPangListKit으로 목록 화면 만들기 | [PopPangListKit](Docs/architecture/poppang-listkit.md) |
 | SheetKit으로 하단 시트 붙이기 | [SheetKit](Docs/architecture/sheet-kit.md) |
@@ -81,5 +82,5 @@ Codex, Claude Code 같은 AI 에이전트가 이 저장소에서 지킬 규칙�
 
 ## 6. 열람·커밋 금지 파일
 
-- 열람하거나 출력하지 않는다: `.env`, `*.xcconfig`, `GoogleService-Info.plist`, `*.p8`, `*.p12`, 인증키·토큰·비밀번호가 담긴 파일. 예외로 `Projects/App/Secrets.xcconfig`의 Swagger 계정은 `grep -E '^SWAGGER_' Projects/App/Secrets.xcconfig`로만 읽고, 값을 커밋·PR·문서에 옮기지 않는다.
+- 열람하거나 출력하지 않는다: `.env`, `*.xcconfig`, `GoogleService-Info.plist`, `*.p8`, `*.p12`, 인증키·토큰·비밀번호가 담긴 파일. 예외로 Swagger 로그인 계정(`SWAGGER_ID`, `SWAGGER_PASSWORD`)은 `grep -E '^SWAGGER_' Projects/App/Secrets.xcconfig`로만 읽고, 값을 커밋·PR·문서에 옮기지 않는다. git worktree에는 이 파일이 없으므로 `git worktree list` 첫 줄(원본 체크아웃)의 같은 경로에서 읽는다.
 - 커밋하지 않는다: 위 파일, `.codex/logs/*.jsonl`, `.DS_Store`, Xcode·Tuist 생성물(`*.xcodeproj/`, `*.xcworkspace/`, `**/Derived/`, `.tuist/`, `Tuist/.build/`), 빌드 산출물(`DerivedData/`, `*.ipa`, `*.dSYM`), `fastlane/metadata/`, `fastlane/report.xml`
