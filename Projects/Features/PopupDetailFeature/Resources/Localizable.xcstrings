@@ -85,6 +85,30 @@
         }
       }
     },
+    "닫기" : {
+      "comment" : "VoiceOver label of the button that closes the full-screen photo viewer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Close"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "閉じる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "닫기"
+          }
+        }
+      }
+    },
     "뒤로 가기" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -189,6 +213,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비활성화"
+          }
+        }
+      }
+    },
+    "사진 크게 보기" : {
+      "comment" : "VoiceOver label of a popup photo that opens the full-screen photo viewer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "View photo full screen"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "写真を拡大表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사진 크게 보기"
           }
         }
       }

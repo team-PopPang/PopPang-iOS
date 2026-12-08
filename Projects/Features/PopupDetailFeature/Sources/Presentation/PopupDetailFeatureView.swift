@@ -13,6 +13,9 @@ public struct PopupDetailFeatureView: View {
     @Bindable var store: StoreOf<PopupDetailFeature>
     @State private var showDeactivateAlert = false
     @State private var showingPopup = false
+    /// 사진 슬라이더와 전체 화면 사진 뷰어가 함께 쓰는 현재 사진 위치
+    @State private var selectedImageIndex = 0
+    @State private var isPhotoViewerPresented = false
 
     private let isAdmin: Bool
     private let hidesSystemTabBar: Bool
@@ -119,7 +122,11 @@ public struct PopupDetailFeatureView: View {
                     ImageSliderView(
                         popup: detail,
                         isAdmin: isAdmin,
-                        showDeactivateAlert: $showDeactivateAlert
+                        selectedIndex: $selectedImageIndex,
+                        showDeactivateAlert: $showDeactivateAlert,
+                        onTapImage: {
+                            isPhotoViewerPresented = true
+                        }
                     )
 
                     VStack(alignment: .leading, spacing: 0) {
@@ -173,6 +180,12 @@ public struct PopupDetailFeatureView: View {
         }
         // 사진 위 상단 바(뒤로 가기)가 보이게 까는 그림자다.
         .topShadowGradient()
+        .fullScreenCover(isPresented: $isPhotoViewerPresented) {
+            PopupPhotoViewer(
+                imageUrlList: detail.imageUrlList,
+                selectedIndex: $selectedImageIndex
+            )
+        }
     }
 
     /// 받는 동안은 실제 배치를 따라 그린 스켈레톤을 보여 준다 (D-11).
@@ -215,23 +228,33 @@ public struct PopupDetailFeatureView: View {
 private struct ImageSliderView: View {
     let popup: PopupDetail
     let isAdmin: Bool
+    @Binding var selectedIndex: Int
     @Binding var showDeactivateAlert: Bool
+    /// 사진을 누르면 전체 화면 사진 뷰어를 연다.
+    let onTapImage: () -> Void
 
     var body: some View {
         GeometryReader { geo in
             let offset = geo.frame(in: .global).minY
 
             ZStack(alignment: .bottom) {
-                TabView {
-                    ForEach(popup.imageUrlList, id: \.self) { imageUrl in
-                        KFImage(URL(string: imageUrl))
-                            .resizable()
-                            .aspectRatio(contentMode: .fill)
-                            .frame(
-                                width: geo.size.width,
-                                height: 450 + (offset > 0 ? offset : 0)
-                            )
-                            .clipped()
+                TabView(selection: $selectedIndex) {
+                    ForEach(Array(popup.imageUrlList.enumerated()), id: \.offset) { index, imageUrl in
+                        Button(action: onTapImage) {
+                            KFImage(URL(string: imageUrl))
+                                .resizable()
+                                .aspectRatio(contentMode: .fill)
+                                .frame(
+                                    width: geo.size.width,
+                                    height: 450 + (offset > 0 ? offset : 0)
+                                )
+                                .clipped()
+                                .contentShape(Rectangle())
+                        }
+                        // 화면 너비를 채우는 사진이라 눌렀을 때 줄어드는 효과를 넣지 않는다.
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(Text("사진 크게 보기", bundle: .module))
+                        .tag(index)
                     }
                 }
                 .tabViewStyle(.page)
