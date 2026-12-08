@@ -1,0 +1,17 @@
+{
+  "title": "더보기와 카드 선택이 화면 사이에 넘기는 값",
+  "nodes": [
+    { "id": "detail", "label": "PopupDetailFeature", "detail": "팝업 상세", "tone": "ui", "at": [0, 0] },
+    { "id": "dest", "label": "PopupDetailDestination", "detail": "Feature · 상세 감싸개", "tone": "domain", "at": [1, 0] },
+    { "id": "main", "label": "MainTabFeature", "detail": "탭 공통 Path", "tone": "domain", "at": [2, 0] },
+    { "id": "collection", "label": "PopupCollectionFeature", "detail": "더보기 목록 (새 화면)", "tone": "ui", "at": [2, 1] }
+  ],
+  "links": [
+    { "from": "detail", "to": "dest", "label": "moreTapped", "items": ["kind · popups"] },
+    { "from": "dest", "to": "main", "label": "showPopupCollection", "items": ["kind · popups"] },
+    { "from": "main", "to": "collection", "label": "push popupCollection", "items": ["목록을 다시 받지 않아요"] },
+    { "from": "collection", "to": "main", "label": "popupSelected", "items": ["popupUuid"] },
+    { "from": "main", "to": "dest", "label": "push popupDetail", "items": ["popupUuid"], "dashed": true }
+  ],
+  "source": "MainTabFeature.swift (develop dd54a45) · tca-navigation.md"
+}

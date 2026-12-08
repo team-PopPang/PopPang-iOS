@@ -1,0 +1,27 @@
+{
+  "title": "팝업 상세 v2 개선 화면 흐름",
+  "subtitle": "상세(S1 · S2)에서 길찾기를 누르면 네이버지도(S4), 더보기를 누르면 전체 목록(S3)이 열려요.",
+  "lang": "ko",
+  "screens": [
+    { "id": "top", "label": "S1. 팝업 상세 (위)", "file": "screens/detail-top.html", "col": 0, "row": 0 },
+    { "id": "bottom", "label": "S2. 팝업 상세 (아래로 스크롤)", "file": "screens/detail-bottom.html", "col": 1, "row": 0 },
+    { "id": "more", "label": "S3. 더보기 목록", "tag": "(새 화면)", "file": "screens/more-list.html", "col": 2, "row": 0 },
+    { "id": "nmap", "label": "S4. 네이버지도", "tag": "(외부 앱)", "file": "screens/naver-map.html", "col": 0, "row": 1 }
+  ],
+  "legend": { "col": 1, "row": 1, "h": 300, "note": "팝업 이름 · 주소 · 문구 값은 예시예요. 색은 DSKit 색 값(UIConstants.swift)이에요." },
+  "arrows": [
+    { "from": "top", "to": "bottom", "y": 420, "label": "아래로 스크롤" },
+    { "from": "bottom", "to": "more", "y": 590, "label": "더보기 탭" },
+    { "from": "top", "to": "nmap", "x": 195, "label": "지도 앱으로 길찾기 탭" }
+  ],
+  "boxes": [
+    { "screen": "top", "x": 290, "y": 296, "w": 92, "h": 40, "label": "사진 번호", "at": "above" },
+    { "screen": "top", "x": 8, "y": 416, "w": 374, "h": 60, "label": "주소 줄 (Q3)", "at": "top-left" },
+    { "screen": "top", "x": 280, "y": 514, "w": 102, "h": 36, "label": "운영 중 배지", "at": "above" },
+    { "screen": "top", "x": 12, "y": 543, "w": 366, "h": 186, "label": "지도 미리보기 · 길찾기", "at": "top-right" },
+    { "screen": "bottom", "x": 12, "y": 128, "w": 366, "h": 94, "label": "추천 대상 카드 (값이 올 때만)", "at": "top-right" },
+    { "screen": "bottom", "x": 312, "y": 250, "w": 70, "h": 56, "label": "출처 버튼 1개", "at": "above" },
+    { "screen": "bottom", "x": 8, "y": 572, "w": 374, "h": 188, "label": "근처 팝업 섹션 + 더보기", "at": "top-right" },
+    { "screen": "more", "x": 8, "y": 100, "w": 374, "h": 560, "label": "카드 탭 → 그 팝업 상세(S1)", "at": "top-right" }
+  ]
+}

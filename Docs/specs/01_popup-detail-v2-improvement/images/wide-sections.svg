@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 594" role="img" aria-label="지금 iOS 상세와 바뀐 뒤 상세의 섹션" font-family="Pretendard, -apple-system, Apple SD Gothic Neo, Noto Sans KR, sans-serif">
+<defs><marker id="wd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="var(--gp-muted,#5b6b75)" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="1040" height="594" fill="var(--gp-bg,#ffffff)"/>
+<text x="397.5" y="26" text-anchor="middle" fill="var(--gp-muted,#5b6b75)" font-size="12" font-weight="700">지금 iOS</text>
+<text x="822.5" y="26" text-anchor="middle" fill="var(--gp-muted,#5b6b75)" font-size="12" font-weight="700">바뀐 뒤</text>
+<rect x="20" y="49" width="150" height="52" rx="8" fill="#1f6fb2"/>
+<text x="95" y="72.5" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">대표 이미지</text>
+<text x="95" y="89.5" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="400">맨 위</text>
+<rect x="200" y="49" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="var(--gp-line,#d8e0e4)" stroke-width="1.5"/>
+<text x="210" y="70" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">조회수 배지</text>
+<line x1="598" y1="75" x2="622" y2="75" stroke="var(--gp-muted,#5b6b75)" stroke-width="1.5" marker-end="url(#wd-arrow)"/>
+<rect x="625" y="49" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="#1f6fb2" stroke-width="2.5"/>
+<text x="635" y="70" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">+ 사진 번호 (현재 / 전체)</text>
+<text x="635" y="87" text-anchor="start" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">관리자 버튼은 오른쪽 위</text>
+<rect x="20" y="113" width="150" height="52" rx="8" fill="#1f6fb2"/>
+<text x="95" y="136.5" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">장소</text>
+<text x="95" y="153.5" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="400">주소 줄</text>
+<rect x="200" y="113" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="var(--gp-line,#d8e0e4)" stroke-width="1.5"/>
+<text x="210" y="134" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">도로명 한 줄 + 복사</text>
+<line x1="598" y1="139" x2="622" y2="139" stroke="var(--gp-muted,#5b6b75)" stroke-width="1.5" marker-end="url(#wd-arrow)"/>
+<rect x="625" y="113" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="#1f6fb2" stroke-width="2.5"/>
+<text x="635" y="134" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">지번 + 다르면 도로명 (Q3)</text>
+<text x="635" y="151" text-anchor="start" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">복사는 도로명 그대로</text>
+<rect x="20" y="177" width="150" height="52" rx="8" fill="#1f6fb2"/>
+<text x="95" y="200.5" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">기간 · 시간</text>
+<text x="95" y="217.5" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="400">아이콘 줄</text>
+<rect x="200" y="177" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="var(--gp-line,#d8e0e4)" stroke-width="1.5"/>
+<text x="210" y="198" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">yy.MM.dd - yy.MM.dd</text>
+<line x1="598" y1="203" x2="622" y2="203" stroke="var(--gp-muted,#5b6b75)" stroke-width="1.5" marker-end="url(#wd-arrow)"/>
+<rect x="625" y="177" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="#1f6fb2" stroke-width="2.5"/>
+<text x="635" y="198" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">yy.MM.dd ~ yy.MM.dd</text>
+<text x="635" y="215" text-anchor="start" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">HH:mm – HH:mm + 운영 중</text>
+<rect x="20" y="241" width="150" height="52" rx="8" fill="#1f6fb2"/>
+<text x="95" y="264.5" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">지도</text>
+<text x="95" y="281.5" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="400">장소 아래</text>
+<rect x="200" y="241" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="var(--gp-line,#d8e0e4)" stroke-width="1.5"/>
+<text x="210" y="262" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">없음</text>
+<line x1="598" y1="267" x2="622" y2="267" stroke="var(--gp-muted,#5b6b75)" stroke-width="1.5" marker-end="url(#wd-arrow)"/>
+<rect x="625" y="241" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="#1f6fb2" stroke-width="2.5"/>
+<text x="635" y="262" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">지도 미리보기 + 길찾기</text>
+<text x="635" y="279" text-anchor="start" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">네이버지도</text>
+<rect x="20" y="305" width="150" height="52" rx="8" fill="#1f6fb2"/>
+<text x="95" y="328.5" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">소개</text>
+<text x="95" y="345.5" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="400">구분 띠 아래</text>
+<rect x="200" y="305" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="var(--gp-line,#d8e0e4)" stroke-width="1.5"/>
+<text x="210" y="326" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">본문만</text>
+<line x1="598" y1="331" x2="622" y2="331" stroke="var(--gp-muted,#5b6b75)" stroke-width="1.5" marker-end="url(#wd-arrow)"/>
+<rect x="625" y="305" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="#1f6fb2" stroke-width="2.5"/>
+<text x="635" y="326" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">팝업 소개 + 추천 대상 카드</text>
+<text x="635" y="343" text-anchor="start" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">카드는 값이 올 때만</text>
+<rect x="20" y="369" width="150" height="52" rx="8" fill="#1f6fb2"/>
+<text x="95" y="392.5" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">SNS</text>
+<text x="95" y="409.5" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="400">소개 아래</text>
+<rect x="200" y="369" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="var(--gp-line,#d8e0e4)" stroke-width="1.5"/>
+<text x="210" y="390" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">SNS / 홈페이지 · 인스타 버튼</text>
+<line x1="598" y1="395" x2="622" y2="395" stroke="var(--gp-muted,#5b6b75)" stroke-width="1.5" marker-end="url(#wd-arrow)"/>
+<rect x="625" y="369" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="#1f6fb2" stroke-width="2.5"/>
+<text x="635" y="390" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">SNS · 홈페이지 · 출처 버튼 1개</text>
+<text x="635" y="407" text-anchor="start" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">인스타그램 · X · 홈페이지</text>
+<rect x="20" y="433" width="150" height="52" rx="8" fill="#1f6fb2"/>
+<text x="95" y="456.5" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">비슷한 팝업</text>
+<text x="95" y="473.5" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="400">가로 카드</text>
+<rect x="200" y="433" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="var(--gp-line,#d8e0e4)" stroke-width="1.5"/>
+<text x="210" y="454" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">이런 팝업은 어때?</text>
+<line x1="598" y1="459" x2="622" y2="459" stroke="var(--gp-muted,#5b6b75)" stroke-width="1.5" marker-end="url(#wd-arrow)"/>
+<rect x="625" y="433" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="#1f6fb2" stroke-width="2.5"/>
+<text x="635" y="454" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">이런 팝업은 어때요? + 더보기</text>
+<text x="635" y="471" text-anchor="start" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">카드에 칩 · 기간</text>
+<rect x="20" y="497" width="150" height="52" rx="8" fill="#1f6fb2"/>
+<text x="95" y="520.5" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">근처 팝업</text>
+<text x="95" y="537.5" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="400">가로 카드</text>
+<rect x="200" y="497" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="var(--gp-line,#d8e0e4)" stroke-width="1.5"/>
+<text x="210" y="518" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">없음</text>
+<line x1="598" y1="523" x2="622" y2="523" stroke="var(--gp-muted,#5b6b75)" stroke-width="1.5" marker-end="url(#wd-arrow)"/>
+<rect x="625" y="497" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="#1f6fb2" stroke-width="2.5"/>
+<text x="635" y="518" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">이 근처 다른 팝업 + 더보기</text>
+<text x="635" y="535" text-anchor="start" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">최대 10개</text>
+<text x="20" y="573" text-anchor="start" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">기준: PopupDetailFeatureView.swift (develop dd54a45) · 디자인 팝업 상세 v2 (개선안)</text>
+</svg>

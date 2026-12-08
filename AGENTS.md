@@ -84,3 +84,7 @@ Codex, Claude Code 같은 AI 에이전트가 이 저장소에서 지킬 규칙�
 
 - 열람하거나 출력하지 않는다: `.env`, `*.xcconfig`, `GoogleService-Info.plist`, `*.p8`, `*.p12`, 인증키·토큰·비밀번호가 담긴 파일. 예외로 Swagger 로그인 계정(`SWAGGER_ID`, `SWAGGER_PASSWORD`)은 `grep -E '^SWAGGER_' Projects/App/Secrets.xcconfig`로만 읽고, 값을 커밋·PR·문서에 옮기지 않는다. git worktree에는 이 파일이 없으므로 `git worktree list` 첫 줄(원본 체크아웃)의 같은 경로에서 읽는다.
 - 커밋하지 않는다: 위 파일, `.codex/logs/*.jsonl`, `.DS_Store`, Xcode·Tuist 생성물(`*.xcodeproj/`, `*.xcworkspace/`, `**/Derived/`, `.tuist/`, `Tuist/.build/`), 빌드 산출물(`DerivedData/`, `*.ipa`, `*.dSYM`), `fastlane/metadata/`, `fastlane/report.xml`
+
+## global-planning
+
+- 테크 스펙 저장 경로: `Docs/specs`
