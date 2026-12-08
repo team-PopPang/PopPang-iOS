@@ -34,6 +34,8 @@ public enum PPColor {
     public static let error = Color.mainRed
     /// 성공 안내
     public static let success = Color.mainGreen
+    /// 성공 색 글자 뒤에 옅게 까는 배경. 팝업 상세의 "운영 중" 배지가 쓴다(Android 상세와 같은 `#E3F4EA`).
+    public static let successSubtle = Color(hex: "#E3F4EA")
 
     /// 탭바에서 고른 탭의 아이콘·글자. 피그마 "팝팡 리뉴얼 최종" 탭바(2467:10374)의 `#A3172B`다.
     public static let tabSelected = Color(hex: "#A3172B")

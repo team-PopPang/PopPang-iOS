@@ -6,7 +6,7 @@ import FavoritesFeature
 import struct HomeFeatureV2.HomeComingPopupDetailDestinationView
 import struct HomeFeatureV2.HomeFeatureView
 import MapFeatureV2
-import PopupDetailFeature
+import PopupDetailFeatureV2
 import PopPangRNFeature
 import ProfileFeature
 import ReviewFeature
@@ -52,6 +52,11 @@ public struct MainTabFeatureView: View {
             case .popupDetail:
                 if let store = store.scope(state: \.popupDetail, action: \.popupDetail) {
                     PopupDetailDestinationView(store: store)
+                }
+            case .popupCollection:
+                if let store = store.scope(state: \.popupCollection, action: \.popupCollection) {
+                    // 탭 공통 스택의 상세처럼 시스템 탭바를 숨기지 않는다.
+                    PopupCollectionFeatureView(store: store, hidesSystemTabBar: false)
                 }
             case .reviewDetail:
                 if let store = store.scope(state: \.reviewDetail, action: \.reviewDetail) {
@@ -111,16 +116,7 @@ private struct PopupDetailDestinationView: View {
         PopupDetailFeatureView(
             store: store.scope(state: \.content, action: \.content),
             isAdmin: store.isAdmin,
-            hidesSystemTabBar: store.hidesSystemTabBar,
-            onSelectRelatedPopup: { popupUuid in
-                store.send(.relatedPopupSelected(popupUuid: popupUuid))
-            },
-            onDeactivateComplete: {
-                store.send(.deactivateCompleted)
-            },
-            onShowReviews: { reviews in
-                store.send(.reviewsTapped(reviews))
-            }
+            hidesSystemTabBar: store.hidesSystemTabBar
         )
     }
 }
@@ -136,6 +132,10 @@ private struct SearchDestinationView: View {
             case .popupDetail:
                 if let store = store.scope(state: \.popupDetail, action: \.popupDetail) {
                     PopupDetailDestinationView(store: store)
+                }
+            case .popupCollection:
+                if let store = store.scope(state: \.popupCollection, action: \.popupCollection) {
+                    PopupCollectionFeatureView(store: store, hidesSystemTabBar: true)
                 }
             case .reviewDetail:
                 if let store = store.scope(state: \.reviewDetail, action: \.reviewDetail) {

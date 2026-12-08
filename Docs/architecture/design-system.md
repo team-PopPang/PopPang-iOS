@@ -21,7 +21,7 @@
 | 구성 요소 | `MainOrangeButton`, `SocialLoginButton`, 텍스트필드 등 | `Projects/Shared/DSKit/Sources/Component/` |
 | 하단 시트 모양 | SheetKit 시트에 PopPang 모양(흰 배경, 위쪽 모서리 30)을 입히는 `ppBottomSheetStyle()` | `Projects/Shared/DSKit/Sources/Component/Sheet/` |
 | 기본 시트 배경 | SwiftUI `.sheet`의 리퀴드 글래스 배경 대신 흰 배경을 쓰는 `ppSystemSheetStyle()`. 시트 내용에 `.presentationDetents`와 함께 붙인다. iOS 27 SDK에서는 `UIDesignRequiresCompatibility`가 시트에 효과가 없다. | `Projects/Shared/DSKit/Sources/Component/Sheet/` |
-| 스켈레톤 | 불러오는 동안 내용 자리에 두는 회색 블록 `PPSkeletonBlock`(색 `PPColor.divider`)과 묶음에 한 번 입히는 빛 효과 `ppSkeletonShimmer()`. "동작 줄이기"를 켜면 움직이지 않는다. 화면 배치는 각 feature가 블록으로 따라 그린다 (예: `PopupDetailSkeletonView`) | `Projects/Shared/DSKit/Sources/Component/Skeleton/` |
+| 스켈레톤 | 불러오는 동안 내용 자리에 두는 회색 블록 `PPSkeletonBlock`(색 `PPColor.divider`)과 묶음에 한 번 입히는 빛 효과 `ppSkeletonShimmer()`. "동작 줄이기"를 켜면 움직이지 않는다. 화면 배치는 각 feature가 블록으로 따라 그린다 (예: `PopupDetailFeatureV2`의 `PopupDetailSkeletonView`) | `Projects/Shared/DSKit/Sources/Component/Skeleton/` |
 
 토큰과 버튼 스타일은 DSKit 데모(`DSKit` 스킴의 `DSKitDemo`) 카탈로그 화면에서 확인한다.
 
@@ -46,6 +46,7 @@ Figma 같은 디자인 원본이 없다. 그래서 토큰의 역할과 단계는
 | `divider` | `mainGray5` | #EEEEEE | 구분선 |
 | `error` | `mainRed` | #DD0000 | 오류 안내 |
 | `success` | `mainGreen` | #006813 | 성공 안내 |
+| `successSubtle` | (팔레트 없음, `Color(hex:)`) | #E3F4EA | 성공 색 글자 뒤에 옅게 까는 배경. 팝업 상세의 "운영 중" 배지(글자는 `success`). Android 상세 배지와 같은 값이다. |
 | `tabSelected` | (팔레트 없음, `Color(hex:)`) | #A3172B | 탭바에서 고른 탭의 아이콘·글자. 피그마 "팝팡 리뉴얼 최종" 탭바(2467:10374). 탭바 아이콘은 피그마 탭바 아이콘을 담은 `Tab/tab_*` 에셋이고(고르지 않으면 에셋 색 #9A9A9A), 고른 탭은 같은 아이콘 모양을 이 색으로 칠한다(선택용 에셋을 따로 두지 않는다). 찜 하트가 쓰는 `favorite`·`favorite_fill`과 이름을 나눴다. |
 
 - `subWhite2`, `bestPostTitle`, `bestPostAddress`는 각각 `mainGray3`, `subWhite`, `mainGray5`와 값이 같다. 그래서 새 값을 따로 정의하지 않고 그 색을 가리킨다.
