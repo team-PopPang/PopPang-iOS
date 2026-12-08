@@ -2,7 +2,7 @@
 
 - 프로젝트: PopPang-iOS
 - 브랜치: `feat/popup-detail-v2` (`origin/develop` `21ebbd9`에서 땀). 스펙은 `dd54a45`에서 쓰기 시작했어요
-- 상태: 구현 중 (2026-12-08, 7/8단계, `2f39606`). 7단계는 빌드 · 테스트 종료 코드 0이고 실기기 확인만 남았어요. 질문 Q8(전체 화면 사진 보기를 V2로 옮길지)이 미정이에요
+- 상태: 구현 중 (2026-12-09, 8/9단계, `cee458c`). Demo 지도 키 · 마커 수정, 9단계 Figma 시안 반영(D-16 · D-17 · D-18), 데모 화면 스택(D-19)까지 커밋했어요. 7단계는 빌드 · 테스트 종료 코드 0이고 실기기 확인만 남았어요. 질문 Q8(전체 화면 사진 보기를 V2로 옮길지)이 미정이에요
 - 작성일: 2026-12-08
 - 출처: 사용자 요청(2026-12-08) "global planning2스킬로 기획해서 spec라는폴더를 이플젝루트에두고 그폴더에 기획만들어줄래", 첨부 디자인 "팝업 상세 v2 (개선안)", 팀 슬랙 대화(서버 · Android 답변)
 - 같은 내용: `tech-spec.html`
@@ -30,6 +30,7 @@ SNS · 홈페이지       ~ 출처 버튼 1개
 ```
 
 - 공유 · 찜 · 조회 기록과 로딩 방식(스켈레톤, 실패 시 자동 재시도)은 그대로예요. 스켈레톤 모양만 새 배치에 맞춰요.
+- 크기 · 아이콘 · 하단 공유 막대 모양은 Figma 시안 「팝업 상세 v2 (개선안)」(2432:8829)을 따라요(D-16). 글자 행간과 자간도 시안 값이에요(D-18).
 - 추천 대상 카드는 서버가 값을 줄 때만 보여요. 지금 상세 응답에는 이 값이 없어서 처음에는 안 보여요.
 
 ### ② 운영 시간 안이면 서울 시간 기준으로 "운영 중"이 보여요
@@ -105,7 +106,7 @@ instaPostUrl 하나 → 출처 버튼 1개
   recommendedAudience 없음      → 추천 대상 카드 숨김 (Q2)
 ```
 
-- 디자인은 인스타그램과 지구본 버튼을 함께 그리지만, 응답에는 링크가 하나뿐이라 버튼도 하나예요(Q1).
+- 디자인은 인스타그램과 지구본 버튼을 함께 그리지만, 응답에는 링크가 하나뿐이라 버튼도 하나예요(Q1). 홈페이지 버튼은 지구본 대신 집 모양 아이콘이에요(D-16).
 - 전체 화면 사진 보기는 이번 범위에서 빼요(Q5). 그 뒤 develop의 기존 상세 모듈에 들어와서(#166) V2에도 옮길지 묻고 있어요(Q8).
 
 ## 요약
@@ -127,6 +128,7 @@ instaPostUrl 하나 → 출처 버튼 1개
 - 비슷한 팝업 카드 모양을 바꾸고, 근처 팝업 섹션과 더보기 목록 화면을 만들어요. 탭에서 연 상세와 검색에서 연 상세 모두예요.
 - 스켈레톤 모양을 새 배치에 맞추고, 새 문구를 ko · en · ja로 넣어요.
 - 새 상세 화면은 새 모듈 `PopupDetailFeatureV2`에 두고 앱은 이 모듈을 써요. 기존 `PopupDetailFeature`는 develop 상태 그대로 남겨요(D-15).
+- 화면 모양은 Figma 시안(2432:8829)을 따르고, 시안의 선 아이콘을 V2 모듈에 넣어요. 지구본만 쓰지 않아요(D-16).
 
 이번에 하지 않아요.
 
@@ -158,9 +160,10 @@ Q1~Q7은 2026-12-08 체크리스트를 승인할 때 모두 추천대로 정했�
 - **추천 대상 필드 이름과 형식**: 상세 응답에 들어갈 때의 키 이름과 문구 형식을 몰라요. 이름이 다르면 카드가 안 보이고, 형식에 따라 디자인의 글머리표 모양과 달라질 수 있어요. 서버에 키 이름과 예시 문구를 받아요.
 - **날짜 형식**: iOS 테스트 값은 `26.05.01`이고 Swagger는 `date` 형식이에요. iOS는 날짜를 읽지 못하면 오늘 날짜로 바꿔요. 형식이 다르면 기간이 오늘로 보이고 "운영 중"이 잘못 켜질 수 있어요. 운영 서버 상세 응답 한 건의 `startDate` · `openTime` 값을 확인해요.
 - **스크롤 안 지도 뷰 성능**: 스크롤 안에 지도 뷰를 둘 때의 성능 자료를 찾지 못했어요. 라이트 모드는 iOS 문서에서 권장하지 않는다고 표시돼 있어요. 7단계 실기기에서 스크롤과 메모리를 확인해요.
-- **Demo 앱 지도 인증**: PopupDetailFeatureV2Demo 앱의 Info.plist에는 지도 키 항목이 없어요. 시뮬레이터 데모에서 지도 상자는 격자와 NAVER 로고만 보이고 지도 그림은 없어요. 본 앱 기기 확인에서 지도가 그려지는지 봐요.
+- **본 앱의 지도 미리보기**: V2 Demo는 앱과 같은 지도 키 · 번들 ID로 시뮬레이터에서 지도와 마커가 그려지는 것을 봤어요. 본 앱은 로그인해야 상세에 갈 수 있어서 화면으로 보지 못했어요. 7단계 기기 확인에서 봐요.
 - **좌표 범위**: Android는 위도 -90~90, 경도 -180~180, (0,0) 제외로 검사해요. 네이버 문서는 위도 31.43~44.35, 경도 122.37~132.00이라고 적었어요. 범위 밖 좌표면 네이버지도 길찾기가 실패할 수 있어요.
-- **디자인 수치와 아이콘**: "운영 중" 배지 배경색, 대표 이미지 높이, 공유 버튼 아래 여백, 지도 상자 모서리 값을 몰라요. DSKit에는 지구본 · 길찾기 · X 아이콘이 없어요. 디자인 원본 수치와 에셋을 받아 확인해요.
+- **시안 아이콘의 출처**: Figma 시안(2432:8829)의 선 아이콘은 오픈소스 Lucide 아이콘(ISC 라이선스)과 모양이 같아요. 디자이너가 다른 출처에서 가져왔다면 라이선스가 달라질 수 있어요. 디자이너에게 출처를 확인해요.
+- **시안과 다른 값**: 진한 주황(D-17) 밖에 시안의 색 · 여백 · 모서리 중 DSKit 토큰에 없는 값은 가장 가까운 토큰으로 그려서 조금씩 달라요(여백 · 모서리는 1~4pt). 행간 · 자간은 시안 값이지만(D-18), 글꼴이 시안(Noto Sans KR)과 앱(S-Core Dream)이 달라 같은 크기여도 글자 폭이 조금 달라요. 주소 · 기간 · 운영 시간(시안 16pt)과 "이 근처 다른 팝업" 제목(시안 21pt)은 DSKit에 그 크기가 없어 15pt · 20pt로 그려요. 행간이 "auto"인 한 줄 글자(배지 등)는 글꼴 고유 줄 높이를 써서 조회수 배지가 시안(30pt)보다 1.5pt쯤 높아요.
 - **지도 미리보기를 눌렀을 때**: 디자인 의도를 몰라요. Android는 동작이 없어서 iOS도 동작을 두지 않아요. 디자이너에게 확인해요.
 - **동영상 응답**: 동영상 응답이 어떤 모양인지 확인하지 못했어요. 대표 이미지는 사진만 그려요. 서버 응답 예로 확인해요. 기본 페이지 점은 숨기고, 시뮬레이터 데모에서 점이 없는 것을 봤어요.
 - **서버 경로 정리본**: 근처 팝업 경로는 서버가 공유한 모바일 API 정리본(40건)에 없어요. 경로 테스트의 기준 목록에 직접 더해요. 서버 정리본을 고칠지 서버에 알려요.
@@ -359,7 +362,7 @@ public enum Path {
 ![팝업 상세 v2 개선 화면 흐름](images/popup-detail-v2-improvement-flow-board.png)
 
 - **S1. 팝업 상세 (위)**: 대표 이미지, 카테고리 칩, 이름, 주소 줄, 기간, 운영 시간과 "운영 중" 배지, 지도 미리보기, 길찾기 버튼이에요. 색은 `UIConstants.swift:13-35`, 칩은 `PopupCategoryTag.swift`, 조회수 배지는 `PopupDetailFeatureView.swift:242-251` 값을 따랐어요.
-- **S2. 팝업 상세 (아래로 스크롤)**: 팝업 소개와 추천 대상 카드, SNS 줄, 비슷한 팝업과 근처 팝업 카드 목록, 하단 공유 · 찜이에요. 하단 막대는 `PopupDetailFeatureView.swift:445-478` 값을 따랐어요.
+- **S2. 팝업 상세 (아래로 스크롤)**: 팝업 소개와 추천 대상 카드, SNS 줄, 비슷한 팝업과 근처 팝업 카드 목록, 하단 공유 · 찜이에요. 보드는 D-16 전에 그려서 하단 막대가 옛 모양이에요. 지금 하단 막대는 Figma 시안(2432:8946)의 높이 60 주황 버튼과 30pt 하트예요.
 - **S3. 더보기 목록 (새 화면)**: 뒤로가기와 가운데 제목, 2열 격자예요. 카드를 누르면 그 팝업 상세(S1)가 쌓여요.
 - **S4. 네이버지도 (외부 앱)**: 앱 밖 화면이라 모양은 예시예요. 미설치면 App Store가 열려요.
 - 팝업 이름 · 주소 · 문구 값은 예시예요. 원본은 `images/flow-board/`(명세와 화면 조각)이고, 디자인 캔버스는 만들지 않았어요.
@@ -495,7 +498,7 @@ case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
 - 운영 중 날짜 비교에 주의해야 해요. `popupDateFormat`은 시간대를 정하지 않아 기기 시간대로 날짜를 읽어요(`DateFormatter+Core.swift:4-9`). 그래서 시작일 · 종료일은 기기 달력으로 연 · 월 · 일을 꺼내고, 현재 시각은 서울 달력으로 꺼내 비교해요.
 - 길찾기는 화면에서 `canOpenURL`로 설치를 확인한 뒤 열어요. 지금 인스타 링크는 설치 확인 없이 SwiftUI `openURL`로만 열어요(`PopupDetailFeatureView.swift:411`). URL 만들기는 `NaverMapLink`가 맡고 테스트로 검사해요. `appname`은 `Bundle.main.bundleIdentifier`예요.
 - 사진 번호와 운영 중 갱신은 화면 안 상태로 처리해요(`TabView(selection:)`, `TimelineView(.everyMinute)`).
-- 지구본 · 길찾기 · 달력 · 시계처럼 DSKit에 없는 아이콘은 SF Symbols로 그려요(`IconButton`의 `systemImage`). X는 Android처럼 글자 "X"예요. 디자인 에셋을 받으면 DSKit에 더해요.
+- 뒤로가기 · 조회수 · 주소 · 기간 · 운영 시간 · 복사 · 길찾기 · 더보기 · 인스타그램 아이콘은 Figma 시안(2432:8829)의 선 아이콘이에요. V2 모듈 에셋(`Resources/Assets.xcassets/Icon`, 템플릿 이미지)에 두고 `PopupDetailIcon`으로 그려요(D-16). 웹 주소 출처는 DSKit `homepage`(집 모양)이고 지구본은 쓰지 않아요. X는 Android처럼 글자 "X"예요.
 - PopPangListKit은 같은 id가 두 번 오면 Debug assertion이 날 수 있어요(`poppang-listkit.md:335`). 그래서 목록 화면에 넣기 전에 `popupUuid`가 겹치면 처음 것만 남겨요.
 - 목록 화면의 탭바 처리는 상세와 같은 `hidesSystemTabBar` 값을 따라요. 탭 공통 스택은 false, 검색 스택은 true예요(`MainTabFeature.swift:458-475, 611-622`).
 - 새 파일은 Tuist glob(`Sources/**`, `Tests/**`)으로 잡혀서 `make regen` 뒤에야 빌드에 들어가요.
@@ -546,11 +549,15 @@ case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
 | D-8 | 상세 화면의 화면 전환(카드 선택, 비활성화 뒤 닫기, 리뷰 보기)은 모두 상위 화면에 알리고, 상위 화면이 화면을 바꿔요. 리뷰 섹션은 지금 꺼져 있어서 보이는 동작은 같아요 | 남은 화면 전환 closure는 그 화면을 고칠 때 바꾼다는 프로젝트 규칙이에요 |
 | D-9 | 관리자 비활성화 버튼을 대표 이미지 오른쪽 위로 옮기고, 오른쪽 아래에는 사진 번호를 둬요 | 디자인의 사진 번호 자리와 지금 버튼 자리가 겹쳐요. Android도 옮겼어요 |
 | D-10 | 사진 번호는 1장 이상이면 "현재 / 전체"로 보이고 0장이면 숨겨요. 기본 페이지 점은 숨겨요 | Android와 같고, 같은 정보를 두 번 보여 주지 않아요 |
-| D-11 | 고치는 섹션은 디자인 시스템 토큰과 기존 칩 모양으로 그려요. 토큰에 없는 색은 DSKit에 토큰을 먼저 더하고, DSKit에 없는 아이콘은 시스템 아이콘을 써요 | 새로 쓰거나 고치는 화면은 토큰을 쓰는 디자인 시스템 규칙이에요 |
+| D-11 | 고치는 섹션은 디자인 시스템 토큰과 기존 칩 모양으로 그려요. 토큰에 없는 색은 DSKit에 토큰을 먼저 더하고, DSKit에 없는 아이콘은 시스템 아이콘을 써요. 아이콘 부분은 대체됨: D-16 | 새로 쓰거나 고치는 화면은 토큰을 쓰는 디자인 시스템 규칙이에요 |
 | D-12 | 기간은 "yy.MM.dd ~ yy.MM.dd", 운영 시간은 "HH:mm – HH:mm", 카드 기간은 "MM.dd ~ MM.dd"로 보여요 | 디자인 표기와 Android 형식이 이 모양이에요 |
 | D-13 | 추천 대상 문구는 받은 그대로 한 덩어리로 보여 주고 줄바꿈만 살려요 | 문구 형식(글머리표 포함 여부)을 아직 몰라요. Android도 같아요 |
 | D-14 | 새 문구는 상세 화면 문구 목록에 ko · en · ja로 넣고, en · ja는 검토 전으로 표시해요 | 다국어 문구 규칙이에요 |
 | D-15 | 새 상세 화면은 새 모듈 `PopupDetailFeatureV2`에 두고 MainTab이 이 모듈을 써요. 기존 `PopupDetailFeature`는 develop 상태로 되돌려 남기고 앱에서 쓰지 않아요. 타입 이름은 그대로이고 타깃 · 번들 ID에만 V2(`.v2`)를 붙여요 | 정한 사람: 사용자(2026-12-08 요청 "팝업상세모듈 지금꺼 두고 v버전 높인 새로운 모듈 하나만들어서 진행해"). 홈 · 달력 · 지도 · 인증 · 온보딩의 V2 모듈과 같은 방식이라, 문제가 생기면 MainTab 의존성만 되돌리면 돼요 |
+| D-16 | 상세 화면 모양은 Figma 시안 「팝업 상세 v2 (개선안)」(2432:8829)을 따라요. 아이콘은 시안의 선 아이콘 9개를 V2 모듈 에셋으로 넣고, 지구본은 쓰지 않아요(웹 주소 출처는 DSKit 집 모양 `homepage`). 색은 앱 브랜드 색(#FF7A00)을 그대로 쓰고, DSKit 토큰에 없는 값은 가장 가까운 토큰으로 그려요. 지도 미리보기는 임시 주황 핀을 쓰고 핀 몸통이 지도 한가운데에 오게 맞춰요. 색 부분은 대체됨: D-17 | 정한 사람: 사용자(2026-12-09 요청 "피그마 확인해서 상세페이지 디자인 다른부분 이걸로 참고해서 반영해 … 지구본만없게", "아이콘들도 다르고 … 더보기모양도 다르고", "지도에서 마커가 가운데가야하는데"). 계획의 Q1~Q3(홈페이지 아이콘, 브랜드 색, 가까운 토큰)은 승인 때 추천을 채택했어요. DSKit을 바꾸지 않아 다른 화면에 영향이 없어요 |
+| D-17 | 공유 버튼 배경과 주소 · 기간 · 운영 시간 아이콘은 시안의 진한 주황(#E8590C)으로 칠해요. 이 색은 DSKit 토큰 `PPColor.brandStrong`으로 더하고, 다른 화면의 `brand`(#FF7A00)는 그대로 둬요 | 정한 사람: 사용자(2026-12-09 "친구한테 공유하기 색상이 피그마는 더진한주황인데 시뮬은 조금 밝은 주황같은이유" 뒤 계획 승인, 범위는 추천대로 버튼과 아이콘). 화면 코드에 hex 색을 쓰지 않는 규칙이라 토큰을 먼저 더했어요. 값만 더해서 다른 화면 색은 바뀌지 않아요 |
+| D-18 | 상세 화면 글자는 앱 글꼴(S-Core Dream)과 DSKit 글자 크기 · 굵기를 그대로 쓰고, 행간과 자간만 시안 값으로 맞춰요. 자간은 글자 크기의 -1%(팝업 이름만 -2%)예요. 행간은 시안에 pt 값이 있는 글자(팝업 이름 36, 주소 · 기간 · 시간 23, 보조 주소 · 카드 기간 20, 소개 본문 26, 추천 항목 22, 카드 이름 24)는 그 값을, "auto"인 글자는 글꼴 고유 줄 높이를 써요. V2 모듈의 `PopupDetailText`에 모으고 DSKit 기본값(행간 1.4배, 자간 +2%)은 바꾸지 않아요 | 정한 사람: 사용자(2026-12-09 "자간행간 폰트도 피그마랑 같은지봐" 뒤 계획 승인, Q1 글꼴은 추천대로 S-Core Dream 유지). DSKit 기본값을 바꾸면 앱 모든 화면 글자가 함께 바뀌어서 V2 안에만 뒀어요 |
+| D-19 | 데모 앱은 데모 전용 스택(`PopupDetailDemoFeature`)으로 상세의 더보기 · 카드 선택 delegate를 받아 더보기 목록과 카드 상세를 쌓아요. 가짜 client는 데모 전체가 하나를 함께 써서 `-demoDetail failed`는 처음 연 상세의 첫 요청만 실패해요 | 정한 사람: 사용자(2026-12-09 "더보기 누르면 왜아무반응없니" 뒤 계획 승인). 앱의 탭 공통 스택(`MainTabFeature`)과 같은 delegate를 받아 상세 모듈 코드는 바꾸지 않아요 |
 
 ### 질문
 
@@ -655,7 +662,7 @@ case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
 - [x] `PopupPosterCard`: 포스터, 칩(첫 값), 이름(한 줄), "MM.dd ~ MM.dd" 확인: 상세 테스트 명령 종료 코드 0, 29개 통과 (커밋 전). 화면 모양은 6단계 시뮬레이터에서 함께 봐요
 - [x] 대표 이미지: 사진 번호, 조회수 배지, 관리자 버튼 오른쪽 위, 페이지 점 숨김 확인: 상세 테스트 명령 종료 코드 0, 29개 통과 (커밋 전). 화면 모양은 6단계 시뮬레이터에서 함께 봐요
 - [x] 방문 정보: 주소 줄(Q3)과 복사, 기간, 운영 시간과 "운영 중" 배지(`TimelineView(.everyMinute)`), 지도 상자, 길찾기 버튼(`NaverMapLink`) 확인: 상세 테스트 명령 종료 코드 0, 29개 통과 (커밋 전). 화면 모양은 6단계 시뮬레이터에서 함께 봐요
-- [x] `PopupLocationMapView`: `NMFMapView`, 이동 · 줌 · 기울기 · 회전 제스처 끔, 마커 하나, 줌 15 확인: 상세 테스트 명령 종료 코드 0, 29개 통과 (커밋 전). 화면 모양은 6단계 시뮬레이터에서 함께 봐요
+- [x] `PopupLocationMapView`: `NMFMapView`, 이동 · 줌 · 기울기 · 회전 제스처 끔, 마커 하나, 줌 15 확인: 상세 테스트 명령 종료 코드 0, 29개 통과 (커밋 전). 화면 모양은 6단계 시뮬레이터에서 함께 봐요 고친 점(2026-12-08): 위치를 정하기 전에 마커를 지도에 붙여 마커가 그려지지 않았고, 크기 0일 때 카메라를 옮겨 가운데가 어긋났어요. 위치를 먼저 정한 뒤 붙이고, 크기가 정해지면 카메라를 다시 옮겨요(`PopupLocationMapContainerView`). 확인: V2 Demo 빌드 명령 종료 코드 0, V2 상세 테스트 명령 종료 코드 0, 29개 통과, `mise exec -- tuist build PopPangApp` 종료 코드 0 (커밋 전). 눈 확인: 지도 키를 넣은 V2 Demo(Orca 에뮬레이터, iPhone 17 · iOS 27)에서 마커가 더현대서울 위, 상자 가운데에 보여요
 - [x] 소개: "팝업 소개"와 추천 대상 카드 확인: 상세 테스트 명령 종료 코드 0, 29개 통과 (커밋 전). 화면 모양은 6단계 시뮬레이터에서 함께 봐요
 - [x] SNS 줄: 출처 버튼 하나와 접근성 라벨(인스타그램 / X에서 보기 / 홈페이지, Android `PopupDetailLinks.kt:87-89`) 확인: 상세 테스트 명령 종료 코드 0, 29개 통과 (커밋 전). 화면 모양은 6단계 시뮬레이터에서 함께 봐요
 - [x] 카드 목록 섹션: 제목, 더보기, 가로 카드 확인: 상세 테스트 명령 종료 코드 0, 29개 통과 (커밋 전). 화면 모양은 6단계 시뮬레이터에서 함께 봐요
@@ -730,6 +737,24 @@ case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
 - [x] MainTab의 의존성과 `import`를 `PopupDetailFeatureV2`로 바꿔요. 확인: MainTab 테스트 명령 종료 코드 0, 14개 통과, `mise exec -- tuist build PopPangApp` 종료 코드 0. `Project.swift`에서 상세 모듈에 의존하는 줄은 MainTab의 `PopupDetailFeatureV2` 한 줄뿐이에요 (커밋 전)
 - [x] 문서와 `Tuist/Package.swift` 주석의 모듈 이름을 고쳐요. `architecture.md`에는 모듈 지도와 의존성 표에 V2 줄을, `testing.md`에는 V2 줄과 develop 내용의 기존 모듈 줄(1파일 8개)을 둬요. 확인: 눈 확인: 문서 diff를 읽어 Path 표 · 래퍼 표 · 사용하는 곳 · 테스트 표 · 실행 명령이 V2 모듈을 가리키는 것을 봤어요 (커밋 전)
 - [x] V2 Demo를 시뮬레이터에서 띄워요. 확인: `xcrun simctl install` · `xcrun simctl launch`(`com.poppang.demo.popupdetail.v2`) 종료 코드 0. 눈 확인: 사진 번호 "1 / 2", 조회수 배지, 고정된 흰 원형 뒤로가기, 칩 · 이름, 주소 두 줄과 복사, 기간 · 운영 시간, 지도 상자, 하단 공유 · 찜이 보였어요. 찍은 시각(23:13 KST)이 운영 시간 10:00 – 22:00 밖이라 "운영 중" 배지가 없는 것도 맞았어요
+- [x] V2 Demo에 네이버 지도 키를 넣어요. MapFeatureV2Demo처럼 `Info.plist`에 `NMFClientID = $(NMFClientID)`, 설정 파일로 앱의 `Secrets.xcconfig`, 번들 ID로 앱과 같은 `kr.co.poppang.PopPang`을 쓰고(키가 앱 번들 ID에 묶여 있어요), 시작할 때 `NMFAuthManager.ncpKeyId`를 넣어요. 확인: `mise exec -- tuist generate --no-open` 종료 코드 0, V2 Demo 빌드 명령 종료 코드 0, 빌드된 `Info.plist`의 `NMFClientID`가 채워져 있어요(값은 적지 않아요). 눈 확인: Orca 에뮬레이터(iPhone 17 · iOS 27)에서 지도 그림이 보여요
+
+### 9. Figma 시안 반영 (D-16)
+
+대상: `Projects/Features/PopupDetailFeatureV2/`의 `PopupDetailFeatureView.swift`, `Sections/`(대표 이미지 · 방문 정보 · 소개 · SNS · 카드 목록 · 포스터 카드 · 지도 미리보기, 새 `PopupDetailStyle.swift`), 새 `Resources/Assets.xcassets`(아이콘 9개), Demo 데이터와 데모 화면 스택(D-19) / 문서 `design-system.md`
+
+건드리지 않을 것: 상세 모듈의 Reducer · State · Action, API · Domain · Data, 앱의 화면 전환, DSKit 구성 요소(`PopupCategoryTag` · `favorite` · `MainOrangeButton`)와 `brandStrong` 밖의 토큰(D-17), 기존 `PopupDetailFeature`
+
+완료 조건: V2 상세 테스트 · V2 Demo 빌드 · `PopPangApp` 빌드 종료 코드 0이고, Orca 에뮬레이터에서 섹션마다 시안과 나란히 비교해 아이콘 · 더보기 · 카드 모양이 같고, 지도 핀 몸통의 가운데와 지도 상자 가운데의 차이가 가로 · 세로 모두 2pt 이하
+
+- [x] 시안의 선 아이콘 9개(뒤로 · 눈 · 핀 · 달력 · 시계 · 복사 · 길찾기 · › · 인스타)를 SVG로 받아 V2 모듈 에셋(템플릿 이미지, 벡터 유지)으로 넣고 `PopupDetailIcon`으로 그려요. 지구본은 넣지 않아요. 확인: `mise exec -- tuist generate --no-open` 종료 코드 0, V2 Demo 빌드 명령 종료 코드 0 (커밋 전)
+- [x] 대표 이미지(높이 340, 어두운 조회수 · 사진 번호 배지와 눈 아이콘), 뒤로가기(흰 원 44pt), 제목(26pt), 방문 정보(선 아이콘 · 테두리 복사 버튼 · 줄 끝 "운영 중" 배지), 소개(제목 20pt, 본문 행간), 추천 상자, SNS, 카드 목록(제목 20pt, "더보기 ›", 회색 칩, 이름 17pt), 하단 막대(높이 60 버튼, 30pt 하트, 위쪽 선), 좌우 여백 20을 시안에 맞춰요. 확인: V2 상세 테스트 명령 종료 코드 0, 29개 통과, `PopPangApp` 빌드 명령 종료 코드 0. 눈 확인: Orca 에뮬레이터(iPhone 17 · iOS 27)에서 섹션마다 찍은 화면을 시안과 나란히 봤어요 (커밋 전)
+- [x] 지도 미리보기에 임시 주황 핀(28×36)을 넣고, 카메라 pivot을 핀 높이 절반만큼 내려 핀 몸통이 가운데에 오게 해요. 확인: V2 Demo 빌드 명령 종료 코드 0. 눈 확인: 스크린샷 픽셀을 재 보니 지도 상자 614~732pt(가운데 673pt) · 가로 가운데 201pt, 핀 몸통 655~688pt(가운데 671.5pt) · 가로 가운데 200.8pt예요. 차이는 세로 1.5pt, 가로 0.2pt예요 (커밋 전)
+- [x] 데모의 "이런 팝업은 어때요?" · "이 근처 다른 팝업"에 팝업을 5개씩 넣어요. 확인: V2 Demo 빌드 명령 종료 코드 0. 눈 확인: 카드 줄을 끝까지 넘겨 다섯째 카드 "을지로 사진관 팝업"까지 봤어요 (커밋 전)
+- [x] 공유 버튼과 주소 · 기간 · 운영 시간 아이콘을 시안의 진한 주황으로 칠해요. DSKit에 `PPColor.brandStrong`(#E8590C)을 더하고 `design-system.md` 색 표에 적어요(D-17). 확인: V2 Demo 빌드 명령 `** BUILD SUCCEEDED **`, V2 상세 테스트 명령 종료 코드 0, 29개 통과, `PopPangApp` 빌드 명령 종료 코드 0. 눈 확인: Orca 에뮬레이터 스크린샷 픽셀이 공유 버튼 세 곳 모두 #E8590C, 세 아이콘의 주된 색도 #E8590C예요 (커밋 전)
+- [x] `design-system.md`에 상세 화면이 시안 2432:8829를 따르고 아이콘이 V2 모듈 에셋에 있다고 적어요. 확인: 눈 확인: 문서 diff를 읽었어요 (커밋 전)
+- [x] 글자 행간 · 자간을 시안 값으로 맞춰요(D-18). `PopupDetailStyle.swift`에 글자 역할 `PopupDetailText` 16개와 `popupDetailText(_:)`를 두고, 섹션 뷰와 하단 막대의 `ppTextStyle`을 바꿔요. 복사 토스트 · X 글자 · 관리자 버튼은 그대로예요. 확인: V2 Demo 빌드 명령 종료 코드 0, V2 상세 테스트 명령 종료 코드 0, 29개 통과, `PopPangApp` 빌드 명령 `** BUILD SUCCEEDED **`. 눈 확인: Orca 에뮬레이터 스크린샷에서 소개 본문 줄 간격 25.8pt(시안 26), 추천 항목 21.8pt(시안 22), 조회수 배지 높이 약 32pt(계산 31.5pt, 전 36.7pt, 시안 30pt)예요 (커밋 전)
+- [x] 데모에 화면 스택(`PopupDetailDemoFeature`, D-19)을 넣어 더보기 목록과 카드 상세가 쌓이게 해요. 확인: V2 Demo 빌드 명령 종료 코드 0, V2 상세 테스트 명령 종료 코드 0, 29개 통과. 눈 확인: Orca 에뮬레이터에서 "이 근처 다른 팝업"의 더보기 → 2열 목록, 목록 카드 → 상세, 뒤로 → 목록, 뒤로 → 처음 상세(스크롤 위치 유지)를 차례로 봤어요 (커밋 전)
 
 </details>
 
@@ -841,8 +866,8 @@ Features MainTabFeature  ~ MainTabFeature · View  탭 공통 Path에 popupColle
                          ~ PopupDetailDestinationFeature  + showPopupCollection delegate · [-relatedPopupSelected · deactivateCompleted-]
                          ~ Project.swift · Dependencies (MainTab)  의존성 · import를 PopupDetailFeatureV2로 (D-15)
 Features DetailV2        + PopupDetailFeature · View  근처 목록 · 카드 · 더보기 delegate · 화면 전환 closure 없음
-                         + 상세 섹션 뷰 · PopupPosterCard  대표 이미지 · 방문 정보 · 소개 · SNS · 카드 목록
-                         + PopupLocationMapView  NMFMapView, 제스처 끔, 마커 1
+                         + 상세 섹션 뷰 · PopupPosterCard  대표 이미지 · 방문 정보 · 소개 · SNS · 카드 목록 · Figma 시안 모양 · 선 아이콘 (D-16)
+                         + PopupLocationMapView · ContainerView  NMFMapView, 제스처 끔, 임시 주황 핀 · pivot으로 핀 몸통을 가운데에
                          + PopupOpenStatus · NaverMapLink  운영 중 판정 · nmap URL
                          + PopupDetailFormat  기간 · 카드 기간 · 운영 시간 표기
                          + PopupCollectionFeature · View  더보기 2열 목록, 중복 제거
@@ -850,8 +875,8 @@ Features DetailV2        + PopupDetailFeature · View  근처 목록 · 카드 �
                          + PopupDetailClient  getNearbyPopupList 포함
                          + PopupDetailSkeletonView  새 배치
                          + Localizable.xcstrings  상세 문구 + 새 문구 14개
-                         + PopupDetailFeatureV2DemoApp.swift  근처 데모 값, 카드 이동 없음
-                         + Project.swift (PopupDetailFeatureV2)  타깃 3개 · 번들 ID .v2 (D-15) · KakaoShareManager 복사
+                         + PopupDetailFeatureV2DemoApp.swift  카드 5개씩, 지도 키 넣기, 카드 이동 없음
+                         + Project.swift (PopupDetailFeatureV2)  타깃 3개 · 번들 ID .v2 (D-15) · Demo는 앱 번들 ID · 지도 키 · KakaoShareManager 복사
 Domain                   ~ PopupUsecaseProtocol · Impl  + getNearbyPopupList
                          ~ PopupRepositoryProtocol  + getNearbyPopupList
                          ~ PopupDetail  + sourceLink · + recommendedAudience (Q2)
@@ -859,7 +884,7 @@ Domain                   ~ PopupUsecaseProtocol · Impl  + getNearbyPopupList
 Data                     ~ PopupRepositoryImpl  + getNearbyPopupList
                          ~ V2PopupAPI  + nearby /user/popups/{uuid}/nearby
                          ~ PopupDetailDTO · PopupFieldMapping  출처 판별 매핑 · + recommendedAudience (Q2)
-Shared                   ~ PPColor (DSKit)  + successSubtle (운영 중 배지 배경)
+Shared                   ~ PPColor (DSKit)  + successSubtle (운영 중 배지 배경) · + brandStrong (시안 진한 주황, D-17)
                          (그대로) NMapsMap (ThirdParty)  Project.swift 그대로
                          (그대로) PopPangListKit (ThirdParty)  VerticalGridLayout 2열
 Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 이름
@@ -871,7 +896,7 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
                          ~ MainTabFeatureTests  래퍼 delegate · 목록 push · 닫기 (탭 · 검색)
 문서                     ~ Docs/architecture · Docs/development  api-v2-migration · architecture · design-system · poppang-listkit · tca-navigation · testing
 
-흐름: MainTabFeature · View → PopupDetailDestinationFeature(path delegate), MainTabFeature · View → PopupCollectionFeature · View(push), SearchDestinationFeature → PopupCollectionFeature · View(push), PopupDetailDestinationFeature → PopupDetailFeature · View(Scope), PopupDetailFeature · View → 상세 섹션 뷰 · PopupPosterCard(배치), 상세 섹션 뷰 · PopupPosterCard → PopupLocationMapView(지도 상자), 상세 섹션 뷰 · PopupPosterCard → PopupOpenStatus · NaverMapLink(판정 · URL), 상세 섹션 뷰 · PopupPosterCard → PopupDetailFormat(표기), PopupDetailFeature · View → PopupDetailClient(근처 · 연관), PopupDetailClient → PopupUsecaseProtocol · Impl(근처 조회), PopupUsecaseProtocol · Impl → PopupRepositoryProtocol(위임), PopupRepositoryImpl → PopupRepositoryProtocol(채택), PopupRepositoryImpl → V2PopupAPI(asyncRequest), PopupDetailDTO · PopupFieldMapping → PopupDetail(toEntity), PopupDetailDTO · PopupFieldMapping → PopupSourceLink(출처 판별), PopupLocationMapView → NMapsMap (ThirdParty), PopupCollectionFeature · View → PopPangListKit (ThirdParty)(격자), Project.swift · Dependencies (MainTab) → Project.swift (PopupDetailFeatureV2)(의존)
+흐름: MainTabFeature · View → PopupDetailDestinationFeature(path delegate), MainTabFeature · View → PopupCollectionFeature · View(push), SearchDestinationFeature → PopupCollectionFeature · View(push), PopupDetailDestinationFeature → PopupDetailFeature · View(Scope), PopupDetailFeature · View → 상세 섹션 뷰 · PopupPosterCard(배치), 상세 섹션 뷰 · PopupPosterCard → PopupLocationMapView · ContainerView(지도 상자), 상세 섹션 뷰 · PopupPosterCard → PopupOpenStatus · NaverMapLink(판정 · URL), 상세 섹션 뷰 · PopupPosterCard → PopupDetailFormat(표기), PopupDetailFeature · View → PopupDetailClient(근처 · 연관), PopupDetailClient → PopupUsecaseProtocol · Impl(근처 조회), PopupUsecaseProtocol · Impl → PopupRepositoryProtocol(위임), PopupRepositoryImpl → PopupRepositoryProtocol(채택), PopupRepositoryImpl → V2PopupAPI(asyncRequest), PopupDetailDTO · PopupFieldMapping → PopupDetail(toEntity), PopupDetailDTO · PopupFieldMapping → PopupSourceLink(출처 판별), PopupLocationMapView · ContainerView → NMapsMap (ThirdParty), PopupCollectionFeature · View → PopPangListKit (ThirdParty)(격자), Project.swift · Dependencies (MainTab) → Project.swift (PopupDetailFeatureV2)(의존)
 ```
 
 구현은 안 그림과 같은 레이어 · 타입을 건드렸어요. 상세 모듈의 타입은 D-15에 따라 모두 새 모듈 `PopupDetailFeatureV2`에 있어서 그림에서는 추가(+)예요. 기존 `PopupDetailFeature`는 develop과 같아서 그림과 파일 표에 없어요. 안에 없던 타입은 표기 도우미 `PopupDetailFormat` 하나이고, 안에 없던 레이어는 주석 한 줄을 고친 `Tuist`예요. 문서 레이어는 안 그림에 없었지만 체크리스트 `대상:`에 있던 문서예요.
@@ -899,6 +924,17 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 | --- | --- | --- |
 | `Projects/Features/PopupDetailFeatureV2/Sources/Support/PopupDetailFormat.swift` | 기간 "yy.MM.dd ~ yy.MM.dd", 카드 기간 "MM.dd ~ MM.dd", 운영 시간 "HH:mm – HH:mm"을 방문 정보 섹션과 포스터 카드가 함께 써서 한 곳에 모았어요 | D-12 |
 | `Projects/Features/PopupDetailFeatureV2/` 전체, `Projects/Features/MainTabFeature/Project.swift`, `MainTabFeatureDependencies.swift`, `Docs/architecture/architecture.md`, `Tuist/Package.swift` | 사용자가 기존 모듈을 두고 새 V2 모듈로 진행하라고 해서 8단계를 더했어요. MainTab 의존성 변경은 승인을 받았어요 | D-15 |
+| `Projects/Features/PopupDetailFeatureV2/Project.swift`(Demo 번들 ID · `NMFClientID` · `Secrets.xcconfig`), `Demo/Sources/PopupDetailFeatureV2DemoApp.swift`(지도 키 넣기), `Sources/Presentation/Sections/PopupLocationMapView.swift`(마커 순서 · 가운데 맞춤) | 사용자가 데모에서 지도가 안 보인다고 해서 키를 넣었고, 키를 넣고 보니 마커가 안 보이거나 어긋나서 고쳤어요 | D-5 |
+| `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets`(새 아이콘 9개), `Sources/Presentation/Sections/PopupDetailStyle.swift`(새 파일: 좌우 여백 · 아이콘), `PopupDetailFeatureView.swift`, `Sections/` 섹션 뷰 7개, `Demo/Sources/PopupDetailFeatureV2DemoApp.swift`(카드 5개씩), `Docs/architecture/design-system.md` | 사용자가 Figma 시안과 다른 부분(아이콘 · 더보기 · 크기)을 반영하고, 지도 마커를 가운데에 두고, 데모 카드를 5개씩 넣어 달라고 했어요. 9단계로 더했어요 | D-16 |
+| `Projects/Shared/DSKit/Sources/Token/PPColor.swift`(`brandStrong`), `PopupDetailFeatureView.swift`(공유 버튼 색), `Sections/PopupVisitInfoSection.swift`(아이콘 색), `Docs/architecture/design-system.md`(색 표) | 사용자가 공유 버튼이 시안보다 밝다고 알려 시안 색으로 바꿨어요. DSKit 공개 토큰 추가는 승인을 받았어요 | D-17 |
+| `Sections/PopupDetailStyle.swift`(`PopupDetailText`), `PopupDetailFeatureView.swift`, `Sections/` 섹션 뷰 6개(대표 이미지 · 방문 정보 · 소개 · SNS · 카드 목록 · 포스터 카드) | 사용자가 자간 · 행간이 시안과 같은지 물어, 비교해 보니 앱이 자간 +2% · 행간 약 1.59배로 시안보다 넓어서 맞췄어요 | D-18 |
+| `Demo/Sources/PopupDetailFeatureV2DemoApp.swift`(데모 화면 스택) | 사용자가 데모에서 더보기를 눌러도 반응이 없다고 알려, 데모에도 delegate를 받는 스택을 넣었어요 | D-19 |
+
+**9단계에서 더한 파일** (`cee458c`, D-16)
+
+- 코드: `Projects/Features/PopupDetailFeatureV2/Sources/Presentation/Sections/PopupDetailStyle.swift`
+- 아이콘 에셋: `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Contents.json`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/Contents.json`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_back.imageset/Contents.json`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_back.imageset/detail_back.svg`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_calendar.imageset/Contents.json`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_calendar.imageset/detail_calendar.svg`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_chevron_right.imageset/Contents.json`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_chevron_right.imageset/detail_chevron_right.svg`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_clock.imageset/Contents.json`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_clock.imageset/detail_clock.svg`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_copy.imageset/Contents.json`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_copy.imageset/detail_copy.svg`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_eye.imageset/Contents.json`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_eye.imageset/detail_eye.svg`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_instagram.imageset/Contents.json`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_instagram.imageset/detail_instagram.svg`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_navigation.imageset/Contents.json`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_navigation.imageset/detail_navigation.svg`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_pin.imageset/Contents.json`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_pin.imageset/detail_pin.svg`
+- 고친 파일은 위 파일 표의 V2 모듈 파일(`PopupDetailFeatureView.swift`, 섹션 뷰 7개, Demo 앱)과 `Docs/architecture/design-system.md`예요.
 
 **바꾸지 않고 쓴 것**
 
@@ -944,6 +980,16 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 - `git diff --exit-code 21ebbd9 -- Projects/Features/PopupDetailFeature` 종료 코드 0(커밋 뒤 실행)
 - Release 기기용 빌드는 기준을 옮긴 뒤 다시 돌리지 않았어요. 앱이 링크하는 코드는 `dd54a45` 기준에서 확인한 것과 같아요
 
+9단계(Figma 시안 반영, 커밋 전에 실행):
+
+- `mise exec -- tuist generate --no-open` 종료 코드 0
+- V2 Demo 빌드 명령(`-scheme PopupDetailFeatureV2Demo`, iPhone 17 · iOS 27) `** BUILD SUCCEEDED **`
+- V2 상세 테스트 명령(iPhone 16 Pro · iOS 18.3) `** TEST SUCCEEDED **`, 4개 묶음 29개 통과
+- `PopPangApp` 빌드 명령(`xcodebuild -scheme PopPangApp`, iPhone 16 Pro) 종료 코드 0
+- Orca 에뮬레이터(iPhone 17 · iOS 27)에 V2 Demo를 설치해 띄우고(`simctl launch` 종료 코드 0) 위에서 아래까지 넘기며 시안과 비교했어요. 지도 핀 위치는 스크린샷 픽셀로 쟀어요(9단계 셋째 항목)
+- 진한 주황(D-17) 뒤: V2 Demo 빌드 `** BUILD SUCCEEDED **`, V2 상세 테스트 29개 통과(종료 코드 0), `PopPangApp` 빌드 종료 코드 0. 스크린샷 픽셀로 공유 버튼과 세 아이콘이 #E8590C인 것을 봤어요
+- 행간 · 자간(D-18)과 데모 스택(D-19) 뒤: V2 Demo 빌드 종료 코드 0(경고는 TCA `@Reducer` 매크로 전개의 Sendable 경고뿐), V2 상세 테스트 종료 코드 0(xcresult: 29개 중 29개 통과), `PopPangApp` 빌드 `** BUILD SUCCEEDED **`. Orca 에뮬레이터에서 줄 간격 · 배지 높이를 스크린샷으로 재고, 더보기 → 목록 → 상세 → 뒤로를 눌러 봤어요
+
 **범위에서 뺀 것**
 
 - 전체 화면 사진 보기(Q5)예요. develop의 기존 모듈에는 #166으로 들어왔고, V2로 옮길지는 Q8에서 정해요.
@@ -953,8 +999,9 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 
 - 새 파일을 넣을 때마다 `make regen` 대신 `mise exec -- tuist generate --no-open`으로 workspace를 다시 만들었어요. 워크트리에는 `Secrets.xcconfig` 같은 비밀 설정이 없어 생성 검사가 멈춰서, 원본 체크아웃 파일을 가리키는 심볼릭 링크를 두었어요. 링크는 git이 무시해서 diff에 없어요.
 - 주석 처리돼 쓰이지 않던 리뷰 미리보기 뷰(`ReviewPreviewSection` · `ReviewCell`)를 옛 하위 뷰와 함께 지웠어요. 그래서 문구 키 "리뷰 %lld개" · "신고"도 지웠어요(D-14).
-- 방문 정보 아이콘은 디자인처럼 브랜드 색이고, 길찾기 아이콘은 시스템 아이콘 `location`이에요(D-11).
-- 데모 앱에는 상세를 쌓는 스택이 없어서 카드 · 더보기를 눌러도 화면이 바뀌지 않아요. 파일 머리 주석에 적었어요.
+- 방문 정보 아이콘은 브랜드 색이에요. 아이콘은 처음에 시스템 아이콘으로 그렸다가(D-11), 9단계에서 Figma 시안의 선 아이콘으로 바꿨어요(D-16).
+- 데모 앱은 6단계에서 상세를 쌓는 스택이 없어 카드 · 더보기를 눌러도 화면이 바뀌지 않았어요. 9단계에서 데모 전용 스택(D-19)을 넣어 지금은 더보기 목록과 카드 상세가 쌓여요.
+- V2 Demo의 번들 ID는 8단계에서 `com.poppang.demo.popupdetail.v2`로 만들었다가, 지도 키를 쓰려고 앱과 같은 `kr.co.poppang.PopPang`으로 바꿨어요. 같은 시뮬레이터에 본 앱이 깔려 있으면 데모가 그 앱을 덮어써요.
 - 1~7단계는 기존 모듈 `PopupDetailFeature`를 고쳤고, 사용자 요청(D-15)으로 8단계에서 그 결과를 새 모듈 `PopupDetailFeatureV2`로 옮겼어요. 기존 모듈은 develop 상태로 되돌렸어요. 기존 모듈의 `Interface/` 폴더(어느 타깃에도 속하지 않음, `modules.md`)는 새 모듈에 복사하지 않았어요.
 - 커밋하기 전에 브랜치를 `feat/popup-detail-v2`로 옮기면서 기준을 최신 `origin/develop`(`21ebbd9`)으로 바꿨어요. 그 사이 develop에는 기존 상세 모듈의 전체 화면 사진 보기(#166)가 들어왔고, 이 브랜치는 기존 모듈을 건드리지 않아요. 바꾼 기준에서 빌드와 테스트를 다시 돌렸어요(검증 결과의 "기준을 옮긴 뒤").
 
@@ -971,6 +1018,11 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 - 2026-12-08: 7단계에서 `nmap`을 앱 설정에 더하고 `testing.md` 표를 고쳤어요. 앱 빌드와 테스트 세 묶음, Demo 빌드가 모두 종료 코드 0이에요. 실기기 확인은 기기가 없어 남았어요.
 - 2026-12-08: 사용자 요청으로 8단계(D-15)를 더해 새 모듈 `PopupDetailFeatureV2`로 옮겼어요. 기존 모듈은 develop 상태로 되돌리고, MainTab 의존성 · import와 문서를 고쳤어요. V2 상세(29개) · 기존 상세(8개) · MainTab(14개) 테스트, 두 Demo 빌드, 앱 빌드가 모두 종료 코드 0이에요.
 - 2026-12-08: 브랜치를 `feat/popup-detail-v2`로 옮기고 기준을 `origin/develop` `21ebbd9`로 바꿨어요. 그 사이 develop에 기존 상세 모듈의 전체 화면 사진 보기(#166)가 들어와 Q8을 더했어요. 바꾼 기준에서 빌드 · 테스트가 모두 종료 코드 0이고, 구현을 `a511cd2` · `2f39606` 두 커밋으로 나눠 커밋했어요.
+- 2026-12-08: 사용자가 데모에서 네이버 지도가 안 보인다고 알려 V2 Demo에 앱과 같은 지도 키 · 번들 ID를 넣었어요. 지도가 그려지자 마커가 안 보이고 가운데가 어긋나는 문제가 드러나 `PopupLocationMapView`를 고쳤어요. V2 Demo 빌드, V2 상세 테스트(29개), 앱 빌드가 모두 종료 코드 0이고, Orca 에뮬레이터(iPhone 17 · iOS 27)에서 지도와 가운데 마커를 봤어요.
+- 2026-12-09: 사용자 요청으로 9단계(D-16)를 더해 Figma 시안(2432:8829)을 반영했어요. 시안 아이콘 9개를 V2 모듈 에셋으로 넣고(지구본 제외), 크기 · 배지 · 더보기 · 카드 · 하단 막대를 맞췄어요. 지도는 임시 주황 핀을 넣고 pivot으로 가운데에 맞췄어요. 데모 카드는 섹션마다 5개예요. V2 Demo 빌드, V2 상세 테스트(29개), 앱 빌드가 모두 성공했고, Orca 에뮬레이터에서 시안과 나란히 비교했어요.
+- 2026-12-09: 사용자가 공유 버튼이 시안보다 밝다고 알려, DSKit에 `PPColor.brandStrong`(#E8590C)을 더하고 공유 버튼과 방문 정보 아이콘을 그 색으로 칠했어요(D-17). 빌드 · 테스트가 모두 성공했고, 스크린샷 픽셀로 색을 확인했어요.
+- 2026-12-09: 사용자가 자간 · 행간이 시안과 같은지 물어 비교했어요. 앱은 자간 +2% · 행간 약 1.59배, 시안은 자간 -1% · 행간 1.38~1.45배였어요. 승인을 받아 V2 안에 글자 역할 `PopupDetailText`를 두고 시안 값으로 맞췄어요(D-18). 글꼴은 S-Core Dream 그대로예요.
+- 2026-12-09: 사용자가 데모에서 더보기가 반응이 없다고 알려, 데모 전용 스택(D-19)을 넣었어요. 빌드 · 테스트(29개)가 모두 성공했고, Orca 에뮬레이터에서 더보기 → 목록 → 카드 상세 → 뒤로를 눌러 봤어요.
 
 ### 버전 히스토리
 
@@ -980,5 +1032,10 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 | 2026-12-08 | 승인 뒤 1~7단계 구현 반영, 구현 기록 추가, 남은 결정 정리 (커밋 전) |
 | 2026-12-08 | D-15 · 8단계 추가, 새 모듈 `PopupDetailFeatureV2`로 옮긴 결과로 구현 기록 다시 만듦 (커밋 전) |
 | 2026-12-08 | `feat/popup-detail-v2`로 옮기고 기준 `21ebbd9`로 갱신, Q8 추가, 커밋 `a511cd2` · `2f39606` 반영 |
+| 2026-12-08 | V2 Demo 지도 키, 지도 미리보기 마커 표시 · 가운데 맞춤 반영 (커밋 전) |
+| 2026-12-09 | D-16 · 9단계(Figma 시안 반영, 임시 지도 핀, 데모 카드 5개) 추가 (커밋 전) |
+| 2026-12-09 | D-17 진한 주황 토큰 `brandStrong` 추가, 공유 버튼 · 방문 정보 아이콘 색 반영 (커밋 전) |
+| 2026-12-09 | D-18 글자 행간 · 자간 시안 값 반영, D-19 데모 화면 스택 추가 (커밋 전) |
+| 2026-12-09 | 9단계까지의 구현을 `cee458c`로 커밋, 상태 줄 갱신 |
 
 </details>

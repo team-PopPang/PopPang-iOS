@@ -27,6 +27,8 @@
 
 Figma 같은 디자인 원본이 없다. 그래서 토큰의 역할과 단계는 2026-10-09 기준 화면 코드에서 많이 쓰는 값으로 정했다.
 
+화면 하나 단위로는 Figma 시안을 따르는 화면이 있다. 팝업 상세(`PopupDetailFeatureV2`)는 Figma 「팝업 상세 v2 (개선안)」(파일 `asdKpjfFHPVtvKvDT3mMLs`, 노드 2432:8829)을 따른다. 시안의 진한 주황은 `brandStrong` 토큰으로 더했고, 그 밖에 토큰에 없는 색 · 여백 · 모서리는 가장 가까운 토큰으로 그린다. 시안의 선 아이콘(뒤로 · 눈 · 핀 · 달력 · 시계 · 복사 · 길찾기 · › · 인스타그램)은 DSKit이 아니라 그 모듈의 `Resources/Assets.xcassets/Icon`에 템플릿 이미지로 있다. 다른 화면에서도 쓰게 되면 DSKit으로 옮긴다.
+
 ## 색
 
 색은 역할 이름(`PPColor`)으로 고른다. 각 토큰은 기존 팔레트(`UIConstants.swift`의 `Color.mainOrange` 등)를 가리킨다. UIKit에서는 `PPColor.brand.uiColor`처럼 쓴다.
@@ -35,6 +37,7 @@ Figma 같은 디자인 원본이 없다. 그래서 토큰의 역할과 단계는
 | --- | --- | --- | --- |
 | `brand` | `mainOrange` | #FF7A00 | 주요 버튼 배경, 강조 글자·아이콘 |
 | `brandSubtle` | `subOrange2` | #FFF6ED | 브랜드 색을 옅게 깐 배경 |
+| `brandStrong` | (팔레트 없음, `Color(hex:)`) | #E8590C | 브랜드 색보다 진한 주황. 피그마 "팝업 상세 v2 (개선안)"(2432:8829)을 따르는 팝업 상세의 공유 버튼 배경과 주소·기간·운영 시간 아이콘. 다른 화면의 주요 버튼은 `brand`를 쓴다. |
 | `textPrimary` | `mainBlack` | #333333 | 본문 글자 |
 | `textStrong` | `subBlack` | #000000 | 가장 진한 글자 |
 | `textSecondary` | `mainGray` | #777777 | 보조 설명 글자 |

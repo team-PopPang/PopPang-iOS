@@ -74,15 +74,17 @@
           "kind": "add",
           "name": "상세 섹션 뷰 · PopupPosterCard",
           "lines": [
-            "대표 이미지 · 방문 정보 · 소개 · SNS · 카드 목록"
+            "대표 이미지 · 방문 정보 · 소개 · SNS · 카드 목록",
+            "Figma 시안 모양 · 선 아이콘 (D-16)"
           ]
         },
         {
           "id": "mapView",
           "kind": "add",
-          "name": "PopupLocationMapView",
+          "name": "PopupLocationMapView · ContainerView",
           "lines": [
-            "NMFMapView, 제스처 끔, 마커 1"
+            "NMFMapView, 제스처 끔, 임시 주황 핀",
+            "pivot으로 핀 몸통을 가운데에"
           ]
         },
         {
@@ -146,7 +148,7 @@
           "kind": "add",
           "name": "PopupDetailFeatureV2DemoApp.swift",
           "lines": [
-            "근처 데모 값, 카드 이동 없음"
+            "카드 5개씩, 지도 키 넣기, 카드 이동 없음"
           ]
         },
         {
@@ -155,7 +157,7 @@
           "name": "Project.swift (PopupDetailFeatureV2)",
           "lines": [
             "타깃 3개 · 번들 ID .v2 (D-15)",
-            "KakaoShareManager 복사"
+            "Demo는 앱 번들 ID · 지도 키 · KakaoShareManager 복사"
           ]
         }
       ]
@@ -236,7 +238,8 @@
           "kind": "mod",
           "name": "PPColor (DSKit)",
           "lines": [
-            "+ successSubtle (운영 중 배지 배경)"
+            "+ successSubtle (운영 중 배지 배경)",
+            "+ brandStrong (시안 진한 주황, D-17)"
           ]
         },
         {
