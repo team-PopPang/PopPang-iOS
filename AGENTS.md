@@ -59,6 +59,7 @@ Codex, Claude Code 같은 AI 에이전트가 이 저장소에서 지킬 규칙�
 - `Domain`은 다른 프로젝트 모듈에 의존하지 않는다. DTO, Moya, SDK 타입을 `Domain`에 들이지 않는다.
 - 외부 SDK 선언은 `Projects/Shared/ThirdParty/Project.swift`와 `Tuist/Package.swift`에 모은다. product type은 링크 위험이 크므로 근거 없이 바꾸지 않는다.
 - `*.xcodeproj`, `*.xcworkspace`, `Derived/` 같은 Tuist 생성물은 직접 고치지 않는다.
+- SwiftUI 화면은 섹션 · 버튼 같은 하위 view를 모두 `struct`로 나눈다. `some View` 계산 프로퍼티 · 함수, `@ViewBuilder` 프로퍼티 · 함수로 뷰를 만들지 않는다. 하위 view에는 `body`에서 읽는 값과 `onXxx` 이벤트 closure만 넘긴다. 기준은 [TCA Feature 작성 규칙](Docs/architecture/tca-feature.md#하위-view-나누기)에 있다.
 
 ## 4. 작업 중 판단 기준
 
