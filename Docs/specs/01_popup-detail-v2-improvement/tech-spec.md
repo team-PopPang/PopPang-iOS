@@ -2,7 +2,7 @@
 
 - 프로젝트: PopPang-iOS
 - 브랜치: `feat/popup-detail-v2` (`origin/develop` `21ebbd9`에서 땀). 스펙은 `dd54a45`에서 쓰기 시작했어요
-- 상태: 구현 중 (2026-12-09, 8/9단계, `cee458c`). Demo 지도 키 · 마커 수정, 9단계 Figma 시안 반영(D-16 · D-17 · D-18), 데모 화면 스택(D-19)까지 커밋했어요. 7단계는 빌드 · 테스트 종료 코드 0이고 실기기 확인만 남았어요. 질문 Q8(전체 화면 사진 보기를 V2로 옮길지)이 미정이에요
+- 상태: 구현 중 (2026-12-09, 9/10단계, `2e3b4aa`). 9단계 Figma 시안 반영(D-16 · D-17), 데모 화면 스택(D-19), 10단계 Noto Sans KR 글자 맞추기(D-20 · D-21 · D-22)까지 커밋했어요. 7단계는 실기기 확인만 남았어요. 질문 Q8(전체 화면 사진 보기를 V2로 옮길지)이 미정이에요
 - 작성일: 2026-12-08
 - 출처: 사용자 요청(2026-12-08) "global planning2스킬로 기획해서 spec라는폴더를 이플젝루트에두고 그폴더에 기획만들어줄래", 첨부 디자인 "팝업 상세 v2 (개선안)", 팀 슬랙 대화(서버 · Android 답변)
 - 같은 내용: `tech-spec.html`
@@ -30,7 +30,7 @@ SNS · 홈페이지       ~ 출처 버튼 1개
 ```
 
 - 공유 · 찜 · 조회 기록과 로딩 방식(스켈레톤, 실패 시 자동 재시도)은 그대로예요. 스켈레톤 모양만 새 배치에 맞춰요.
-- 크기 · 아이콘 · 하단 공유 막대 모양은 Figma 시안 「팝업 상세 v2 (개선안)」(2432:8829)을 따라요(D-16). 글자 행간과 자간도 시안 값이에요(D-18).
+- 크기 · 아이콘 · 하단 공유 막대 모양은 Figma 시안 「팝업 상세 v2 (개선안)」(2432:8829)을 따라요(D-16). 글자도 시안과 같은 Noto Sans KR이고, 크기 · 굵기 · 행간 · 자간 · 색이 시안 값이에요(D-20 · D-21 · D-22).
 - 추천 대상 카드는 서버가 값을 줄 때만 보여요. 지금 상세 응답에는 이 값이 없어서 처음에는 안 보여요.
 
 ### ② 운영 시간 안이면 서울 시간 기준으로 "운영 중"이 보여요
@@ -129,6 +129,7 @@ instaPostUrl 하나 → 출처 버튼 1개
 - 스켈레톤 모양을 새 배치에 맞추고, 새 문구를 ko · en · ja로 넣어요.
 - 새 상세 화면은 새 모듈 `PopupDetailFeatureV2`에 두고 앱은 이 모듈을 써요. 기존 `PopupDetailFeature`는 develop 상태 그대로 남겨요(D-15).
 - 화면 모양은 Figma 시안(2432:8829)을 따르고, 시안의 선 아이콘을 V2 모듈에 넣어요. 지구본만 쓰지 않아요(D-16).
+- 상세 화면 글자는 시안과 같은 Noto Sans KR로 그리고, 크기 · 굵기 · 행간 · 자간 · 색을 시안 값으로 맞춰요(D-20 · D-21 · D-22). 다른 화면 글자는 그대로예요.
 
 이번에 하지 않아요.
 
@@ -163,7 +164,9 @@ Q1~Q7은 2026-12-08 체크리스트를 승인할 때 모두 추천대로 정했�
 - **본 앱의 지도 미리보기**: V2 Demo는 앱과 같은 지도 키 · 번들 ID로 시뮬레이터에서 지도와 마커가 그려지는 것을 봤어요. 본 앱은 로그인해야 상세에 갈 수 있어서 화면으로 보지 못했어요. 7단계 기기 확인에서 봐요.
 - **좌표 범위**: Android는 위도 -90~90, 경도 -180~180, (0,0) 제외로 검사해요. 네이버 문서는 위도 31.43~44.35, 경도 122.37~132.00이라고 적었어요. 범위 밖 좌표면 네이버지도 길찾기가 실패할 수 있어요.
 - **시안 아이콘의 출처**: Figma 시안(2432:8829)의 선 아이콘은 오픈소스 Lucide 아이콘(ISC 라이선스)과 모양이 같아요. 디자이너가 다른 출처에서 가져왔다면 라이선스가 달라질 수 있어요. 디자이너에게 출처를 확인해요.
-- **시안과 다른 값**: 진한 주황(D-17) 밖에 시안의 색 · 여백 · 모서리 중 DSKit 토큰에 없는 값은 가장 가까운 토큰으로 그려서 조금씩 달라요(여백 · 모서리는 1~4pt). 행간 · 자간은 시안 값이지만(D-18), 글꼴이 시안(Noto Sans KR)과 앱(S-Core Dream)이 달라 같은 크기여도 글자 폭이 조금 달라요. 주소 · 기간 · 운영 시간(시안 16pt)과 "이 근처 다른 팝업" 제목(시안 21pt)은 DSKit에 그 크기가 없어 15pt · 20pt로 그려요. 행간이 "auto"인 한 줄 글자(배지 등)는 글꼴 고유 줄 높이를 써서 조회수 배지가 시안(30pt)보다 1.5pt쯤 높아요.
+- **시안과 다른 값**: 글자는 시안과 같은 글꼴 · 크기 · 굵기 · 색이고, 한 줄 글자의 높이도 시안과 같아요(D-20 · D-21 · D-22). 두 줄로 넘어가는 팝업 이름만 74pt로 시안(72pt)보다 2pt 높아요(D-21). 여백 · 모서리 중 DSKit 토큰에 없는 값은 가장 가까운 토큰으로 그려서 1~4pt씩 달라요. 조회수 배지 높이 32pt(시안 30pt), 카드 목록 제목과 카드 사이 20pt(시안 18pt), 포스터 모서리 10pt(시안 8pt), 소개 섹션 위 여백 24pt(시안 28pt), 소개 제목 · 본문 · 추천 상자 사이 15pt(시안 16pt), 추천 상자 안쪽 여백 위아래 15pt · 좌우 20pt(시안 16pt · 18pt)예요.
+- **시안 글자 상자의 행간 설정**: 시안에서 행간이 "auto"인 글자 상자는 글자 크기의 약 1.2배 높이예요. Figma 설정 화면은 직접 보지 못했어요. 대신 시안 그림과 앱 화면의 글자 위치를 픽셀로 재서 0.5pt 안에서 같은 것을 봤어요. 설정이 다르면 한 줄 글자의 위아래 여백이 1~2pt 달라질 수 있어요.
+- **앱 용량**: Noto Sans KR 가변 글꼴 파일(10.4MB)이 앱에 한 번 들어가요. zip 최고 압축으로 5.3MB여서 App Store 내려받기 크기는 그보다 적게 늘 것으로 봐요. 실제 App Store 크기는 재지 않았어요. 글꼴을 쓰는 글자만 남겨 줄이는 일은 후속 작업이에요(D-20).
 - **지도 미리보기를 눌렀을 때**: 디자인 의도를 몰라요. Android는 동작이 없어서 iOS도 동작을 두지 않아요. 디자이너에게 확인해요.
 - **동영상 응답**: 동영상 응답이 어떤 모양인지 확인하지 못했어요. 대표 이미지는 사진만 그려요. 서버 응답 예로 확인해요. 기본 페이지 점은 숨기고, 시뮬레이터 데모에서 점이 없는 것을 봤어요.
 - **서버 경로 정리본**: 근처 팝업 경로는 서버가 공유한 모바일 API 정리본(40건)에 없어요. 경로 테스트의 기준 목록에 직접 더해요. 서버 정리본을 고칠지 서버에 알려요.
@@ -556,8 +559,11 @@ case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
 | D-15 | 새 상세 화면은 새 모듈 `PopupDetailFeatureV2`에 두고 MainTab이 이 모듈을 써요. 기존 `PopupDetailFeature`는 develop 상태로 되돌려 남기고 앱에서 쓰지 않아요. 타입 이름은 그대로이고 타깃 · 번들 ID에만 V2(`.v2`)를 붙여요 | 정한 사람: 사용자(2026-12-08 요청 "팝업상세모듈 지금꺼 두고 v버전 높인 새로운 모듈 하나만들어서 진행해"). 홈 · 달력 · 지도 · 인증 · 온보딩의 V2 모듈과 같은 방식이라, 문제가 생기면 MainTab 의존성만 되돌리면 돼요 |
 | D-16 | 상세 화면 모양은 Figma 시안 「팝업 상세 v2 (개선안)」(2432:8829)을 따라요. 아이콘은 시안의 선 아이콘 9개를 V2 모듈 에셋으로 넣고, 지구본은 쓰지 않아요(웹 주소 출처는 DSKit 집 모양 `homepage`). 색은 앱 브랜드 색(#FF7A00)을 그대로 쓰고, DSKit 토큰에 없는 값은 가장 가까운 토큰으로 그려요. 지도 미리보기는 임시 주황 핀을 쓰고 핀 몸통이 지도 한가운데에 오게 맞춰요. 색 부분은 대체됨: D-17 | 정한 사람: 사용자(2026-12-09 요청 "피그마 확인해서 상세페이지 디자인 다른부분 이걸로 참고해서 반영해 … 지구본만없게", "아이콘들도 다르고 … 더보기모양도 다르고", "지도에서 마커가 가운데가야하는데"). 계획의 Q1~Q3(홈페이지 아이콘, 브랜드 색, 가까운 토큰)은 승인 때 추천을 채택했어요. DSKit을 바꾸지 않아 다른 화면에 영향이 없어요 |
 | D-17 | 공유 버튼 배경과 주소 · 기간 · 운영 시간 아이콘은 시안의 진한 주황(#E8590C)으로 칠해요. 이 색은 DSKit 토큰 `PPColor.brandStrong`으로 더하고, 다른 화면의 `brand`(#FF7A00)는 그대로 둬요 | 정한 사람: 사용자(2026-12-09 "친구한테 공유하기 색상이 피그마는 더진한주황인데 시뮬은 조금 밝은 주황같은이유" 뒤 계획 승인, 범위는 추천대로 버튼과 아이콘). 화면 코드에 hex 색을 쓰지 않는 규칙이라 토큰을 먼저 더했어요. 값만 더해서 다른 화면 색은 바뀌지 않아요 |
-| D-18 | 상세 화면 글자는 앱 글꼴(S-Core Dream)과 DSKit 글자 크기 · 굵기를 그대로 쓰고, 행간과 자간만 시안 값으로 맞춰요. 자간은 글자 크기의 -1%(팝업 이름만 -2%)예요. 행간은 시안에 pt 값이 있는 글자(팝업 이름 36, 주소 · 기간 · 시간 23, 보조 주소 · 카드 기간 20, 소개 본문 26, 추천 항목 22, 카드 이름 24)는 그 값을, "auto"인 글자는 글꼴 고유 줄 높이를 써요. V2 모듈의 `PopupDetailText`에 모으고 DSKit 기본값(행간 1.4배, 자간 +2%)은 바꾸지 않아요 | 정한 사람: 사용자(2026-12-09 "자간행간 폰트도 피그마랑 같은지봐" 뒤 계획 승인, Q1 글꼴은 추천대로 S-Core Dream 유지). DSKit 기본값을 바꾸면 앱 모든 화면 글자가 함께 바뀌어서 V2 안에만 뒀어요 |
+| D-18 | 상세 화면 글자는 앱 글꼴(S-Core Dream)과 DSKit 글자 크기 · 굵기를 그대로 쓰고, 행간과 자간만 시안 값으로 맞춰요. 자간은 글자 크기의 -1%(팝업 이름만 -2%)예요. 행간은 시안에 pt 값이 있는 글자(팝업 이름 36, 주소 · 기간 · 시간 23, 보조 주소 · 카드 기간 20, 소개 본문 26, 추천 항목 22, 카드 이름 24)는 그 값을, "auto"인 글자는 글꼴 고유 줄 높이를 써요. V2 모듈의 `PopupDetailText`에 모으고 DSKit 기본값(행간 1.4배, 자간 +2%)은 바꾸지 않아요. 대체됨: D-20 · D-21 · D-22 | 정한 사람: 사용자(2026-12-09 "자간행간 폰트도 피그마랑 같은지봐" 뒤 계획 승인, Q1 글꼴은 추천대로 S-Core Dream 유지). DSKit 기본값을 바꾸면 앱 모든 화면 글자가 함께 바뀌어서 V2 안에만 뒀어요 |
 | D-19 | 데모 앱은 데모 전용 스택(`PopupDetailDemoFeature`)으로 상세의 더보기 · 카드 선택 delegate를 받아 더보기 목록과 카드 상세를 쌓아요. 가짜 client는 데모 전체가 하나를 함께 써서 `-demoDetail failed`는 처음 연 상세의 첫 요청만 실패해요 | 정한 사람: 사용자(2026-12-09 "더보기 누르면 왜아무반응없니" 뒤 계획 승인). 앱의 탭 공통 스택(`MainTabFeature`)과 같은 delegate를 받아 상세 모듈 코드는 바꾸지 않아요 |
+| D-20 | 상세 화면 글자는 시안과 같은 Noto Sans KR(Regular · Medium · Bold)로 그려요. 굵기 축이 있는 가변 글꼴 파일 하나(10.4MB, SIL OFL 1.1)를 DSKit 글꼴 폴더에 넣고 `UIFont.notoSansKR(_:size:)`로 굵기 400 · 500 · 700을 골라요. 글꼴에 없는 일본 한자(営 · 読 · 込 · 戻)는 시스템 글꼴로 채워서 일본어 "営業中" 배지는 두 글꼴이 섞여요. 시안에 없는 글자(복사 토스트 · 없는 팝업 화면 · 출처 버튼의 "X" · 관리자 버튼)와 다른 화면은 S-Core Dream 그대로예요 | 정한 사람: 사용자(2026-12-09 "Noto Sans KR로 피그마랑 똑같이 맞추는 계획 세워줘" 뒤 "진행해"). 계획의 Q3(앱 용량 10.4MB 증가 수용, 글꼴 줄이기는 후속)과 Q4(일본어 글꼴 섞임 수용)는 추천을 채택했어요. 다른 화면이 같은 글꼴을 쓰게 되어도 파일이 한 번만 들어가도록 DSKit에 뒀어요 |
+| D-21 | 글자 줄 높이는 시안 글자 상자 높이와 같게 맞춰요. 시안 값이 Noto 고유 줄 높이(크기의 1.448배)보다 작으면 위아래 여백을 음수로 줘서 줄이고, 시안에 pt 값이 없는 "auto" 글자는 시안 상자 높이(크기의 약 1.2배)를 써요. SwiftUI가 음수 줄 간격을 무시해서, 두 줄로 넘어가는 팝업 이름은 74pt로 시안(72pt)보다 2pt 높아요 | 정한 사람: 사용자(계획 Q2 "SwiftUI로 줄일 수 없으면 그대로 둬요" 추천 채택). 줄 간격까지 맞추려면 제목을 UIKit 글자 뷰로 바꿔 줄바꿈 · 말줄임 · VoiceOver를 다시 맞춰야 해서 비용이 커요. 한 줄 글자는 시안과 같은 높이예요 |
+| D-22 | 시안에만 있는 글자색 12개(바탕색 포함), 주소 · 기간 · 운영 시간 16pt와 "이 근처 다른 팝업" 21pt, 이름 위 칩(#D9530B 글자, #FDEFE6 바탕, 모서리 8)과 카드 칩 여백은 V2 모듈 `PopupDetailStyle.swift`(`PopupDetailColor` · `PopupDetailText` · `PopupDetailLayout`)에 두고 DSKit 토큰으로 더하지 않아요. `design-system.md`의 화면 코드 규칙에 이 예외를 적어요 | 정한 사람: 사용자(계획 Q1 추천 채택). #111 · #1A1A1A · #222처럼 비슷한 회색을 앱 전체 토큰에 더하면 다른 화면이 고를 색만 늘어요. 진한 주황(D-17)은 다른 화면도 쓸 브랜드 색이라 토큰으로 더한 것과 달라요 |
 
 ### 질문
 
@@ -756,6 +762,22 @@ case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
 - [x] 글자 행간 · 자간을 시안 값으로 맞춰요(D-18). `PopupDetailStyle.swift`에 글자 역할 `PopupDetailText` 16개와 `popupDetailText(_:)`를 두고, 섹션 뷰와 하단 막대의 `ppTextStyle`을 바꿔요. 복사 토스트 · X 글자 · 관리자 버튼은 그대로예요. 확인: V2 Demo 빌드 명령 종료 코드 0, V2 상세 테스트 명령 종료 코드 0, 29개 통과, `PopPangApp` 빌드 명령 `** BUILD SUCCEEDED **`. 눈 확인: Orca 에뮬레이터 스크린샷에서 소개 본문 줄 간격 25.8pt(시안 26), 추천 항목 21.8pt(시안 22), 조회수 배지 높이 약 32pt(계산 31.5pt, 전 36.7pt, 시안 30pt)예요 (커밋 전)
 - [x] 데모에 화면 스택(`PopupDetailDemoFeature`, D-19)을 넣어 더보기 목록과 카드 상세가 쌓이게 해요. 확인: V2 Demo 빌드 명령 종료 코드 0, V2 상세 테스트 명령 종료 코드 0, 29개 통과. 눈 확인: Orca 에뮬레이터에서 "이 근처 다른 팝업"의 더보기 → 2열 목록, 목록 카드 → 상세, 뒤로 → 목록, 뒤로 → 처음 상세(스크롤 위치 유지)를 차례로 봤어요 (커밋 전)
 
+### 10. Noto Sans KR 글자 맞추기 (D-20 · D-21 · D-22)
+
+대상: DSKit 새 `Resources/Fonts/NotoSansKR-Variable.ttf` · `NotoSansKR-OFL.txt` · `Sources/Font/UIFont+NotoSansKR.swift` / V2 모듈 `Sections/PopupDetailStyle.swift`, 섹션 뷰 6개(대표 이미지 · 방문 정보 · 소개 · SNS · 카드 목록 · 포스터 카드), `PopupDetailFeatureView.swift`, 새 `Tests/PopupDetailTextTests.swift` / 문서 `design-system.md` · `localization.md`
+
+건드리지 않을 것: DSKit의 S-Core Dream 글꼴 · `ppTextStyle` · `ppStyleFont` · 토큰 · `PopupCategoryTag`, 다른 화면, 상세 모듈의 Reducer · State · Action, 여백 · 간격(이름 위 칩과 카드 칩만 예외), 기존 `PopupDetailFeature`
+
+완료 조건: `mise exec -- tuist generate --no-open`, V2 상세 테스트(글자 역할 테스트 포함), V2 Demo 빌드, `PopPangApp` 빌드가 모두 종료 코드 0이고, Orca 에뮬레이터 화면의 글자 위치를 12/8에 받은 시안 그림과 기준선으로 비교해 차이를 기록해요. 앱 용량은 글꼴을 넣기 전후로 재요
+
+- [x] 시험 작업(커밋 안 함)으로 글꼴 파일을 Mac CoreText 스크래치 도구로 열어 봐요. 확인: 눈 확인: 도구 출력을 읽었어요. 가변 글꼴 하나에 굵기 이름(Regular · Medium · Bold 등)이 들어 있고, 20pt 기본 줄 높이가 28.96pt(1.448배)예요. V2 일본어 문구 중 이 글꼴에 없는 글자는 営 · 読 · 込 · 戻였어요. iOS에서 굵기가 유지되는지와 SwiftUI의 음수 줄 간격은 아래 글자 역할 테스트로 확인했어요
+- [x] DSKit에 Noto Sans KR 가변 글꼴과 라이선스를 넣고 `UIFont.notoSansKR(_:size:)`를 더해요. 글꼴을 처음 쓸 때 등록하고, 굵기는 wght 축 값으로 고르고, 시스템 글꼴 대체 목록을 붙여요. 확인: `mise exec -- tuist generate --no-open` 종료 코드 0, 생성된 `TuistFonts+DSKit.swift`에 `NotoSansKR`이 생겼어요. 글꼴 파일 sha256은 google/fonts `ofl/notosanskr/NotoSansKR[wght].ttf`와 같아요 (`2e3b4aa`)
+- [x] `PopupDetailStyle.swift`에 시안 전용 색 `PopupDetailColor` 12개, 글자 역할 `PopupDetailText` 18개(글꼴 · 크기 · 행간 · 자간 · 색), 칩 값을 두고(D-22), `popupDetailText(_:)`가 줄 높이를 시안 상자 높이로 맞추게 해요(D-21). 이름 위 칩은 V2 전용 칩으로 그리고, 섹션 뷰의 따로 준 글자색을 지워요. 확인: V2 Demo 빌드 명령 종료 코드 0 (`2e3b4aa`)
+- [x] 글자 역할 테스트 `PopupDetailTextTests`를 더해요. 모든 역할이 Noto Sans KR · 시안 크기 · 굵기 축 값인지, "営"이 글리프가 있는 다른 글꼴로 채워지는지, 한 줄 높이가 시안 값인지, 굵기가 실제로 다르게 그려지는지 봐요. 확인: 첫 실행에서 두 줄 제목 높이 74pt(시안 72pt)로 1개 실패를 본 뒤, D-21대로 기대값을 "줄 사이만 글꼴 기본 간격이 남는다"로 바꿨어요. V2 상세 테스트 명령(iPhone 16 Pro) 종료 코드 0, `** TEST SUCCEEDED **`, 5개 묶음 34개 통과 (`2e3b4aa`)
+- [x] 앱과 데모를 빌드하고 시안과 비교해요. 확인: V2 Demo 빌드 명령(iPhone 17 · iOS 27) `** BUILD SUCCEEDED **`, `PopPangApp` 빌드 명령(iPhone 17) 종료 코드 0. 눈 확인: Orca 에뮬레이터 스크린샷을 시안 그림과 픽셀로 쟀어요. 시안 2배 그림과 비교한 기간 줄 · 카드 칩 · 카드 이름 · 카드 기간, 1배 그림과 비교한 추천 상자 제목 · 항목은 글자 위치 차이가 0.5pt 이하예요. 소개 본문 줄 간격은 26pt로 시안과 같아요. 소개 제목은 시안보다 3pt 위에 있는데, 섹션 위 여백(24pt, 시안 28pt) 차이 때문이에요. 1배 그림이라 1pt 안팎은 잴 수 없어요 (`2e3b4aa`)
+- [x] 앱 용량을 재요. 확인: `du -sk` · `find` · `zip -9` 명령 종료 코드 0. 시뮬레이터 Debug `PopPangApp.app`이 147,256KB이고 그 안에 글꼴 파일이 하나(10,414,588바이트, `DSKit.framework`)만 들어가요. 글꼴을 넣기 전 앱은 이 파일만큼 작아요. zip 최고 압축으로는 5,337,309바이트예요 (`2e3b4aa`)
+- [x] `design-system.md`(Noto 글꼴, 상세 전용 값의 예외, 운영 중 글자색)와 `localization.md`(일본 한자 대체)를 고쳐요. 확인: 눈 확인: 문서 diff를 읽었어요 (`2e3b4aa`)
+
 </details>
 
 ## 근거 1. iOS 코드 (develop `dd54a45`)
@@ -866,7 +888,7 @@ Features MainTabFeature  ~ MainTabFeature · View  탭 공통 Path에 popupColle
                          ~ PopupDetailDestinationFeature  + showPopupCollection delegate · [-relatedPopupSelected · deactivateCompleted-]
                          ~ Project.swift · Dependencies (MainTab)  의존성 · import를 PopupDetailFeatureV2로 (D-15)
 Features DetailV2        + PopupDetailFeature · View  근처 목록 · 카드 · 더보기 delegate · 화면 전환 closure 없음
-                         + 상세 섹션 뷰 · PopupPosterCard  대표 이미지 · 방문 정보 · 소개 · SNS · 카드 목록 · Figma 시안 모양 · 선 아이콘 (D-16)
+                         + 상세 섹션 뷰 · PopupPosterCard  대표 이미지 · 방문 정보 · 소개 · SNS · 카드 목록 · Figma 시안 모양 · 선 아이콘 (D-16) · 글자 역할 (D-21 · D-22)
                          + PopupLocationMapView · ContainerView  NMFMapView, 제스처 끔, 임시 주황 핀 · pivot으로 핀 몸통을 가운데에
                          + PopupOpenStatus · NaverMapLink  운영 중 판정 · nmap URL
                          + PopupDetailFormat  기간 · 카드 기간 · 운영 시간 표기
@@ -884,22 +906,24 @@ Domain                   ~ PopupUsecaseProtocol · Impl  + getNearbyPopupList
 Data                     ~ PopupRepositoryImpl  + getNearbyPopupList
                          ~ V2PopupAPI  + nearby /user/popups/{uuid}/nearby
                          ~ PopupDetailDTO · PopupFieldMapping  출처 판별 매핑 · + recommendedAudience (Q2)
-Shared                   ~ PPColor (DSKit)  + successSubtle (운영 중 배지 배경) · + brandStrong (시안 진한 주황, D-17)
+Shared                   + UIFont+NotoSansKR (DSKit)  Noto Sans KR 가변 글꼴 · OFL (D-20) · 일본 한자 대체 글꼴
+                         ~ PPColor (DSKit)  + successSubtle (운영 중 배지 배경) · + brandStrong (시안 진한 주황, D-17)
                          (그대로) NMapsMap (ThirdParty)  Project.swift 그대로
                          (그대로) PopPangListKit (ThirdParty)  VerticalGridLayout 2열
 Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 이름
 테스트                   ~ MobileAPIRouteTests · PopupRepositoryTests  nearby 경로(41건) · 응답 4개
                          + PopupDetailMappingTests  출처 판별 · 추천 대상
                          + PopupDetailFeatureTests (V2)  근처 · 카드 선택 · 더보기 · 비활성화
+                         + PopupDetailTextTests  글꼴 · 굵기 · 줄 높이 · 일본 한자 대체
                          + PopupOpenStatusTests · NaverMapLinkTests  운영 중 · 길찾기 URL
                          + PopupCollectionFeatureTests  카드 선택 · 중복 제거
                          ~ MainTabFeatureTests  래퍼 delegate · 목록 push · 닫기 (탭 · 검색)
-문서                     ~ Docs/architecture · Docs/development  api-v2-migration · architecture · design-system · poppang-listkit · tca-navigation · testing
+문서                     ~ Docs/architecture · Docs/development  api-v2-migration · architecture · design-system · localization · poppang-listkit · tca-navigation · testing
 
-흐름: MainTabFeature · View → PopupDetailDestinationFeature(path delegate), MainTabFeature · View → PopupCollectionFeature · View(push), SearchDestinationFeature → PopupCollectionFeature · View(push), PopupDetailDestinationFeature → PopupDetailFeature · View(Scope), PopupDetailFeature · View → 상세 섹션 뷰 · PopupPosterCard(배치), 상세 섹션 뷰 · PopupPosterCard → PopupLocationMapView · ContainerView(지도 상자), 상세 섹션 뷰 · PopupPosterCard → PopupOpenStatus · NaverMapLink(판정 · URL), 상세 섹션 뷰 · PopupPosterCard → PopupDetailFormat(표기), PopupDetailFeature · View → PopupDetailClient(근처 · 연관), PopupDetailClient → PopupUsecaseProtocol · Impl(근처 조회), PopupUsecaseProtocol · Impl → PopupRepositoryProtocol(위임), PopupRepositoryImpl → PopupRepositoryProtocol(채택), PopupRepositoryImpl → V2PopupAPI(asyncRequest), PopupDetailDTO · PopupFieldMapping → PopupDetail(toEntity), PopupDetailDTO · PopupFieldMapping → PopupSourceLink(출처 판별), PopupLocationMapView · ContainerView → NMapsMap (ThirdParty), PopupCollectionFeature · View → PopPangListKit (ThirdParty)(격자), Project.swift · Dependencies (MainTab) → Project.swift (PopupDetailFeatureV2)(의존)
+흐름: MainTabFeature · View → PopupDetailDestinationFeature(path delegate), MainTabFeature · View → PopupCollectionFeature · View(push), SearchDestinationFeature → PopupCollectionFeature · View(push), PopupDetailDestinationFeature → PopupDetailFeature · View(Scope), PopupDetailFeature · View → 상세 섹션 뷰 · PopupPosterCard(배치), 상세 섹션 뷰 · PopupPosterCard → PopupLocationMapView · ContainerView(지도 상자), 상세 섹션 뷰 · PopupPosterCard → PopupOpenStatus · NaverMapLink(판정 · URL), 상세 섹션 뷰 · PopupPosterCard → PopupDetailFormat(표기), PopupDetailFeature · View → PopupDetailClient(근처 · 연관), PopupDetailClient → PopupUsecaseProtocol · Impl(근처 조회), PopupUsecaseProtocol · Impl → PopupRepositoryProtocol(위임), PopupRepositoryImpl → PopupRepositoryProtocol(채택), PopupRepositoryImpl → V2PopupAPI(asyncRequest), PopupDetailDTO · PopupFieldMapping → PopupDetail(toEntity), PopupDetailDTO · PopupFieldMapping → PopupSourceLink(출처 판별), PopupLocationMapView · ContainerView → NMapsMap (ThirdParty), PopupCollectionFeature · View → PopPangListKit (ThirdParty)(격자), Project.swift · Dependencies (MainTab) → Project.swift (PopupDetailFeatureV2)(의존), 상세 섹션 뷰 · PopupPosterCard → UIFont+NotoSansKR (DSKit)(글꼴)
 ```
 
-구현은 안 그림과 같은 레이어 · 타입을 건드렸어요. 상세 모듈의 타입은 D-15에 따라 모두 새 모듈 `PopupDetailFeatureV2`에 있어서 그림에서는 추가(+)예요. 기존 `PopupDetailFeature`는 develop과 같아서 그림과 파일 표에 없어요. 안에 없던 타입은 표기 도우미 `PopupDetailFormat` 하나이고, 안에 없던 레이어는 주석 한 줄을 고친 `Tuist`예요. 문서 레이어는 안 그림에 없었지만 체크리스트 `대상:`에 있던 문서예요.
+구현은 안 그림과 같은 레이어 · 타입을 건드렸어요. 상세 모듈의 타입은 D-15에 따라 모두 새 모듈 `PopupDetailFeatureV2`에 있어서 그림에서는 추가(+)예요. 기존 `PopupDetailFeature`는 develop과 같아서 그림과 파일 표에 없어요. 안에 없던 타입은 표기 도우미 `PopupDetailFormat`, 10단계의 글꼴 `UIFont+NotoSansKR`(DSKit)과 테스트 `PopupDetailTextTests`이고, 안에 없던 레이어는 주석 한 줄을 고친 `Tuist`예요. 문서 레이어는 안 그림에 없었지만 체크리스트 `대상:`에 있던 문서예요.
 
 커밋: `a511cd2` (Data · Domain: 근처 팝업 API, 출처 링크 · 추천 대상), `2f39606` (상세 V2 모듈, MainTab · App · DSKit 연결, 문서). 테크 스펙과 `AGENTS.md`의 저장 경로는 그다음 커밋이에요.
 
@@ -929,6 +953,14 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 | `Projects/Shared/DSKit/Sources/Token/PPColor.swift`(`brandStrong`), `PopupDetailFeatureView.swift`(공유 버튼 색), `Sections/PopupVisitInfoSection.swift`(아이콘 색), `Docs/architecture/design-system.md`(색 표) | 사용자가 공유 버튼이 시안보다 밝다고 알려 시안 색으로 바꿨어요. DSKit 공개 토큰 추가는 승인을 받았어요 | D-17 |
 | `Sections/PopupDetailStyle.swift`(`PopupDetailText`), `PopupDetailFeatureView.swift`, `Sections/` 섹션 뷰 6개(대표 이미지 · 방문 정보 · 소개 · SNS · 카드 목록 · 포스터 카드) | 사용자가 자간 · 행간이 시안과 같은지 물어, 비교해 보니 앱이 자간 +2% · 행간 약 1.59배로 시안보다 넓어서 맞췄어요 | D-18 |
 | `Demo/Sources/PopupDetailFeatureV2DemoApp.swift`(데모 화면 스택) | 사용자가 데모에서 더보기를 눌러도 반응이 없다고 알려, 데모에도 delegate를 받는 스택을 넣었어요 | D-19 |
+| `Projects/Shared/DSKit/Resources/Fonts/`(Noto Sans KR 글꼴 · 라이선스), `Projects/Shared/DSKit/Sources/Font/UIFont+NotoSansKR.swift`, `Sections/PopupDetailStyle.swift`(`PopupDetailColor` · `PopupDetailText` · 칩 값), `PopupDetailFeatureView.swift`, `Sections/` 섹션 뷰 6개, `Tests/PopupDetailTextTests.swift`, `Docs/architecture/design-system.md`, `Docs/development/localization.md` | 사용자가 상세 글자가 Figma와 전혀 맞지 않는다며 Noto Sans KR로 똑같이 맞추자고 했어요. DSKit에 공개 함수와 글꼴 파일을 더하는 계획을 승인받아 10단계로 더했어요 | D-20 · D-21 · D-22 |
+
+**10단계에서 더한 파일** (`2e3b4aa`, D-20 · D-21 · D-22)
+
+- 글꼴: `Projects/Shared/DSKit/Resources/Fonts/NotoSansKR-Variable.ttf`, `Projects/Shared/DSKit/Resources/Fonts/NotoSansKR-OFL.txt`
+- 코드: `Projects/Shared/DSKit/Sources/Font/UIFont+NotoSansKR.swift`
+- 테스트: `Projects/Features/PopupDetailFeatureV2/Tests/PopupDetailTextTests.swift`
+- 고친 파일은 `PopupDetailStyle.swift`, `PopupDetailFeatureView.swift`, 섹션 뷰 6개(`PopupHeroImageSection` · `PopupVisitInfoSection` · `PopupIntroSection` · `PopupSourceSection` · `PopupCardListSection` · `PopupPosterCard`), `Docs/architecture/design-system.md`, `Docs/development/localization.md`예요.
 
 **9단계에서 더한 파일** (`cee458c`, D-16)
 
@@ -990,6 +1022,15 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 - 진한 주황(D-17) 뒤: V2 Demo 빌드 `** BUILD SUCCEEDED **`, V2 상세 테스트 29개 통과(종료 코드 0), `PopPangApp` 빌드 종료 코드 0. 스크린샷 픽셀로 공유 버튼과 세 아이콘이 #E8590C인 것을 봤어요
 - 행간 · 자간(D-18)과 데모 스택(D-19) 뒤: V2 Demo 빌드 종료 코드 0(경고는 TCA `@Reducer` 매크로 전개의 Sendable 경고뿐), V2 상세 테스트 종료 코드 0(xcresult: 29개 중 29개 통과), `PopPangApp` 빌드 `** BUILD SUCCEEDED **`. Orca 에뮬레이터에서 줄 간격 · 배지 높이를 스크린샷으로 재고, 더보기 → 목록 → 상세 → 뒤로를 눌러 봤어요
 
+10단계(Noto Sans KR 글자, `2e3b4aa` 커밋 전에 실행):
+
+- `mise exec -- tuist generate --no-open` 종료 코드 0
+- V2 상세 테스트 명령(iPhone 16 Pro · iOS 18.3) `** TEST SUCCEEDED **`, 5개 묶음 34개 통과. 첫 실행은 두 줄 제목 높이 74pt(기대 72pt)로 1개 실패했고, D-21대로 기대값을 바꾼 뒤 통과했어요
+- V2 Demo 빌드 명령(iPhone 17 · iOS 27) `** BUILD SUCCEEDED **`
+- `PopPangApp` 빌드 명령(`xcodebuild -scheme PopPangApp`, iPhone 17) 종료 코드 0, `** BUILD SUCCEEDED **`
+- 시뮬레이터 Debug 앱 147,256KB, 그 안의 글꼴 파일 10,414,588바이트 1개(zip 최고 압축 5,337,309바이트)
+- Orca 에뮬레이터(iPhone 17 · iOS 27)에서 대표 이미지부터 하단 막대까지 찍어 시안 그림과 글자 위치를 픽셀로 쟀어요(10단계 다섯째 항목)
+
 **범위에서 뺀 것**
 
 - 전체 화면 사진 보기(Q5)예요. develop의 기존 모듈에는 #166으로 들어왔고, V2로 옮길지는 Q8에서 정해요.
@@ -1023,6 +1064,7 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 - 2026-12-09: 사용자가 공유 버튼이 시안보다 밝다고 알려, DSKit에 `PPColor.brandStrong`(#E8590C)을 더하고 공유 버튼과 방문 정보 아이콘을 그 색으로 칠했어요(D-17). 빌드 · 테스트가 모두 성공했고, 스크린샷 픽셀로 색을 확인했어요.
 - 2026-12-09: 사용자가 자간 · 행간이 시안과 같은지 물어 비교했어요. 앱은 자간 +2% · 행간 약 1.59배, 시안은 자간 -1% · 행간 1.38~1.45배였어요. 승인을 받아 V2 안에 글자 역할 `PopupDetailText`를 두고 시안 값으로 맞췄어요(D-18). 글꼴은 S-Core Dream 그대로예요.
 - 2026-12-09: 사용자가 데모에서 더보기가 반응이 없다고 알려, 데모 전용 스택(D-19)을 넣었어요. 빌드 · 테스트(29개)가 모두 성공했고, Orca 에뮬레이터에서 더보기 → 목록 → 카드 상세 → 뒤로를 눌러 봤어요.
+- 2026-12-09: 사용자가 상세 글자가 Figma와 전혀 맞지 않는다고 알려 글자마다 시안 값과 앱 값을 나열했어요. 시안은 모두 Noto Sans KR이고 크기 · 색도 여러 곳이 달랐어요. 계획을 승인받아 10단계(D-20 · D-21 · D-22)를 더했어요. DSKit에 Noto Sans KR 가변 글꼴을 넣고, V2 글자 역할 18개를 시안 값으로 맞췄어요. 테스트 34개, Demo · 앱 빌드가 모두 종료 코드 0이에요. 스크린샷으로 잰 글자 위치는 소개 제목(섹션 위 여백 차이로 3pt 위) 밖은 시안과 0.5pt 안이에요. 계획의 Q5(Figma 행간 설정 확인)는 답이 없어 기준선 비교로 대신했어요.
 
 ### 버전 히스토리
 
@@ -1037,5 +1079,6 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 | 2026-12-09 | D-17 진한 주황 토큰 `brandStrong` 추가, 공유 버튼 · 방문 정보 아이콘 색 반영 (커밋 전) |
 | 2026-12-09 | D-18 글자 행간 · 자간 시안 값 반영, D-19 데모 화면 스택 추가 (커밋 전) |
 | 2026-12-09 | 9단계까지의 구현을 `cee458c`로 커밋, 상태 줄 갱신 |
+| 2026-12-09 | D-20 · D-21 · D-22 · 10단계(Noto Sans KR 글자, 시안 전용 색 · 칩) 추가, D-18 대체, 구현을 `2e3b4aa`로 커밋 |
 
 </details>

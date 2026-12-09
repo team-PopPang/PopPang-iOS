@@ -75,7 +75,7 @@
           "name": "상세 섹션 뷰 · PopupPosterCard",
           "lines": [
             "대표 이미지 · 방문 정보 · 소개 · SNS · 카드 목록",
-            "Figma 시안 모양 · 선 아이콘 (D-16)"
+            "Figma 시안 모양 · 선 아이콘 (D-16) · 글자 역할 (D-21 · D-22)"
           ]
         },
         {
@@ -234,6 +234,15 @@
       "name": "Shared",
       "boxes": [
         {
+          "id": "notoFont",
+          "kind": "add",
+          "name": "UIFont+NotoSansKR (DSKit)",
+          "lines": [
+            "Noto Sans KR 가변 글꼴 · OFL (D-20)",
+            "일본 한자 대체 글꼴"
+          ]
+        },
+        {
           "id": "token",
           "kind": "mod",
           "name": "PPColor (DSKit)",
@@ -301,6 +310,14 @@
           ]
         },
         {
+          "id": "textTests",
+          "kind": "add",
+          "name": "PopupDetailTextTests",
+          "lines": [
+            "글꼴 · 굵기 · 줄 높이 · 일본 한자 대체"
+          ]
+        },
+        {
           "id": "ruleTests",
           "kind": "add",
           "name": "PopupOpenStatusTests · NaverMapLinkTests",
@@ -335,7 +352,7 @@
           "name": "Docs/architecture · Docs/development",
           "lines": [
             "api-v2-migration · architecture · design-system",
-            "poppang-listkit · tca-navigation · testing"
+            "localization · poppang-listkit · tca-navigation · testing"
           ]
         }
       ]
@@ -430,6 +447,11 @@
       "from": "mainTabDeps",
       "to": "v2project",
       "label": "의존"
+    },
+    {
+      "from": "sections",
+      "to": "notoFont",
+      "label": "글꼴"
     }
   ]
 }

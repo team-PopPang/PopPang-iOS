@@ -27,7 +27,7 @@
 
 Figma 같은 디자인 원본이 없다. 그래서 토큰의 역할과 단계는 2026-10-09 기준 화면 코드에서 많이 쓰는 값으로 정했다.
 
-화면 하나 단위로는 Figma 시안을 따르는 화면이 있다. 팝업 상세(`PopupDetailFeatureV2`)는 Figma 「팝업 상세 v2 (개선안)」(파일 `asdKpjfFHPVtvKvDT3mMLs`, 노드 2432:8829)을 따른다. 시안의 진한 주황은 `brandStrong` 토큰으로 더했고, 그 밖에 토큰에 없는 색 · 여백 · 모서리는 가장 가까운 토큰으로 그린다. 시안의 선 아이콘(뒤로 · 눈 · 핀 · 달력 · 시계 · 복사 · 길찾기 · › · 인스타그램)은 DSKit이 아니라 그 모듈의 `Resources/Assets.xcassets/Icon`에 템플릿 이미지로 있다. 다른 화면에서도 쓰게 되면 DSKit으로 옮긴다.
+화면 하나 단위로는 Figma 시안을 따르는 화면이 있다. 팝업 상세(`PopupDetailFeatureV2`)는 Figma 「팝업 상세 v2 (개선안)」(파일 `asdKpjfFHPVtvKvDT3mMLs`, 노드 2432:8829)을 따른다. 시안의 진한 주황은 `brandStrong` 토큰으로 더했다. 글자는 시안과 똑같이 그린다. 글꼴은 시안의 Noto Sans KR이고, 시안 전용 글자색 · 크기 · 행간 · 칩 여백과 모서리는 토큰에 더하지 않고 그 모듈의 `PopupDetailStyle.swift`(`PopupDetailText` · `PopupDetailColor` · `PopupDetailLayout`)에 모은다. 그 밖에 토큰에 없는 여백 · 모서리는 가장 가까운 토큰으로 그린다. 시안의 선 아이콘(뒤로 · 눈 · 핀 · 달력 · 시계 · 복사 · 길찾기 · › · 인스타그램)은 DSKit이 아니라 그 모듈의 `Resources/Assets.xcassets/Icon`에 템플릿 이미지로 있다. 다른 화면에서도 쓰게 되면 DSKit으로 옮긴다.
 
 ## 색
 
@@ -49,7 +49,7 @@ Figma 같은 디자인 원본이 없다. 그래서 토큰의 역할과 단계는
 | `divider` | `mainGray5` | #EEEEEE | 구분선 |
 | `error` | `mainRed` | #DD0000 | 오류 안내 |
 | `success` | `mainGreen` | #006813 | 성공 안내 |
-| `successSubtle` | (팔레트 없음, `Color(hex:)`) | #E3F4EA | 성공 색 글자 뒤에 옅게 까는 배경. 팝업 상세의 "운영 중" 배지(글자는 `success`). Android 상세 배지와 같은 값이다. |
+| `successSubtle` | (팔레트 없음, `Color(hex:)`) | #E3F4EA | 성공 색 글자 뒤에 옅게 까는 배경. 팝업 상세의 "운영 중" 배지(글자는 시안 색 #1E8A4C, `PopupDetailColor.openBadge`). Android 상세 배지와 같은 값이다. |
 | `tabSelected` | (팔레트 없음, `Color(hex:)`) | #A3172B | 탭바에서 고른 탭의 아이콘·글자. 피그마 "팝팡 리뉴얼 최종" 탭바(2467:10374). 탭바 아이콘은 피그마 탭바 아이콘을 담은 `Tab/tab_*` 에셋이고(고르지 않으면 에셋 색 #9A9A9A), 고른 탭은 같은 아이콘 모양을 이 색으로 칠한다(선택용 에셋을 따로 두지 않는다). 찜 하트가 쓰는 `favorite`·`favorite_fill`과 이름을 나눴다. |
 
 - `subWhite2`, `bestPostTitle`, `bestPostAddress`는 각각 `mainGray3`, `subWhite`, `mainGray5`와 값이 같다. 그래서 새 값을 따로 정의하지 않고 그 색을 가리킨다.
@@ -84,6 +84,9 @@ Text(popup.roadAddress)
 - 행간은 글자 크기의 1.4배, 자간은 글자 크기의 0.02배다. `ppStyleFont`의 기본값과 같다.
 - UIKit에서는 `PPTextStyle.body1.uiFont()`로 글꼴을 얻는다.
 - SCDream에는 한자와 장음 기호(`ー`)가 없다. `UIFont.scdream`이 빠진 글자를 화면 언어에 맞는 시스템 고딕(일본어는 히라기노 고딕, 한국어는 Apple SD Gothic Neo)으로 채운다. ([다국어 문구](../development/localization.md#글꼴))
+- 앱 기본 글꼴은 S-Core Dream이다. Noto Sans KR(`UIFont.notoSansKR(_:size:)`, 굵기 `regular` · `medium` · `bold`)은 Figma 시안을 그대로 따르는 팝업 상세 v2에서만 쓴다.
+  - 파일은 `Resources/Fonts/NotoSansKR-Variable.ttf`이다. 굵기 축(wght) 하나에 모든 굵기를 담은 가변 글꼴이고, google/fonts에서 받았다. 크기는 10.4MB이고 라이선스는 OFL 1.1(`NotoSansKR-OFL.txt`)이다.
+  - Noto Sans KR의 기본 줄 높이는 글자 크기의 1.448배다(S-Core Dream은 1.194배). 그래서 시안 행간이 이보다 작으면 `ppStyleFont`로는 맞출 수 없다. 팝업 상세는 `popupDetailText`로 위아래 여백과 줄 간격을 줄여 맞춘다.
 - 예전 글꼴 토큰(`Font.largeTitle`, `title1`~`title3`, `caption1`~`caption3`, `bottomBtn`, `homeTitle`)은 쓰는 곳이 없어 지웠다. 이 가운데 `largeTitle`, `title2`, `title3`, `caption2`는 SwiftUI 기본 글꼴 이름과 겹쳤다.
 
 ## 여백과 모서리
@@ -123,7 +126,7 @@ Button(String(localized: "다음", bundle: .module)) { store.send(.nextTapped) }
 ## 화면 코드 규칙
 
 - 새로 쓰거나 고치는 화면은 `PPColor`, `ppTextStyle`, `PPSpacing`, `PPRadius`, `PPButtonStyle`을 쓴다.
-- 화면 코드에 hex 색, `.scdream(...)`, 여백·모서리 숫자를 직접 쓰지 않는다. DSKit 안의 토큰 정의와 구성 요소 구현은 예외다.
+- 화면 코드에 hex 색, `.scdream(...)`, 여백·모서리 숫자를 직접 쓰지 않는다. DSKit 안의 토큰 정의와 구성 요소 구현은 예외다. Figma 시안을 그대로 따르는 화면(지금은 팝업 상세 v2)이 그 모듈 스타일 파일 한 곳에 시안 값을 모으는 것도 예외다.
 - 누르는 영역은 `onTapGesture` 대신 `Button`으로 만든다. 그래야 VoiceOver가 버튼으로 읽고 눌림 효과도 적용된다.
 - 화면 문구는 모듈의 `Resources/Localizable.xcstrings`에 두고 `bundle: .module`로 읽는다. ([다국어 문구](../development/localization.md))
 - 기존 이름(`Color.mainOrange`, `ppStyleFont`, `MainOrangeButton` 등)은 그대로 동작한다. 기존 화면을 옮기는 작업은 아래 기준으로 따로 한다.
