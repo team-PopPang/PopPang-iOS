@@ -10,6 +10,7 @@
 - [포맷](#포맷)
 - [이름](#이름)
 - [접근 제어와 타입](#접근-제어와-타입)
+- [SwiftUI view](#swiftui-view)
 - [switch와 guard](#switch와-guard)
 - [클로저와 메모리](#클로저와-메모리)
 - [동시성](#동시성)
@@ -158,6 +159,11 @@ var title: String {
     }
 }
 ```
+
+## SwiftUI view
+
+- 화면을 그리는 코드는 섹션 · 버튼까지 각각 `struct ...: View`로 나눈다. `some View`를 돌려주는 계산 프로퍼티 · 함수와 `@ViewBuilder` 프로퍼티 · 함수로 뷰를 만들지 않는다.
+- 세부 기준과 예외는 [TCA Feature 작성 규칙](../architecture/tca-feature.md#하위-view-나누기)에 있다.
 
 ## switch와 guard
 

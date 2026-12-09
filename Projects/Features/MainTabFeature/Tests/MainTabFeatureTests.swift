@@ -157,6 +157,175 @@ struct MainTabFeatureTests {
         await store.receive(\.logoutNavigationTeardownCompleted)
         await store.receive(\.delegate)
     }
+
+    // MARK: - 팝업 상세 v2: 더보기 목록과 카드 이동
+
+    @Test("상세 래퍼가 상세의 카드 선택 · 더보기 · 리뷰 · 비활성화 알림을 화면 전환 요청으로 바꾼다")
+    func popupDetailDestinationMapsContentDelegates() async {
+        let popup = Popup.popupMock
+        let store = TestStore(
+            initialState: PopupDetailDestinationFeature.State(popupUuid: "popup-1", isAdmin: false)
+        ) {
+            PopupDetailDestinationFeature()
+        }
+
+        await store.send(.content(.delegate(.popupSelected(popupUuid: popup.popupUuid))))
+        await store.receive(\.delegate, .pushPopupDetail(popupUuid: popup.popupUuid))
+
+        await store.send(.content(.delegate(.moreTapped(kind: .nearby, popups: [popup]))))
+        await store.receive(\.delegate, .showPopupCollection(kind: .nearby, popups: [popup]))
+
+        await store.send(.content(.delegate(.reviewsTapped([]))))
+        await store.receive(\.delegate, .showReviews([]))
+
+        await store.send(.content(.delegate(.deactivated)))
+        await store.receive(\.delegate, .close)
+    }
+
+    @Test("탭 공통 스택: 상세의 더보기 요청이 목록 화면을 쌓는다")
+    func tabStackPushesPopupCollection() async {
+        let popup = Popup.popupMock
+        let (store, detailID) = makeTabStoreWithDetail()
+
+        await store.send(
+            .path(.element(id: detailID, action: .popupDetail(.delegate(
+                .showPopupCollection(kind: .related, popups: [popup])
+            ))))
+        )
+
+        #expect(store.state.core.path.count == 2)
+        guard case let .popupCollection(collectionState)? = store.state.core.path.last else {
+            Issue.record("popup collection path should be pushed")
+            return
+        }
+        #expect(collectionState == .init(kind: .related, popups: [popup]))
+    }
+
+    @Test("탭 공통 스택: 목록 화면에서 카드를 고르면 그 상세를 쌓는다")
+    func tabStackPushesDetailFromCollection() async {
+        let popup = Popup.popupMock2
+        var initialState = MainTabFeature.State(session: makeSession())
+        initialState.core.path.append(.popupCollection(.init(kind: .nearby, popups: [popup])))
+        guard let collectionID = initialState.core.path.ids.last else {
+            Issue.record("popup collection path should be appended")
+            return
+        }
+        let store = TestStore(initialState: initialState) {
+            MainTabFeature()
+        }
+        store.exhaustivity = .off
+
+        await store.send(
+            .path(.element(id: collectionID, action: .popupCollection(.delegate(
+                .popupSelected(popupUuid: popup.popupUuid)
+            ))))
+        )
+
+        #expect(store.state.core.path.count == 2)
+        guard case let .popupDetail(detailState)? = store.state.core.path.last else {
+            Issue.record("popup detail path should be pushed")
+            return
+        }
+        #expect(detailState.content.popupUuid == popup.popupUuid)
+        #expect(detailState.hidesSystemTabBar == false)
+    }
+
+    @Test("탭 공통 스택: 상세가 비활성화를 알리면 상세를 닫는다")
+    func tabStackClosesDetailWhenDeactivated() async {
+        let (store, detailID) = makeTabStoreWithDetail()
+
+        await store.send(.path(.element(id: detailID, action: .popupDetail(.content(.delegate(.deactivated))))))
+        await store.receive(\.path)
+
+        #expect(store.state.core.path.isEmpty)
+    }
+
+    @Test("검색 스택: 상세의 더보기 요청이 검색 스택에 목록 화면을 쌓는다")
+    func searchStackPushesPopupCollection() async {
+        let popup = Popup.popupMock
+        let (store, detailID) = makeSearchStoreWithDetail()
+
+        await store.send(
+            .path(.element(id: detailID, action: .popupDetail(.delegate(
+                .showPopupCollection(kind: .nearby, popups: [popup])
+            ))))
+        )
+
+        #expect(store.state.path.count == 2)
+        guard case let .popupCollection(collectionState)? = store.state.path.last else {
+            Issue.record("popup collection path should be pushed")
+            return
+        }
+        #expect(collectionState == .init(kind: .nearby, popups: [popup]))
+    }
+
+    @Test("검색 스택: 목록 화면에서 카드를 고르면 탭바를 숨긴 상세를 쌓는다")
+    func searchStackPushesDetailFromCollection() async {
+        let popup = Popup.popupMock2
+        var initialState = SearchDestinationFeature.State(userUuid: "user-1", nickname: "팝팡")
+        initialState.path.append(.popupCollection(.init(kind: .related, popups: [popup])))
+        guard let collectionID = initialState.path.ids.last else {
+            Issue.record("popup collection path should be appended")
+            return
+        }
+        let store = TestStore(initialState: initialState) {
+            SearchDestinationFeature()
+        }
+        store.exhaustivity = .off
+
+        await store.send(
+            .path(.element(id: collectionID, action: .popupCollection(.delegate(
+                .popupSelected(popupUuid: popup.popupUuid)
+            ))))
+        )
+
+        #expect(store.state.path.count == 2)
+        guard case let .popupDetail(detailState)? = store.state.path.last else {
+            Issue.record("popup detail path should be pushed")
+            return
+        }
+        #expect(detailState.content.popupUuid == popup.popupUuid)
+        #expect(detailState.hidesSystemTabBar)
+    }
+
+    @Test("검색 스택: 상세가 비활성화를 알리면 상세를 닫는다")
+    func searchStackClosesDetailWhenDeactivated() async {
+        let (store, detailID) = makeSearchStoreWithDetail()
+
+        await store.send(.path(.element(id: detailID, action: .popupDetail(.content(.delegate(.deactivated))))))
+        await store.receive(\.path)
+
+        #expect(store.state.path.isEmpty)
+    }
+}
+
+// MARK: - 상세가 쌓인 스택 만들기
+
+@MainActor
+private func makeTabStoreWithDetail() -> (TestStoreOf<MainTabFeature>, StackElementID) {
+    var initialState = MainTabFeature.State(session: makeSession())
+    initialState.core.path.append(.popupDetail(.init(popupUuid: "popup-1", isAdmin: false)))
+    let id = initialState.core.path.ids.last!
+    let store = TestStore(initialState: initialState) {
+        MainTabFeature()
+    }
+    // 상세 화면 effect(불러오기)는 이 테스트의 관심 밖이라 스택 변화만 본다.
+    store.exhaustivity = .off
+    return (store, id)
+}
+
+@MainActor
+private func makeSearchStoreWithDetail() -> (TestStoreOf<SearchDestinationFeature>, StackElementID) {
+    var initialState = SearchDestinationFeature.State(userUuid: "user-1", nickname: "팝팡")
+    initialState.path.append(
+        .popupDetail(.init(popupUuid: "popup-1", isAdmin: false, hidesSystemTabBar: true))
+    )
+    let id = initialState.path.ids.last!
+    let store = TestStore(initialState: initialState) {
+        SearchDestinationFeature()
+    }
+    store.exhaustivity = .off
+    return (store, id)
 }
 
 private func makeSession() -> Shared<UserSession> {

@@ -270,11 +270,41 @@ private extension CalendarFeatureView {
 - store는 `let store: StoreOf<Feature>`로 받는다. `$store.scope(...)` binding이 필요할 때(`NavigationStack(path:)`, `.fullScreenCover(item:)`)만 `@Bindable var store`를 쓴다.
 - 이벤트는 closure 안에서 `store.send(...)`로 보낸다. binding은 `Binding(get:set:)` 계산 프로퍼티로 만들고 set에서 action을 보낸다.
 - 화면 전용 presentation 상태(`sheetRoute`)는 view의 `@State`에 둔다.
-- 하위 view는 파일 아래쪽 `private struct <Name>View: View`로 나눈다. 하위 view는 store 대신 값과 `onXxx` UI 이벤트 closure를 받는다.
+- 하위 view는 파일 아래쪽 `private struct <Name>View: View`로 나눈다. 하위 view는 store 대신 값과 `onXxx` UI 이벤트 closure를 받는다. 세부 기준은 아래 [하위 view 나누기](#하위-view-나누기)에 있다.
 - iOS 17 이상이라 `WithPerceptionTracking`과 `ViewStore`는 쓰지 않는다.
 - 화면 확인은 `#Preview`보다 Demo 앱 타깃을 쓴다.
 - view initializer에 화면 전환용 closure를 추가하지 않는다. ([TCA Navigation](tca-navigation.md#closure-구분))
 - 목록은 [PopPangListKit](poppang-listkit.md)을 따른다.
+
+### 하위 view 나누기
+
+화면을 그리는 코드는 모두 `struct ...: View`로 만든다. 섹션 하나, 버튼 하나, 배지 하나도 각각 구조체다.
+
+```swift
+// 금지: 변수 · 함수로 만든 뷰
+private var shareButton: some View { ... }
+@ViewBuilder private var openingHoursRow: some View { ... }
+private func infoIcon(_ icon: Icon) -> some View { ... }
+
+// 이렇게 쓴다: 필요한 값과 이벤트 closure만 받는 구조체
+private struct PopupShareButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) { ... }
+            .buttonStyle(PressableButtonStyle())
+    }
+}
+```
+
+- `some View`를 돌려주는 계산 프로퍼티 · 함수, `@ViewBuilder` 프로퍼티 · 함수로 뷰를 만들지 않는다. 이런 뷰는 부모 `body`를 계산할 때 함께 계산되어, SwiftUI가 따로 비교하거나 건너뛸 단위가 되지 못한다.
+  - 예외는 뷰를 새로 만들지 않고 모양만 입히는 수정자다: `ViewModifier`의 `body(content:)`, `View` extension 수정자(예: `popupDetailText(_:)`), `Binding`을 만드는 계산 프로퍼티, 접근성 라벨처럼 화면에 그리지 않는 `Text` 값.
+- 하위 view는 바뀌는 값을 읽지 않으면 부모 상태가 바뀌어도 SwiftUI가 그 `body`를 다시 계산하지 않을 수 있다. 그래서 하위 view에는 `body`에서 실제로 읽는 값만 넘긴다. 큰 모델이나 store를 통째로 넘기지 않는다.
+- 사용자 동작은 `onXxx` closure로 부모에게 넘기고, 부모가 `store.send(...)`나 화면 `@State`로 바꾼다. 하위 view는 `@ObservedObject` ViewModel이나 store를 구독하지 않는다. 객체 하나를 구독하면 그 객체의 어떤 값이 바뀌어도 `body`가 다시 계산될 수 있다.
+- 값이 없어서 그리지 않는 하위 view는 부르는 쪽에서 `if`로 거른다. 어떤 view가 그려지는지 부모 `body`에서 바로 보이게 하기 위해서다.
+- `ForEach`의 id와 `.id(...)`에는 그릴 때마다 바뀌는 값(`UUID()`, 시각 등)을 쓰지 않는다. id가 바뀌면 SwiftUI는 다른 view로 보고 그 안의 `@State`를 새로 만든다.
+- `.equatable()`은 부모 `body` 호출을 막지 않는다. 하위 view를 비교할 기준을 정할 뿐이다. 쓸 때는 `==`에서 화면 결과를 정하는 값만 비교하고 closure는 비교에서 뺀다.
+- 근거와 실험 결과는 [SwiftUI Diffing, 끝까지 파고들었습니다](https://indextrown.github.io/SwiftUI-diff/)에 있다. 팝업 상세 V2(`PopupDetailFeatureV2`)가 이 기준을 따른 예시다.
 
 ## 새 feature 예시
 

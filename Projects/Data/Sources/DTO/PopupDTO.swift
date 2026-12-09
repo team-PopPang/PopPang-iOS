@@ -73,4 +73,61 @@ enum PopupFieldMapping {
     static func mediaType(_ mediaType: String?) -> Popup.MediaType {
         mediaType.flatMap { Popup.MediaType(rawValue: $0.uppercased()) } ?? .image
     }
+
+    /// 게시물 링크 하나를 인스타그램 · X · 홈페이지 중 하나로 판별한다. 쓸 수 없으면 `nil`이다.
+    ///
+    /// 서버는 X에서 모은 게시물 앞에 `x_`를 붙인다(`x_<주소>` 또는 `x_<게시물 번호>`).
+    /// 순서는 Android `PopupSourceLink.kt`와 같다. 사용자 정보가 든 주소는 버리고, X 호스트 → `x_`+번호 →
+    /// 주소가 아님 → `x_`인데 X가 아님 → 인스타그램 호스트 → 그 밖의 http · https 순으로 본다.
+    static func sourceLink(instaPostUrl: String?, instaPostId: String?) -> PopupSourceLink? {
+        let raw = (instaPostUrl ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        let value = raw.hasPrefix(xPrefix) ? String(raw.dropFirst(xPrefix.count)) : raw
+        let url = httpURL(value)
+        let markedId = [raw, instaPostId ?? ""].lazy.compactMap(xStatusId).first
+        let host = url?.host(percentEncoded: false)?.lowercased() ?? ""
+        func matches(_ domain: String) -> Bool {
+            host == domain || host.hasSuffix(".\(domain)")
+        }
+
+        if let url, url.user(percentEncoded: true)?.isEmpty == false || url.password(percentEncoded: true)?.isEmpty == false {
+            return nil
+        }
+        if let url, matches("x.com") || matches("twitter.com") {
+            return .x(url)
+        }
+        if let markedId, let statusURL = URL(string: "https://x.com/i/web/status/\(markedId)") {
+            return .x(statusURL)
+        }
+        guard let url, raw.hasPrefix(xPrefix) == false else {
+            return nil
+        }
+        return matches("instagram.com") ? .instagram(url) : .website(url)
+    }
+
+    /// 추천 대상 문구의 앞뒤 공백을 뺀다. 비면 `nil`이다. 문구 안의 줄바꿈은 그대로 둔다.
+    static func recommendedAudience(_ text: String?) -> String? {
+        guard let trimmed = text?.trimmingCharacters(in: .whitespacesAndNewlines), trimmed.isEmpty == false else {
+            return nil
+        }
+        return trimmed
+    }
+
+    private static let xPrefix = "x_"
+
+    /// `x_` 뒤가 숫자뿐이면 그 숫자(X 게시물 번호)를 돌려준다.
+    private static func xStatusId(_ marker: String) -> String? {
+        guard marker.hasPrefix(xPrefix) else { return nil }
+        let id = marker.dropFirst(xPrefix.count)
+        guard id.isEmpty == false, id.allSatisfy({ $0.isASCII && $0.isNumber }) else { return nil }
+        return String(id)
+    }
+
+    /// 호스트가 있는 http · https 주소만 받는다.
+    private static func httpURL(_ value: String) -> URL? {
+        guard let url = URL(string: value),
+              let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https",
+              let host = url.host(percentEncoded: true), host.isEmpty == false
+        else { return nil }
+        return url
+    }
 }
