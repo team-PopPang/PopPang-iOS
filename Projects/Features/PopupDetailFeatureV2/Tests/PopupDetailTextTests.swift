@@ -4,7 +4,7 @@ import Testing
 import UIKit
 @testable import PopupDetailFeatureV2
 
-/// 상세 화면 글자 역할이 Figma 시안처럼 그려지는지 본다 (D-20, D-21).
+/// 상세 화면 글자 역할이 Figma 시안처럼 그려지는지 본다 (D-20, D-21, D-23).
 /// 값 표를 다시 적지 않고, 글꼴이 실제로 불러와지는지와 화면에 그린 높이 · 굵기를 확인한다.
 @MainActor
 struct PopupDetailTextTests {
@@ -76,16 +76,101 @@ struct PopupDetailTextTests {
         #expect(abs(height - text.lineHeight) < 0.5, "\(text): \(height)")
     }
 
-    /// SwiftUI는 음수 줄 간격(`lineSpacing`)을 0으로 다뤄서, 시안 행간(36)이 글꼴 기본 줄 높이(37.65)보다 작은
-    /// 두 줄 제목은 줄 사이 한 번만큼(1.65pt) 시안보다 높다. 위아래 여백은 줄어 한 줄일 때는 시안과 같다 (D-21).
-    /// 이 테스트가 실패하면 SwiftUI가 음수 줄 간격을 받기 시작한 것이니 시안 높이(72)로 기대값을 바꾼다.
-    @Test
-    func 두_줄_제목은_줄_사이만_글꼴_기본_간격이_남는다() {
-        let text = PopupDetailText.title
-        let height = Self.size(of: Text(verbatim: "스위트스팟\n10월 세션").popupDetailText(text)).height
-        let expected = text.lineHeight * 2 + (text.font.lineHeight - text.lineHeight)
+    /// 팝업 이름은 `PopupDetailLabel`(UILabel)로 그려서 줄 수와 상관없이 한 줄이 시안 행간(36)이다 (D-23).
+    /// SwiftUI `Text`는 음수 줄 간격을 무시해 두 줄이면 74pt가 된다.
+    @Test(arguments: [
+        ("스위트스팟 SPIN-OFF 26", 1),
+        ("스위트스팟 SPIN-OFF 26\n10월 세션", 2),
+        ("스위트스팟 SPIN-OFF 26 10월 세션 공간이 브랜드와 오프라인 경험을 만드는 방법", 2), // 넘치면 두 줄에서 자른다
+    ])
+    func 팝업_이름은_줄마다_시안_행간이다(name: String, lines: Int) {
+        let height = Self.size(of: PopupDetailLabel(text: name, style: .title, lineLimit: 2), width: 350).height
 
-        #expect(abs(height - expected) < 0.5, "2줄 제목: \(height), 기대: \(expected)")
+        #expect(abs(height - PopupDetailText.title.lineHeight * CGFloat(lines)) < 0.5, "\(name): \(height)")
+    }
+
+    /// UILabel로 그린 이름이 SwiftUI 글자(`popupDetailText`)와 같은 높이에 그려지는지 본다.
+    /// 둘 다 시안처럼 줄 위아래를 반씩 깎아야 같다.
+    @Test
+    func 팝업_이름_글자_높이가_SwiftUI_글자와_같다() throws {
+        let name = "스위트스팟 SPIN-OFF"
+        let swiftUIInk = try #require(Self.inkRows(of: Text(verbatim: name).popupDetailText(.title)))
+
+        let label = UILabel()
+        label.attributedText = PopupDetailText.title.attributedString(name)
+        label.numberOfLines = 2
+        label.frame = CGRect(origin: .zero, size: label.sizeThatFits(CGSize(width: 350, height: 1000)))
+        let labelInk = try #require(Self.inkRows(of: label))
+
+        #expect(abs(labelInk.top - swiftUIInk.top) <= 0.5, "UILabel \(labelInk) vs SwiftUI \(swiftUIInk)")
+        #expect(abs(labelInk.bottom - swiftUIInk.bottom) <= 0.5, "UILabel \(labelInk) vs SwiftUI \(swiftUIInk)")
+    }
+
+    /// 시안 행간이 "auto"인 글자만 크기의 약 5.6%만큼 위로 옮기고, 고정 행간 글자는 그대로 둔다 (D-25).
+    @Test(arguments: PopupDetailText.allCases)
+    func auto_행간_글자만_시안_높이로_옮긴다(text: PopupDetailText) {
+        if text.usesAutoLineHeight {
+            #expect(abs(text.glyphOffset + text.size * 0.056) < 0.01, "\(text): \(text.glyphOffset)")
+        } else {
+            #expect(text.glyphOffset == 0, "\(text): \(text.glyphOffset)")
+        }
+    }
+
+    /// "팝업 소개"(20pt, auto 행간)가 글상자 24pt 안에서 시안과 같은 높이에 그려지는지 본다.
+    /// 시안(2432:8899)을 재면 글자가 글상자 위에서 3.0 ~ 22.0에 있다. 옮기기 전에는 약 1pt 아래(4.3 ~ 22.7)였다.
+    @Test
+    func 섹션_제목_글자가_시안_높이에_그려진다() throws {
+        let view = Text(verbatim: "팝업 소개").popupDetailText(.sectionTitle)
+        let ink = try #require(Self.inkRows(of: view))
+
+        #expect(abs((ink.top + ink.bottom) / 2 - 12.5) <= 0.5, "\(ink)")
+    }
+
+    /// 추천 대상은 줄마다 항목 하나로 나눠 시안처럼 항목 사이를 띄운다. 글자는 바꾸지 않고 빈 줄만 버린다 (D-23).
+    @Test
+    func 추천_대상은_줄마다_항목_하나로_나눈다() {
+        let items = PopupRecommendedAudienceCard.items(from: "· 전시를 좋아하는 분\n\n· 주말에 성수를 찾는 분 \n")
+
+        #expect(items == ["· 전시를 좋아하는 분", "· 주말에 성수를 찾는 분"])
+    }
+
+    /// 그림에서 글자가 있는 첫 줄과 마지막 줄(pt)
+    private static func inkRows(of image: CGImage, scale: CGFloat) -> (top: CGFloat, bottom: CGFloat)? {
+        let width = image.width
+        let height = image.height
+        var pixels = [UInt8](repeating: 0, count: width * height * 4)
+        guard let context = CGContext(
+            data: &pixels,
+            width: width,
+            height: height,
+            bitsPerComponent: 8,
+            bytesPerRow: width * 4,
+            space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else { return nil }
+        context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+
+        let rows = (0..<height).filter { row in
+            (0..<width).contains { pixels[(row * width + $0) * 4 + 3] > 128 }
+        }
+        guard let top = rows.first, let bottom = rows.last else { return nil }
+        return (CGFloat(top) / scale, CGFloat(bottom + 1) / scale)
+    }
+
+    private static func inkRows(of view: some View) -> (top: CGFloat, bottom: CGFloat)? {
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 2
+        return renderer.cgImage.flatMap { inkRows(of: $0, scale: 2) }
+    }
+
+    private static func inkRows(of label: UILabel) -> (top: CGFloat, bottom: CGFloat)? {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 2
+        format.opaque = false
+        let image = UIGraphicsImageRenderer(bounds: label.bounds, format: format).image { context in
+            label.layer.render(in: context.cgContext)
+        }
+        return image.cgImage.flatMap { inkRows(of: $0, scale: 2) }
     }
 
     /// 크기가 같고 굵기만 다른 역할끼리 그려 비교한다. SwiftUI로 옮긴 뒤에도 굵기 축 값이 살아 있는지 본다.

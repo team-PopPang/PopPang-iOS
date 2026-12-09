@@ -17,7 +17,7 @@ struct PopupHeroImageSection: View {
 
     static let height: CGFloat = 340
     /// 조회수 · 사진 번호 배지 배경. 사진 위에서도 흰 글자가 읽히게 어둡게 깐다.
-    private static let badgeBackground = PPColor.textPrimary.opacity(0.85)
+    private static let badgeBackground = PopupDetailColor.heroBadgeBackground
 
     var body: some View {
         GeometryReader { geo in
@@ -44,8 +44,8 @@ struct PopupHeroImageSection: View {
                     Spacer()
                     photoNumber
                 }
-                .padding(.horizontal, PPSpacing.s15)
-                .padding(.bottom, PPSpacing.s15)
+                .padding(.horizontal, PopupDetailLayout.heroBadgeInset)
+                .padding(.bottom, PopupDetailLayout.heroBadgeInset)
                 .offset(y: -pull)
             }
             .frame(width: geo.size.width, height: Self.height, alignment: .top)
@@ -65,16 +65,16 @@ struct PopupHeroImageSection: View {
     }
 
     private var viewCountBadge: some View {
-        HStack(spacing: PPSpacing.s5) {
+        HStack(spacing: PopupDetailLayout.viewCountBadgeSpacing) {
             PopupDetailIcon.eye.image(size: Self.badgeIconSize)
                 .accessibilityHidden(true)
             Text("\(detail.viewCount)명이 봤어요", bundle: .module)
                 .popupDetailText(.badge)
         }
         .foregroundStyle(PPColor.background)
-        .padding(.vertical, PPSpacing.s8)
+        .padding(.vertical, PopupDetailLayout.heroBadgeVerticalPadding)
         .padding(.leading, PPSpacing.s12)
-        .padding(.trailing, PPSpacing.s15)
+        .padding(.trailing, PopupDetailLayout.viewCountBadgeTrailingPadding)
         .background(Capsule().fill(Self.badgeBackground))
     }
 
@@ -87,7 +87,7 @@ struct PopupHeroImageSection: View {
         if count > 0 {
             Text(verbatim: "\(min(selectedIndex, count - 1) + 1) / \(count)")
                 .popupDetailText(.badge)
-                .padding(.vertical, PPSpacing.s8)
+                .padding(.vertical, PopupDetailLayout.heroBadgeVerticalPadding)
                 .padding(.horizontal, PPSpacing.s12)
                 .background(Capsule().fill(Self.badgeBackground))
                 .accessibilityLabel(Text("사진 \(min(selectedIndex, count - 1) + 1) / \(count)", bundle: .module))

@@ -14,9 +14,8 @@ struct PopupTitleSection: View {
                 PopupDetailCategoryChip(text: category)
             }
 
-            Text(detail.name)
-                .popupDetailText(.title)
-                .lineLimit(2)
+            // 두 줄일 때도 줄 높이가 시안(36)과 같도록 UILabel로 그린다 (D-23).
+            PopupDetailLabel(text: detail.name, style: .title, lineLimit: 2)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -39,13 +38,17 @@ private struct PopupDetailCategoryChip: View {
     }
 }
 
-/// 방문 정보: 주소 줄과 복사, 기간, 운영 시간과 "운영 중" 배지, 지도 미리보기, 길찾기 버튼
+/// 방문 정보: 주소 줄과 복사, 기간, 운영 시간, 지도 미리보기, 길찾기 버튼
 struct PopupVisitInfoSection: View {
     @Environment(\.openURL) private var openURL
 
     let detail: PopupDetail
     /// 주소를 복사했을 때. 화면이 "복사되었습니다."를 보여 준다.
     let onCopyAddress: () -> Void
+
+    /// "운영 중" 배지를 그릴지. 판정이 기간과 시작 · 종료 시각만 봐서 휴무일 · 브레이크타임에도 배지가 뜨므로 지금은 숨긴다 (D-24).
+    /// 판정 규칙(`PopupOpenStatus`)과 배지 모양은 남겨 두어, 휴무 정보를 받으면 이 값만 바꿔 다시 켠다.
+    static let showsOpenBadge = false
 
     /// 정보 줄 아이콘 크기와, 아이콘을 담는 칸 크기. 칸이 줄 높이(36)를 정한다 (Figma 2432:8861).
     private static let iconSize: CGFloat = 20
@@ -56,7 +59,7 @@ struct PopupVisitInfoSection: View {
     private static let directionsHeight: CGFloat = 46
 
     var body: some View {
-        VStack(alignment: .leading, spacing: PPSpacing.s15) {
+        VStack(alignment: .leading, spacing: PopupDetailLayout.visitInfoSpacing) {
             VStack(alignment: .leading, spacing: PPSpacing.s4) {
                 addressRow
                 periodRow
@@ -97,7 +100,7 @@ struct PopupVisitInfoSection: View {
                         .frame(width: Self.copyButtonSize, height: Self.copyButtonSize)
                         .overlay(
                             RoundedRectangle(cornerRadius: PPRadius.medium)
-                                .stroke(PPColor.border, lineWidth: 1)
+                                .strokeBorder(PopupDetailColor.buttonBorder, lineWidth: 1)
                         )
                         .contentShape(Rectangle())
                 }
@@ -126,7 +129,7 @@ struct PopupVisitInfoSection: View {
         }
     }
 
-    /// 시작 · 종료 시각이 둘 다 있을 때만 그린다. 배지는 줄 오른쪽 끝에 두고, 서울 시각으로 매 분 다시 판정한다 (D-4).
+    /// 시작 · 종료 시각이 둘 다 있을 때만 그린다. 배지를 켜면 줄 오른쪽 끝에 두고, 서울 시각으로 매 분 다시 판정한다 (D-4, D-24).
     @ViewBuilder
     private var openingHoursRow: some View {
         if let hours = PopupDetailFormat.openingHours(open: detail.openTime, close: detail.closeTime) {
@@ -137,15 +140,17 @@ struct PopupVisitInfoSection: View {
 
                 Spacer(minLength: 0)
 
-                TimelineView(.everyMinute) { context in
-                    if PopupOpenStatus.isOpen(
-                        startDate: detail.startDate,
-                        endDate: detail.endDate,
-                        openTime: detail.openTime,
-                        closeTime: detail.closeTime,
-                        now: context.date
-                    ) {
-                        PopupOpenBadge()
+                if Self.showsOpenBadge {
+                    TimelineView(.everyMinute) { context in
+                        if PopupOpenStatus.isOpen(
+                            startDate: detail.startDate,
+                            endDate: detail.endDate,
+                            openTime: detail.openTime,
+                            closeTime: detail.closeTime,
+                            now: context.date
+                        ) {
+                            PopupOpenBadge()
+                        }
                     }
                 }
             }
@@ -160,7 +165,7 @@ struct PopupVisitInfoSection: View {
            NaverMapLink.isValidDestination(latitude: latitude, longitude: longitude) {
             PopupLocationMapView(latitude: latitude, longitude: longitude)
                 .frame(height: PopupLocationMapView.height)
-                .clipShape(RoundedRectangle(cornerRadius: PPRadius.medium))
+                .clipShape(RoundedRectangle(cornerRadius: PopupDetailLayout.mapCornerRadius))
                 .accessibilityHidden(true)
         }
     }
@@ -178,7 +183,7 @@ struct PopupVisitInfoSection: View {
             Button {
                 openNaverMap(link)
             } label: {
-                HStack(spacing: PPSpacing.s5) {
+                HStack(spacing: PopupDetailLayout.directionsSpacing) {
                     PopupDetailIcon.navigation.image(size: Self.directionsIconSize)
                         .accessibilityHidden(true)
                     Group {
@@ -194,8 +199,8 @@ struct PopupVisitInfoSection: View {
                 .foregroundStyle(PPColor.textPrimary)
                 .frame(maxWidth: .infinity, minHeight: Self.directionsHeight)
                 .overlay(
-                    RoundedRectangle(cornerRadius: PPRadius.medium)
-                        .stroke(PPColor.border, lineWidth: 1)
+                    RoundedRectangle(cornerRadius: PopupDetailLayout.mapCornerRadius)
+                        .strokeBorder(PopupDetailColor.buttonBorder, lineWidth: 1)
                 )
                 .contentShape(Rectangle())
             }
@@ -230,9 +235,9 @@ struct PopupOpenBadge: View {
         Text("운영 중", bundle: .module)
             .popupDetailText(.openBadge)
             .padding(.vertical, PPSpacing.s4 / 2)
-            .padding(.horizontal, PPSpacing.s5)
+            .padding(.horizontal, PopupDetailLayout.openBadgeHorizontalPadding)
             .background(
-                RoundedRectangle(cornerRadius: PPRadius.small)
+                RoundedRectangle(cornerRadius: PopupDetailLayout.openBadgeCornerRadius)
                     .fill(PPColor.successSubtle)
             )
     }

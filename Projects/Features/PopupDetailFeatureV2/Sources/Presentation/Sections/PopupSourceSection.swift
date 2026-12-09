@@ -34,8 +34,8 @@ struct PopupSourceButton: View {
                 .foregroundStyle(PPColor.textPrimary)
                 .frame(width: Self.size, height: Self.size)
                 .background(
-                    RoundedRectangle(cornerRadius: PPRadius.medium)
-                        .fill(PPColor.divider)
+                    RoundedRectangle(cornerRadius: PopupDetailLayout.sourceButtonCornerRadius)
+                        .fill(PopupDetailColor.sourceButtonBackground)
                 )
         }
         .buttonStyle(PressableButtonStyle())

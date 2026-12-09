@@ -110,7 +110,7 @@ public struct PopupDetailFeatureView: View {
 
                         PopupTitleSection(detail: detail)
                             .padding(.horizontal, PopupDetailLayout.horizontalPadding)
-                            .padding(.vertical, PPSpacing.s20)
+                            .padding(.vertical, PopupDetailLayout.titleVerticalPadding)
 
                         PopupDetailDivider()
 
@@ -119,27 +119,29 @@ public struct PopupDetailFeatureView: View {
                         }
                         .padding(.horizontal, PopupDetailLayout.horizontalPadding)
                         .padding(.top, PPSpacing.s12)
-                        .padding(.bottom, PPSpacing.s24)
+                        .padding(.bottom, PopupDetailLayout.visitInfoBottomPadding)
 
                         if PopupIntroSection.isVisible(detail) {
                             PopupDetailSectionBand()
                             PopupIntroSection(detail: detail)
                                 .padding(.horizontal, PopupDetailLayout.horizontalPadding)
-                                .padding(.vertical, PPSpacing.s24)
+                                .padding(.top, PopupDetailLayout.introTopPadding)
+                                .padding(.bottom, PopupDetailLayout.introBottomPadding)
                         }
 
                         if let sourceLink = detail.sourceLink {
                             PopupDetailSectionBand()
                             PopupSourceSection(link: sourceLink)
                                 .padding(.horizontal, PopupDetailLayout.horizontalPadding)
-                                .padding(.top, PPSpacing.s15)
-                                .padding(.bottom, PPSpacing.s24)
+                                .padding(.top, PopupDetailLayout.sourceTopPadding)
+                                .padding(.bottom, PopupDetailLayout.sourceBottomPadding)
                         }
 
                         cardLists
 
+                        // 하단 막대는 화면 아래 끝부터 잰 높이라 안전 영역을 더하지 않는다.
                         Spacer()
-                            .frame(height: proxy.safeAreaInsets.bottom + Self.bottomBarReservedHeight)
+                            .frame(height: Self.bottomBarReservedHeight)
                     }
                 }
                 // 사진을 상단 바 아래까지 깔기 때문에, 상단 바 아래 흐린 가장자리 효과가 사진을 흐린 띠로 덮지 않게 끈다.
@@ -160,18 +162,20 @@ public struct PopupDetailFeatureView: View {
                         store.send(.toggleLike)
                     }
                 )
+                .ignoresSafeArea(.container, edges: .bottom)
             }
         }
         .background(PPColor.background)
     }
 
     /// 비슷한 팝업과 근처 팝업. 하나라도 있으면 그 위에 구분 띠를 하나 두고, 두 섹션 사이에는 띠 없이 여백만 둔다 (R12, R13).
+    /// 시안은 섹션마다 위아래 여백이 28이라 두 섹션 사이는 56이다 (2432:8920, 2432:8933).
     @ViewBuilder
     private var cardLists: some View {
         if store.relatedPopupList.isEmpty == false || store.nearbyPopupList.isEmpty == false {
             PopupDetailSectionBand()
 
-            VStack(alignment: .leading, spacing: PPSpacing.s24 * 2) {
+            VStack(alignment: .leading, spacing: PopupDetailLayout.cardListVerticalPadding * 2) {
                 PopupCardListSection(
                     kind: .related,
                     popups: store.relatedPopupList,
@@ -186,7 +190,7 @@ public struct PopupDetailFeatureView: View {
                     onMore: { store.send(.moreTapped(.nearby)) }
                 )
             }
-            .padding(.vertical, PPSpacing.s24)
+            .padding(.vertical, PopupDetailLayout.cardListVerticalPadding)
         }
     }
 
@@ -232,16 +236,17 @@ private struct PopupDetailDivider: View {
     }
 }
 
-/// 섹션 사이의 굵은 회색 띠
+/// 섹션 사이의 굵은 회색 띠 (Figma 2432:8898)
 struct PopupDetailSectionBand: View {
     var body: some View {
         Rectangle()
-            .fill(PPColor.backgroundSecondary)
-            .frame(height: PPSpacing.s8)
+            .fill(PopupDetailColor.sectionBand)
+            .frame(height: PopupDetailLayout.sectionBandHeight)
     }
 }
 
 /// 하단 공유 · 찜 막대. 흰 배경 위에 가는 선을 두고, 큰 주황 공유 버튼과 찜 하트 · 찜 수를 둔다 (Figma 2432:8946).
+/// 시안처럼 화면 아래 끝에서 30 위에 버튼을 둔다. 그래서 화면은 이 막대를 아래 안전 영역까지 펼친다.
 private struct PopupDetailBottomBar: View {
     let detail: PopupDetail
     let onShare: () -> Void
@@ -249,8 +254,8 @@ private struct PopupDetailBottomBar: View {
 
     private static let buttonHeight: CGFloat = 60
     private static let heartSize: CGFloat = 30
-    /// 안전 영역 위로 막대가 차지하는 높이. 스크롤 끝 여백도 이 값을 쓴다.
-    static let height: CGFloat = PPSpacing.s15 + buttonHeight + PPSpacing.s5
+    /// 화면 아래 끝부터 막대가 차지하는 높이. 스크롤 끝 여백도 이 값을 쓴다.
+    static let height: CGFloat = PopupDetailLayout.bottomBarTopPadding + buttonHeight + PopupDetailLayout.bottomBarBottomPadding
 
     var body: some View {
         HStack(spacing: PPSpacing.s12) {
@@ -259,7 +264,7 @@ private struct PopupDetailBottomBar: View {
                     .popupDetailText(.share)
                     .frame(maxWidth: .infinity, minHeight: Self.buttonHeight)
                     .background(
-                        RoundedRectangle(cornerRadius: PPRadius.large)
+                        RoundedRectangle(cornerRadius: PopupDetailLayout.shareCornerRadius)
                             .fill(PPColor.brandStrong)
                     )
                     .contentShape(Rectangle())
@@ -281,8 +286,8 @@ private struct PopupDetailBottomBar: View {
                     .popupDetailText(.favoriteCount)
             }
         }
-        .padding(.top, PPSpacing.s15)
-        .padding(.bottom, PPSpacing.s5)
+        .padding(.top, PopupDetailLayout.bottomBarTopPadding)
+        .padding(.bottom, PopupDetailLayout.bottomBarBottomPadding)
         .padding(.horizontal, PopupDetailLayout.horizontalPadding)
         .background(PPColor.background)
         .overlay(alignment: .top) {

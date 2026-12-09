@@ -179,7 +179,7 @@ private extension PopupDetail {
     static let popupDetailDemo = PopupDetail(
         popupUuid: "popup-detail-demo",
         name: "더현대 서울 x 도시크랩",
-        // "운영 중" 배지를 볼 수 있게 오늘을 포함한 기간으로 둔다.
+        // 운영 중인 팝업처럼 오늘을 포함한 기간으로 둔다. "운영 중" 배지는 지금 숨겨 두었다(D-24).
         startDate: .popupDetailDemoDate(daysFromToday: -7),
         endDate: .popupDetailDemoDate(daysFromToday: 30),
         openTime: "10:00",

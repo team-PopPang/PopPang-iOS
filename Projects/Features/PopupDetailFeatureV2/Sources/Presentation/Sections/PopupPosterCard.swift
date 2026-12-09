@@ -25,11 +25,11 @@ struct PopupPosterCard: View {
                         .resizable()
                         .aspectRatio(contentMode: .fill)
                 }
-                .clipShape(RoundedRectangle(cornerRadius: PPRadius.medium))
+                .clipShape(RoundedRectangle(cornerRadius: PopupDetailLayout.posterCornerRadius))
                 .overlay(
                     // 밝은 포스터도 배경과 구분되게 아주 옅은 테두리를 두른다.
-                    RoundedRectangle(cornerRadius: PPRadius.medium)
-                        .stroke(PPColor.textStrong.opacity(0.04), lineWidth: 1)
+                    RoundedRectangle(cornerRadius: PopupDetailLayout.posterCornerRadius)
+                        .strokeBorder(PPColor.textStrong.opacity(0.04), lineWidth: 1)
                 )
 
             if let category = popup.recommendList.first {

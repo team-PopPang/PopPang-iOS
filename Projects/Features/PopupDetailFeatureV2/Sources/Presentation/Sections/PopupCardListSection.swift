@@ -12,7 +12,7 @@ struct PopupCardListSection: View {
 
     var body: some View {
         if popups.isEmpty == false {
-            VStack(alignment: .leading, spacing: PPSpacing.s20) {
+            VStack(alignment: .leading, spacing: PopupDetailLayout.cardListHeaderSpacing) {
                 HStack {
                     Text(kind.title)
                         .popupDetailText(kind.titleText)
