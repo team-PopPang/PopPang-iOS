@@ -2,7 +2,7 @@
 
 - 프로젝트: PopPang-iOS
 - 브랜치: `feat/popup-detail-v2` (`origin/develop` `21ebbd9`에서 땀). 스펙은 `dd54a45`에서 쓰기 시작했어요
-- 상태: 구현 중 (2026-12-09, 10/11단계 완료). 9단계 Figma 시안 반영(D-16 · D-17), 데모 화면 스택(D-19), 10단계 Noto Sans KR 글자 맞추기(D-20 · D-21 · D-22)에 이어 11단계 Figma 배치 통일(D-23 · D-25)과 "운영 중" 배지 숨김(D-24)까지 커밋했어요. 7단계는 실기기 확인만 남았어요. 질문 Q8(전체 화면 사진 보기를 V2로 옮길지)이 미정이에요
+- 상태: 구현 중 (2026-12-09, 11/12단계 완료). 9단계 Figma 시안 반영(D-16 · D-17), 데모 화면 스택(D-19), 10단계 Noto Sans KR 글자 맞추기(D-20 · D-21 · D-22)에 이어 11단계 Figma 배치 통일(D-23 · D-25)과 "운영 중" 배지 숨김(D-24), 12단계 화면 코드 구조체 분리(D-26)까지 커밋했어요. 7단계는 실기기 확인만 남았어요. 질문 Q8(전체 화면 사진 보기를 V2로 옮길지)이 미정이에요
 - 작성일: 2026-12-08
 - 출처: 사용자 요청(2026-12-08) "global planning2스킬로 기획해서 spec라는폴더를 이플젝루트에두고 그폴더에 기획만들어줄래", 첨부 디자인 "팝업 상세 v2 (개선안)", 팀 슬랙 대화(서버 · Android 답변)
 - 같은 내용: `tech-spec.html`
@@ -571,6 +571,7 @@ case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
 | D-23 | 상세 화면의 여백 · 모서리 · 테두리 · 띠 색도 시안 값으로 맞춰요. DSKit 토큰에 없는 값은 D-22처럼 V2 `PopupDetailLayout` · `PopupDetailColor`에 둬요. 시안은 테두리 두께도 크기에 넣으므로 테두리는 안쪽으로 그리고, 테두리 안 여백에 두께를 더해요. 팝업 이름은 UILabel을 감싼 `PopupDetailLabel`로 그려 두 줄이어도 줄 높이가 36이에요. 추천 대상은 받은 글자를 그대로 두고 줄마다 항목 하나로 나눠 시안처럼 8씩 띄워요. 하단 공유 막대는 시안처럼 화면 아래 끝에서 30 위에 버튼을 둬요. SNS 줄의 시안 프레임 폭(370)과 자리표시 색 · 글자는 따르지 않아요 | 정한 사람: 사용자(2026-12-09 "다 대조해서 완벽히 통일시키도록 수정해 승인", "uiviewrepresentable같은 uikit을 래핑하던가 그런식으로 하면 다 되지않을까 스유로안되는거"). SwiftUI로 안 되는 줄 높이만 UIKit으로 그려서 범위가 이름 한 곳이에요. SNS 프레임 폭은 다른 섹션과 오른쪽 끝이 어긋나는 시안 실수로 보고 따르지 않았어요 |
 | D-24 | "운영 중" 배지는 화면에 그리지 않아요. 판정 규칙(`PopupOpenStatus`, D-4)과 배지 모양은 남겨 두고 `PopupVisitInfoSection.showsOpenBadge`(지금 `false`)만 바꿔 다시 켜요 | 정한 사람: 사용자(2026-12-09 "운영중 태그 숨기는거도커밋헤", "운영중은 제거"). 판정이 기간과 시작 · 종료 시각만 봐서 휴무일 · 브레이크타임에도 배지가 떠요. 서버가 휴무 정보를 주면 다시 켜요 |
 | D-25 | 시안에서 행간이 "auto"인 글자(섹션 제목 · 칩 · 배지 · 더보기 · 길찾기 · 공유 · 찜 수 등 11개 역할)는 크기의 약 5.6%만큼 위로 옮겨 그려요(`PopupDetailText.glyphOffset`). 글상자 크기는 그대로예요. 고정 행간 글자는 옮기지 않아요 | 정한 사람: 사용자(2026-12-09 "글자크기, 자간, 행간, 폰트, 버튼크기 등등 정확히 일치하지 않는 부분이있어서 … 맞추고"). Figma는 auto 글자를 글꼴의 OS/2 typo 지표(위 0.88, 아래 0.12)로, iOS는 hhea 지표(위 1.16, 아래 0.288)로 글상자에 놓아요. 그래서 "팝업 소개"(20pt)가 약 1pt, 공유 버튼 글자(18pt)가 0.9pt, "이런 분께 추천해요"(13pt)가 0.7pt 시안보다 아래에 있었어요. 고정 행간인 소개 본문 · 주소 줄은 시안과 같은 높이였어요 |
+| D-26 | 상세 화면을 그리는 코드는 섹션 · 줄 · 버튼 · 배지까지 모두 `struct ...: View`로 나눠요. `some View`를 돌려주는 계산 프로퍼티 · 함수와 `@ViewBuilder` 프로퍼티는 쓰지 않아요. 하위 view는 `body`에서 읽는 값과 `onXxx` closure만 받아요. 아이콘 함수도 `PopupDetailIconImage` 구조체로 바꿨어요. 화면 모양은 그대로예요 | 정한 사람: 사용자(2026-12-09 "버튼같은거 따로 구조체로 만들고 섹션별로 구조체로분리하고. 변수나 함수로 뷰를 만드는건금지야", 아이콘 함수 · 문서 기록은 추천대로 승인). 같은 기준을 팀 문서(`tca-feature.md` "하위 view 나누기", `swiftstyle.md`, `AGENTS.md`)에 적었어요. 근거는 [SwiftUI Diffing 글](https://indextrown.github.io/SwiftUI-diff/)이에요 |
 
 ### 질문
 
@@ -804,6 +805,18 @@ case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
 
 </details>
 
+### 12. 화면 코드 구조체 분리 (D-26)
+
+대상: V2 모듈 `PopupDetailFeatureView.swift`, `PopupDetailSkeletonView.swift`, `Sections/PopupDetailStyle.swift` · `PopupVisitInfoSection.swift` · `PopupHeroImageSection.swift` · `PopupSourceSection.swift` · `PopupCardListSection.swift` / 문서 `AGENTS.md` · `tca-feature.md` · `swiftstyle.md` · 이 테크 스펙
+
+건드리지 않을 것: Reducer · State · Action, 화면 전환, DI, 모듈 의존성, 여백 · 크기 · 색 값, 새 파일(Tuist 다시 생성이 필요해서 기존 파일 안에 둬요)
+
+완료 조건: V2 상세 테스트, V2 Demo 빌드, `PopPangApp` 빌드가 모두 종료 코드 0이고, 바꾸기 전과 뒤 시뮬레이터 스크린샷이 픽셀로 같아요
+
+- [x] 변수 · 함수로 만든 뷰 13곳과 구조체가 아닌 버튼 7개, 복사 알림을 구조체로 나눠요(D-26). 확인: V2 상세 테스트 명령(iPhone 17) 종료 코드 0, `** TEST SUCCEEDED **`, 38개 통과. 눈 확인: `rg`로 `some View` 계산 프로퍼티 · 함수와 `@ViewBuilder`를 찾아 `ViewModifier.body(content:)` · `popupDetailText(_:)` · `popupDetailBackButton(onBack:)` 수정자만 남은 것을 봤어요
+- [x] 앱과 데모를 빌드하고 화면이 그대로인지 봐요. 확인: V2 Demo 빌드 명령(iPhone 17) `** BUILD SUCCEEDED **` 종료 코드 0, `PopPangApp` 빌드 명령(iPhone 17) 종료 코드 0. 눈 확인: 바꾸기 전 코드로 지은 Demo와 바꾼 뒤 Demo를 같은 위치에서 찍어 픽셀로 비교했어요. 첫 화면(상태 막대 아래)과 스크롤 끝 화면은 같았고, 중간 화면(소개 · 추천 상자)은 스크롤이 1pt 다르게 멈춘 것을 빼면 스크롤 내용과 하단 막대가 같았어요
+- [x] 뷰 작성 기준을 팀 문서에 적어요. 확인: 눈 확인: `AGENTS.md` 아키텍처 규칙, `tca-feature.md` "하위 view 나누기", `swiftstyle.md` "SwiftUI view" diff를 읽었어요
+
 ## 근거 1. iOS 코드 (develop `dd54a45`)
 
 <details>
@@ -980,6 +993,7 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 | `Projects/Shared/DSKit/Resources/Fonts/`(Noto Sans KR 글꼴 · 라이선스), `Projects/Shared/DSKit/Sources/Font/UIFont+NotoSansKR.swift`, `Sections/PopupDetailStyle.swift`(`PopupDetailColor` · `PopupDetailText` · 칩 값), `PopupDetailFeatureView.swift`, `Sections/` 섹션 뷰 6개, `Tests/PopupDetailTextTests.swift`, `Docs/architecture/design-system.md`, `Docs/development/localization.md` | 사용자가 상세 글자가 Figma와 전혀 맞지 않는다며 Noto Sans KR로 똑같이 맞추자고 했어요. DSKit에 공개 함수와 글꼴 파일을 더하는 계획을 승인받아 10단계로 더했어요 | D-20 · D-21 · D-22 |
 | `Sections/PopupDetailStyle.swift`(`PopupDetailLayout` 배치 값 · `PopupDetailColor` 띠 · 테두리 색 · `PopupDetailLabel`), `PopupDetailFeatureView.swift`, 섹션 파일 6개, `Tests/PopupDetailTextTests.swift`, `Docs/architecture/design-system.md` | 사용자가 시안과 다른 여백 · 모서리를 모두 대조해 맞추라고 승인했어요. 두 줄 이름은 UIKit으로 감싸 그리자고 했어요. 11단계로 더했어요 | D-23 |
 | `Sections/PopupVisitInfoSection.swift`(`showsOpenBadge`), `Sections/PopupDetailStyle.swift`(`glyphOffset`), `Tests/PopupDetailTextTests.swift`, `Demo/Sources/PopupDetailFeatureV2DemoApp.swift`(주석), `Docs/architecture/design-system.md` | 사용자가 "운영 중" 배지를 숨기라고 했고, 글자 크기 · 자간 · 행간까지 시안과 정확히 맞추라고 해서 auto 행간 글자 위치를 고쳤어요. 11단계에 넣었어요 | D-24 · D-25 |
+| `PopupDetailFeatureView.swift`, `PopupDetailSkeletonView.swift`, `Sections/` 파일 5개(`PopupDetailStyle` · `PopupVisitInfoSection` · `PopupHeroImageSection` · `PopupSourceSection` · `PopupCardListSection`), `AGENTS.md`, `Docs/architecture/tca-feature.md`, `Docs/development/swiftstyle.md` | 사용자가 변수 · 함수로 만든 뷰를 금지하고 버튼 · 섹션을 구조체로 나누라고 했고, 그 기준을 하네스에 적으라고 했어요. 12단계로 더했어요 | D-26 |
 
 **10단계에서 더한 파일** (`2e3b4aa`, D-20 · D-21 · D-22)
 
@@ -993,6 +1007,12 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 - 코드: `PopupDetailStyle.swift`, `PopupDetailFeatureView.swift`, `Demo/Sources/PopupDetailFeatureV2DemoApp.swift`(주석), 섹션 파일 6개(`PopupHeroImageSection` · `PopupVisitInfoSection`(이름 `PopupTitleSection` 포함) · `PopupIntroSection` · `PopupSourceSection` · `PopupCardListSection` · `PopupPosterCard`)
 - 테스트: `Projects/Features/PopupDetailFeatureV2/Tests/PopupDetailTextTests.swift`
 - 문서: `Docs/architecture/design-system.md`
+- 새 파일은 없어요.
+
+**12단계에서 고친 파일** (D-26)
+
+- 코드: `PopupDetailFeatureView.swift`, `PopupDetailSkeletonView.swift`, `Sections/PopupDetailStyle.swift`(`PopupDetailIconImage`), `Sections/PopupVisitInfoSection.swift`, `Sections/PopupHeroImageSection.swift`, `Sections/PopupSourceSection.swift`, `Sections/PopupCardListSection.swift`
+- 문서: `AGENTS.md`, `Docs/architecture/tca-feature.md`, `Docs/development/swiftstyle.md`
 - 새 파일은 없어요.
 
 **9단계에서 더한 파일** (`cee458c`, D-16)
@@ -1100,6 +1120,7 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 - 2026-12-09: 사용자가 상세 글자가 Figma와 전혀 맞지 않는다고 알려 글자마다 시안 값과 앱 값을 나열했어요. 시안은 모두 Noto Sans KR이고 크기 · 색도 여러 곳이 달랐어요. 계획을 승인받아 10단계(D-20 · D-21 · D-22)를 더했어요. DSKit에 Noto Sans KR 가변 글꼴을 넣고, V2 글자 역할 18개를 시안 값으로 맞췄어요. 테스트 34개, Demo · 앱 빌드가 모두 종료 코드 0이에요. 스크린샷으로 잰 글자 위치는 소개 제목(섹션 위 여백 차이로 3pt 위) 밖은 시안과 0.5pt 안이에요. 계획의 Q5(Figma 행간 설정 확인)는 답이 없어 기준선 비교로 대신했어요.
 - 2026-12-09: 사용자 승인으로 11단계(D-23)를 더해 여백 · 모서리 · 테두리 · 띠 색을 시안 값으로 맞추고, 두 줄 이름을 UILabel로 그렸어요. 사용자 요청으로 "운영 중" 배지를 숨겼어요(D-24). 스크린샷을 재 보니 auto 행간 글자만 시안보다 크기의 약 5.6% 아래에 있어서 글꼴 지표 차이를 보정했어요(D-25). 테스트 38개, Demo · 앱 빌드가 모두 종료 코드 0이에요. Figma MCP는 호출 한도에 걸려, 10 · 11단계에서 받아 둔 시안 그림과 디자인 값으로 비교했어요.
 - 2026-12-09: 사용자 요청으로 글자 위치를 옮긴 뒤 나머지 버튼 · 칩 · 배지를 시뮬레이터 스크린샷으로 다시 쟀어요. 크기는 모두 시안과 같고 글자 위치 차이는 0.7pt 이하라 코드는 바꾸지 않았어요.
+- 2026-12-09: 사용자 승인으로 12단계(D-26)를 더해 상세 화면의 변수 · 함수 뷰와 버튼을 모두 구조체로 나눴어요. 테스트 38개, Demo · 앱 빌드가 모두 종료 코드 0이고, 바꾸기 전 코드로 지은 Demo와 스크린샷을 픽셀로 비교해 화면이 같은 것을 확인했어요. 같은 기준을 `AGENTS.md` · `tca-feature.md` · `swiftstyle.md`에 적었어요.
 
 ### 버전 히스토리
 
@@ -1116,5 +1137,6 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 | 2026-12-09 | 9단계까지의 구현을 `cee458c`로 커밋, 상태 줄 갱신 |
 | 2026-12-09 | D-20 · D-21 · D-22 · 10단계(Noto Sans KR 글자, 시안 전용 색 · 칩) 추가, D-18 대체, 구현을 `2e3b4aa`로 커밋 |
 | 2026-12-09 | D-23 · D-24 · D-25 · 11단계(Figma 배치 통일, 운영 중 배지 숨김, auto 행간 글자 위치) 추가 |
+| 2026-12-09 | D-26 · 12단계(화면 코드 구조체 분리, 뷰 작성 기준 문서화) 추가 |
 
 </details>
