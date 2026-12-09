@@ -98,10 +98,15 @@ enum PopupDetailIcon: String {
     case instagram = "detail_instagram"
     case navigation = "detail_navigation"
     case pin = "detail_pin"
+}
 
-    /// 한 변이 `size`인 정사각형에 맞춘 아이콘
-    func image(size: CGFloat) -> some View {
-        Image(rawValue, bundle: .module)
+/// 상세 시안 선 아이콘 하나를 한 변이 `size`인 정사각형에 맞춰 그린다. 색은 바깥에서 `foregroundStyle`로 입힌다.
+struct PopupDetailIconImage: View {
+    let icon: PopupDetailIcon
+    let size: CGFloat
+
+    var body: some View {
+        Image(icon.rawValue, bundle: .module)
             .renderingMode(.template)
             .resizable()
             .aspectRatio(contentMode: .fit)

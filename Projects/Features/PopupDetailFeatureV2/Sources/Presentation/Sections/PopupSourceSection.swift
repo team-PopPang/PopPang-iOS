@@ -24,13 +24,12 @@ struct PopupSourceButton: View {
     let link: PopupSourceLink
 
     static let size: CGFloat = 48
-    private static let iconSize: CGFloat = 20
 
     var body: some View {
         Button {
             openURL(link.url)
         } label: {
-            icon
+            PopupSourceIcon(link: link)
                 .foregroundStyle(PPColor.textPrimary)
                 .frame(width: Self.size, height: Self.size)
                 .background(
@@ -42,11 +41,28 @@ struct PopupSourceButton: View {
         .accessibilityLabel(label)
     }
 
-    @ViewBuilder
-    private var icon: some View {
+    private var label: Text {
         switch link {
         case .instagram:
-            PopupDetailIcon.instagram.image(size: Self.iconSize)
+            Text("인스타그램", bundle: .module)
+        case .x:
+            Text("X에서 보기", bundle: .module)
+        case .website:
+            Text("홈페이지", bundle: .module)
+        }
+    }
+}
+
+/// 출처 버튼 안 아이콘. 인스타그램은 시안 아이콘, X는 글자 "X", 웹 주소는 DSKit 집 모양 아이콘이다.
+private struct PopupSourceIcon: View {
+    let link: PopupSourceLink
+
+    private static let iconSize: CGFloat = 20
+
+    var body: some View {
+        switch link {
+        case .instagram:
+            PopupDetailIconImage(icon: .instagram, size: Self.iconSize)
         case .x:
             Text(verbatim: "X")
                 .ppTextStyle(.title1, weight: .medium)
@@ -56,17 +72,6 @@ struct PopupSourceButton: View {
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .frame(width: Self.iconSize, height: Self.iconSize)
-        }
-    }
-
-    private var label: Text {
-        switch link {
-        case .instagram:
-            Text("인스타그램", bundle: .module)
-        case .x:
-            Text("X에서 보기", bundle: .module)
-        case .website:
-            Text("홈페이지", bundle: .module)
         }
     }
 }

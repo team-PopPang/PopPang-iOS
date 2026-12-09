@@ -50,9 +50,19 @@ public struct PopupDetailFeatureView: View {
             case .loading:
                 PopupDetailSkeletonView()
             case .loaded(let detail):
-                content(detail)
+                PopupDetailContentView(
+                    detail: detail,
+                    isAdmin: isAdmin,
+                    relatedPopupList: store.relatedPopupList,
+                    nearbyPopupList: store.nearbyPopupList,
+                    onDeactivate: { showDeactivateAlert = true },
+                    onCopyAddress: { withAnimation { showingCopyToast = true } },
+                    onToggleLike: { store.send(.toggleLike) },
+                    onSelectPopup: { store.send(.popupTapped(popupUuid: $0)) },
+                    onMore: { store.send(.moreTapped($0)) }
+                )
             case .notFound:
-                notFoundView
+                PopupNotFoundView(onBack: { dismiss() })
             }
         }
         .if(hidesSystemTabBar) {
@@ -66,13 +76,7 @@ public struct PopupDetailFeatureView: View {
         }
         .overlay(alignment: .top) {
             if showingCopyToast {
-                Text("복사되었습니다.", bundle: .module)
-                    .ppTextStyle(.body3)
-                    .foregroundStyle(PPColor.textPrimary)
-                    .frame(width: 200, height: 30)
-                    .background(PPColor.background)
-                    .clipShape(RoundedRectangle(cornerRadius: PPRadius.medium))
-                    .applyShadow(color: PPColor.textStrong, alpha: 0.1, x: 0, y: 2, blur: 6)
+                PopupCopyToast()
                     .padding(.top, PPSpacing.s15)
                     .transition(.move(edge: .top).combined(with: .opacity))
             }
@@ -95,8 +99,22 @@ public struct PopupDetailFeatureView: View {
             Text("정말로 이 팝업을 비활성화하시겠습니까?\n비활성화된 팝업은 사용자에게 노출되지 않습니다.", bundle: .module)
         }
     }
+}
 
-    private func content(_ detail: PopupDetail) -> some View {
+/// 불러온 상세 내용. 섹션을 디자인 순서로 쌓고, 아래에 공유 · 찜 막대를 띄운다.
+/// 화면에 필요한 값과 이벤트 closure만 받는다. 이벤트는 부모가 store action이나 화면 상태로 바꾼다.
+private struct PopupDetailContentView: View {
+    let detail: PopupDetail
+    let isAdmin: Bool
+    let relatedPopupList: [Popup]
+    let nearbyPopupList: [Popup]
+    let onDeactivate: () -> Void
+    let onCopyAddress: () -> Void
+    let onToggleLike: () -> Void
+    let onSelectPopup: (_ popupUuid: String) -> Void
+    let onMore: (PopupCollectionKind) -> Void
+
+    var body: some View {
         GeometryReader { proxy in
             ZStack(alignment: .bottom) {
                 ScrollView(showsIndicators: false) {
@@ -105,7 +123,7 @@ public struct PopupDetailFeatureView: View {
                             detail: detail,
                             isAdmin: isAdmin,
                             topInset: proxy.safeAreaInsets.top,
-                            onDeactivate: { showDeactivateAlert = true }
+                            onDeactivate: onDeactivate
                         )
 
                         PopupTitleSection(detail: detail)
@@ -114,12 +132,10 @@ public struct PopupDetailFeatureView: View {
 
                         PopupDetailDivider()
 
-                        PopupVisitInfoSection(detail: detail) {
-                            withAnimation { showingCopyToast = true }
-                        }
-                        .padding(.horizontal, PopupDetailLayout.horizontalPadding)
-                        .padding(.top, PPSpacing.s12)
-                        .padding(.bottom, PopupDetailLayout.visitInfoBottomPadding)
+                        PopupVisitInfoSection(detail: detail, onCopyAddress: onCopyAddress)
+                            .padding(.horizontal, PopupDetailLayout.horizontalPadding)
+                            .padding(.top, PPSpacing.s12)
+                            .padding(.bottom, PopupDetailLayout.visitInfoBottomPadding)
 
                         if PopupIntroSection.isVisible(detail) {
                             PopupDetailSectionBand()
@@ -137,11 +153,20 @@ public struct PopupDetailFeatureView: View {
                                 .padding(.bottom, PopupDetailLayout.sourceBottomPadding)
                         }
 
-                        cardLists
+                        if relatedPopupList.isEmpty == false || nearbyPopupList.isEmpty == false {
+                            PopupDetailSectionBand()
+                            PopupCardListsSection(
+                                relatedPopupList: relatedPopupList,
+                                nearbyPopupList: nearbyPopupList,
+                                onSelectPopup: onSelectPopup,
+                                onMore: onMore
+                            )
+                        }
 
                         // 하단 막대는 화면 아래 끝부터 잰 높이라 안전 영역을 더하지 않는다.
+                        // 하단 공유 · 찜 막대에 가리지 않게 스크롤 끝에 이 높이를 남긴다.
                         Spacer()
-                            .frame(height: Self.bottomBarReservedHeight)
+                            .frame(height: PopupDetailBottomBar.height)
                     }
                 }
                 // 사진을 상단 바 아래까지 깔기 때문에, 상단 바 아래 흐린 가장자리 효과가 사진을 흐린 띠로 덮지 않게 끈다.
@@ -158,47 +183,48 @@ public struct PopupDetailFeatureView: View {
                             popupId: detail.popupUuid
                         )
                     },
-                    onToggleLike: {
-                        store.send(.toggleLike)
-                    }
+                    onToggleLike: onToggleLike
                 )
                 .ignoresSafeArea(.container, edges: .bottom)
             }
         }
         .background(PPColor.background)
     }
+}
 
-    /// 비슷한 팝업과 근처 팝업. 하나라도 있으면 그 위에 구분 띠를 하나 두고, 두 섹션 사이에는 띠 없이 여백만 둔다 (R12, R13).
-    /// 시안은 섹션마다 위아래 여백이 28이라 두 섹션 사이는 56이다 (2432:8920, 2432:8933).
-    @ViewBuilder
-    private var cardLists: some View {
-        if store.relatedPopupList.isEmpty == false || store.nearbyPopupList.isEmpty == false {
-            PopupDetailSectionBand()
+/// 비슷한 팝업과 근처 팝업. 둘 중 하나라도 있을 때만 부르고, 위에 구분 띠를 하나 둔다. 두 섹션 사이에는 띠 없이 여백만 둔다 (R12, R13).
+/// 시안은 섹션마다 위아래 여백이 28이라 두 섹션 사이는 56이다 (2432:8920, 2432:8933).
+private struct PopupCardListsSection: View {
+    let relatedPopupList: [Popup]
+    let nearbyPopupList: [Popup]
+    let onSelectPopup: (_ popupUuid: String) -> Void
+    let onMore: (PopupCollectionKind) -> Void
 
-            VStack(alignment: .leading, spacing: PopupDetailLayout.cardListVerticalPadding * 2) {
-                PopupCardListSection(
-                    kind: .related,
-                    popups: store.relatedPopupList,
-                    onSelect: { store.send(.popupTapped(popupUuid: $0)) },
-                    onMore: { store.send(.moreTapped(.related)) }
-                )
+    var body: some View {
+        VStack(alignment: .leading, spacing: PopupDetailLayout.cardListVerticalPadding * 2) {
+            PopupCardListSection(
+                kind: .related,
+                popups: relatedPopupList,
+                onSelect: onSelectPopup,
+                onMore: { onMore(.related) }
+            )
 
-                PopupCardListSection(
-                    kind: .nearby,
-                    popups: store.nearbyPopupList,
-                    onSelect: { store.send(.popupTapped(popupUuid: $0)) },
-                    onMore: { store.send(.moreTapped(.nearby)) }
-                )
-            }
-            .padding(.vertical, PopupDetailLayout.cardListVerticalPadding)
+            PopupCardListSection(
+                kind: .nearby,
+                popups: nearbyPopupList,
+                onSelect: onSelectPopup,
+                onMore: { onMore(.nearby) }
+            )
         }
+        .padding(.vertical, PopupDetailLayout.cardListVerticalPadding)
     }
+}
 
-    /// 하단 공유 · 찜 막대에 가리지 않게 스크롤 끝에 남기는 높이
-    private static let bottomBarReservedHeight: CGFloat = PopupDetailBottomBar.height
+/// 없는 팝업일 때 (스펙 D-8). 서버 오류·네트워크 실패는 로딩을 보여 주며 계속 다시 요청한다 (D-10).
+private struct PopupNotFoundView: View {
+    let onBack: () -> Void
 
-    /// 없는 팝업일 때 (스펙 D-8). 서버 오류·네트워크 실패는 로딩을 보여 주며 계속 다시 요청한다 (D-10).
-    private var notFoundView: some View {
+    var body: some View {
         VStack(spacing: 16) {
             Image(systemName: "questionmark.circle")
                 .font(.system(size: 40, weight: .regular))
@@ -209,17 +235,7 @@ public struct PopupDetailFeatureView: View {
                 .foregroundStyle(Color.mainBlack)
                 .multilineTextAlignment(.center)
 
-            Button {
-                dismiss()
-            } label: {
-                Text("뒤로 가기", bundle: .module, comment: "Button that leaves the popup detail when the popup no longer exists")
-                    .font(Font(UIFont.scdream(.medium, size: 14)))
-                    .foregroundStyle(Color.subWhite)
-                    .padding(.horizontal, 20)
-                    .frame(height: 40)
-                    .background(Capsule().fill(Color.mainOrange))
-            }
-            .buttonStyle(PressableButtonStyle())
+            PopupNotFoundBackButton(action: onBack)
         }
         .padding(.horizontal, .contentPadding)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -227,8 +243,38 @@ public struct PopupDetailFeatureView: View {
     }
 }
 
-/// 이름과 방문 정보 사이의 가는 선
-private struct PopupDetailDivider: View {
+/// 없는 팝업 화면의 주황 "뒤로 가기" 버튼
+private struct PopupNotFoundBackButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text("뒤로 가기", bundle: .module, comment: "Button that leaves the popup detail when the popup no longer exists")
+                .font(Font(UIFont.scdream(.medium, size: 14)))
+                .foregroundStyle(Color.subWhite)
+                .padding(.horizontal, 20)
+                .frame(height: 40)
+                .background(Capsule().fill(Color.mainOrange))
+        }
+        .buttonStyle(PressableButtonStyle())
+    }
+}
+
+/// 주소를 복사했을 때 위에 잠깐 뜨는 "복사되었습니다." 알림
+private struct PopupCopyToast: View {
+    var body: some View {
+        Text("복사되었습니다.", bundle: .module)
+            .ppTextStyle(.body3)
+            .foregroundStyle(PPColor.textPrimary)
+            .frame(width: 200, height: 30)
+            .background(PPColor.background)
+            .clipShape(RoundedRectangle(cornerRadius: PPRadius.medium))
+            .applyShadow(color: PPColor.textStrong, alpha: 0.1, x: 0, y: 2, blur: 6)
+    }
+}
+
+/// 이름과 방문 정보 사이의 가는 선. 로딩 스켈레톤도 같은 선을 쓴다.
+struct PopupDetailDivider: View {
     var body: some View {
         Rectangle()
             .fill(PPColor.divider)
@@ -252,39 +298,17 @@ private struct PopupDetailBottomBar: View {
     let onShare: () -> Void
     let onToggleLike: () -> Void
 
-    private static let buttonHeight: CGFloat = 60
-    private static let heartSize: CGFloat = 30
     /// 화면 아래 끝부터 막대가 차지하는 높이. 스크롤 끝 여백도 이 값을 쓴다.
-    static let height: CGFloat = PopupDetailLayout.bottomBarTopPadding + buttonHeight + PopupDetailLayout.bottomBarBottomPadding
+    static let height: CGFloat = PopupDetailLayout.bottomBarTopPadding + PopupShareButton.height + PopupDetailLayout.bottomBarBottomPadding
 
     var body: some View {
         HStack(spacing: PPSpacing.s12) {
-            Button(action: onShare) {
-                Text("친구에게 공유하기", bundle: .module)
-                    .popupDetailText(.share)
-                    .frame(maxWidth: .infinity, minHeight: Self.buttonHeight)
-                    .background(
-                        RoundedRectangle(cornerRadius: PopupDetailLayout.shareCornerRadius)
-                            .fill(PPColor.brandStrong)
-                    )
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(PressableButtonStyle())
-
-            VStack(spacing: PPSpacing.s4 / 2) {
-                Button(action: onToggleLike) {
-                    DSKitResource.image(detail.isFavorited ? "favorite_fill" : "favorite")
-                        .renderingMode(.template)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: Self.heartSize, height: Self.heartSize)
-                        .foregroundStyle(detail.isFavorited ? PPColor.brand : PPColor.textPrimary)
-                }
-                .buttonStyle(PressableButtonStyle())
-
-                Text(verbatim: "\(detail.favoriteCount)")
-                    .popupDetailText(.favoriteCount)
-            }
+            PopupShareButton(action: onShare)
+            PopupFavoriteButton(
+                isFavorited: detail.isFavorited,
+                favoriteCount: detail.favoriteCount,
+                action: onToggleLike
+            )
         }
         .padding(.top, PopupDetailLayout.bottomBarTopPadding)
         .padding(.bottom, PopupDetailLayout.bottomBarBottomPadding)
@@ -298,6 +322,53 @@ private struct PopupDetailBottomBar: View {
     }
 }
 
+/// 큰 주황 "친구에게 공유하기" 버튼 (높이 60, 모서리 14, Figma 2432:8946)
+private struct PopupShareButton: View {
+    let action: () -> Void
+
+    static let height: CGFloat = 60
+
+    var body: some View {
+        Button(action: action) {
+            Text("친구에게 공유하기", bundle: .module)
+                .popupDetailText(.share)
+                .frame(maxWidth: .infinity, minHeight: Self.height)
+                .background(
+                    RoundedRectangle(cornerRadius: PopupDetailLayout.shareCornerRadius)
+                        .fill(PPColor.brandStrong)
+                )
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(PressableButtonStyle())
+    }
+}
+
+/// 찜 하트 버튼과 그 아래 찜 수. 찜했으면 주황 채운 하트다.
+private struct PopupFavoriteButton: View {
+    let isFavorited: Bool
+    let favoriteCount: Int
+    let action: () -> Void
+
+    private static let heartSize: CGFloat = 30
+
+    var body: some View {
+        VStack(spacing: PPSpacing.s4 / 2) {
+            Button(action: action) {
+                DSKitResource.image(isFavorited ? "favorite_fill" : "favorite")
+                    .renderingMode(.template)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: Self.heartSize, height: Self.heartSize)
+                    .foregroundStyle(isFavorited ? PPColor.brand : PPColor.textPrimary)
+            }
+            .buttonStyle(PressableButtonStyle())
+
+            Text(verbatim: "\(favoriteCount)")
+                .popupDetailText(.favoriteCount)
+        }
+    }
+}
+
 /// 흰 원형 뒤로가기 버튼(44pt, Figma 2432:8831). 스크롤해도 상단 바에 고정된다 (R18, Q7).
 ///
 /// 툴바 항목은 `ppToolbar`로 붙여 iOS 26 유리 배경을 끈다. 툴바 내용 안에서 `if #available`로 분기하지 않는다
@@ -305,26 +376,35 @@ private struct PopupDetailBottomBar: View {
 private struct PopupDetailBackButtonModifier: ViewModifier {
     let onBack: () -> Void
 
-    static let size: CGFloat = 44
-    private static let iconSize: CGFloat = 24
-
     func body(content: Content) -> some View {
         content
             .navigationBarBackButtonHidden(true)
             .navigationBarTitleDisplayMode(.inline)
             .ppToolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(action: onBack) {
-                        PopupDetailIcon.back.image(size: Self.iconSize)
-                            .foregroundStyle(PPColor.textPrimary)
-                            .frame(width: Self.size, height: Self.size)
-                            .background(Circle().fill(PPColor.background))
-                            .applyShadow(color: PPColor.textStrong, alpha: 0.08, x: 0, y: 2, blur: 10)
-                    }
-                    .buttonStyle(PressableButtonStyle())
-                    .accessibilityLabel(Text("뒤로 가기", bundle: .module))
+                    PopupDetailBackButton(action: onBack)
                 }
             }
+    }
+}
+
+/// 흰 원 안의 뒤로가기 아이콘 버튼 (44, Figma 2432:8831)
+private struct PopupDetailBackButton: View {
+    let action: () -> Void
+
+    private static let size: CGFloat = 44
+    private static let iconSize: CGFloat = 24
+
+    var body: some View {
+        Button(action: action) {
+            PopupDetailIconImage(icon: .back, size: Self.iconSize)
+                .foregroundStyle(PPColor.textPrimary)
+                .frame(width: Self.size, height: Self.size)
+                .background(Circle().fill(PPColor.background))
+                .applyShadow(color: PPColor.textStrong, alpha: 0.08, x: 0, y: 2, blur: 10)
+        }
+        .buttonStyle(PressableButtonStyle())
+        .accessibilityLabel(Text("뒤로 가기", bundle: .module))
     }
 }
 

@@ -24,7 +24,7 @@ struct PopupDetailSkeletonView: View {
                 .padding(.horizontal, PPSpacing.screenHorizontal)
                 .padding(.vertical, PPSpacing.s20)
 
-                divider
+                PopupDetailDivider()
 
                 VStack(alignment: .leading, spacing: PPSpacing.s12) {
                     ForEach(infoValueWidths.indices, id: \.self) { index in
@@ -75,12 +75,6 @@ struct PopupDetailSkeletonView: View {
         .background(PPColor.background)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("팝업 정보를 불러오는 중", bundle: .module, comment: "VoiceOver label while the popup detail is loading"))
-    }
-
-    private var divider: some View {
-        Rectangle()
-            .fill(PPColor.divider)
-            .frame(height: 1)
     }
 }
 

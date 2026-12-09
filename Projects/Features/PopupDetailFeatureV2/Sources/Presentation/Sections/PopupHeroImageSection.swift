@@ -16,9 +16,6 @@ struct PopupHeroImageSection: View {
     @State private var selectedIndex = 0
 
     static let height: CGFloat = 340
-    /// 조회수 · 사진 번호 배지 배경. 사진 위에서도 흰 글자가 읽히게 어둡게 깐다.
-    private static let badgeBackground = PopupDetailColor.heroBadgeBackground
-
     var body: some View {
         GeometryReader { geo in
             let pull = max(0, geo.frame(in: .global).minY)
@@ -40,9 +37,12 @@ struct PopupHeroImageSection: View {
                 .offset(y: -pull)
 
                 HStack(alignment: .bottom) {
-                    viewCountBadge
+                    PopupViewCountBadge(viewCount: detail.viewCount)
                     Spacer()
-                    photoNumber
+                    // 사진이 1장 이상이면 "현재 / 전체"를 보여 준다. 1장이어도 "1 / 1"이다.
+                    if detail.imageUrlList.isEmpty == false {
+                        PopupPhotoNumberBadge(selectedIndex: selectedIndex, count: detail.imageUrlList.count)
+                    }
                 }
                 .padding(.horizontal, PopupDetailLayout.heroBadgeInset)
                 .padding(.bottom, PopupDetailLayout.heroBadgeInset)
@@ -63,35 +63,42 @@ struct PopupHeroImageSection: View {
             selectedIndex = 0
         }
     }
+}
 
-    private var viewCountBadge: some View {
+/// 대표 이미지 왼쪽 아래 조회수 배지 (Figma 2432:8848)
+private struct PopupViewCountBadge: View {
+    let viewCount: Int
+
+    private static let iconSize: CGFloat = 16
+
+    var body: some View {
         HStack(spacing: PopupDetailLayout.viewCountBadgeSpacing) {
-            PopupDetailIcon.eye.image(size: Self.badgeIconSize)
+            PopupDetailIconImage(icon: .eye, size: Self.iconSize)
                 .accessibilityHidden(true)
-            Text("\(detail.viewCount)명이 봤어요", bundle: .module)
+            Text("\(viewCount)명이 봤어요", bundle: .module)
                 .popupDetailText(.badge)
         }
         .foregroundStyle(PPColor.background)
         .padding(.vertical, PopupDetailLayout.heroBadgeVerticalPadding)
         .padding(.leading, PPSpacing.s12)
         .padding(.trailing, PopupDetailLayout.viewCountBadgeTrailingPadding)
-        .background(Capsule().fill(Self.badgeBackground))
+        .background(Capsule().fill(PopupDetailColor.heroBadgeBackground))
     }
+}
 
-    private static let badgeIconSize: CGFloat = 16
+/// 대표 이미지 오른쪽 아래 "현재 / 전체" 사진 번호 배지. 사진이 1장 이상일 때만 부른다.
+private struct PopupPhotoNumberBadge: View {
+    let selectedIndex: Int
+    let count: Int
 
-    /// 사진이 1장 이상이면 "현재 / 전체"를 보여 준다. 1장이어도 "1 / 1"이다.
-    @ViewBuilder
-    private var photoNumber: some View {
-        let count = detail.imageUrlList.count
-        if count > 0 {
-            Text(verbatim: "\(min(selectedIndex, count - 1) + 1) / \(count)")
-                .popupDetailText(.badge)
-                .padding(.vertical, PopupDetailLayout.heroBadgeVerticalPadding)
-                .padding(.horizontal, PPSpacing.s12)
-                .background(Capsule().fill(Self.badgeBackground))
-                .accessibilityLabel(Text("사진 \(min(selectedIndex, count - 1) + 1) / \(count)", bundle: .module))
-        }
+    var body: some View {
+        let current = min(selectedIndex, count - 1) + 1
+        Text(verbatim: "\(current) / \(count)")
+            .popupDetailText(.badge)
+            .padding(.vertical, PopupDetailLayout.heroBadgeVerticalPadding)
+            .padding(.horizontal, PPSpacing.s12)
+            .background(Capsule().fill(PopupDetailColor.heroBadgeBackground))
+            .accessibilityLabel(Text("사진 \(current) / \(count)", bundle: .module))
     }
 }
 
