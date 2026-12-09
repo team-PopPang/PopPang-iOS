@@ -11,12 +11,10 @@ struct PopupIntroSection: View {
             VStack(alignment: .leading, spacing: PPSpacing.s15) {
                 Text("팝업 소개", bundle: .module)
                     .popupDetailText(.sectionTitle)
-                    .foregroundStyle(PPColor.textPrimary)
 
                 if detail.captionSummary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false {
                     Text(detail.captionSummary)
                         .popupDetailText(.body)
-                        .foregroundStyle(PPColor.textPrimary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
@@ -43,10 +41,8 @@ struct PopupRecommendedAudienceCard: View {
         VStack(alignment: .leading, spacing: PPSpacing.s8) {
             Text("이런 분께 추천해요", bundle: .module)
                 .popupDetailText(.recommendTitle)
-                .foregroundStyle(PPColor.textSecondary)
             Text(text)
                 .popupDetailText(.recommendItem)
-                .foregroundStyle(PPColor.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.vertical, PPSpacing.s15)

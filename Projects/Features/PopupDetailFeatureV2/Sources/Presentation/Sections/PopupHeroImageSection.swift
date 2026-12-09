@@ -87,7 +87,6 @@ struct PopupHeroImageSection: View {
         if count > 0 {
             Text(verbatim: "\(min(selectedIndex, count - 1) + 1) / \(count)")
                 .popupDetailText(.badge)
-                .foregroundStyle(PPColor.background)
                 .padding(.vertical, PPSpacing.s8)
                 .padding(.horizontal, PPSpacing.s12)
                 .background(Capsule().fill(Self.badgeBackground))

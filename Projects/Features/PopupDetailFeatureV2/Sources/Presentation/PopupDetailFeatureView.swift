@@ -257,7 +257,6 @@ private struct PopupDetailBottomBar: View {
             Button(action: onShare) {
                 Text("친구에게 공유하기", bundle: .module)
                     .popupDetailText(.share)
-                    .foregroundStyle(PPColor.background)
                     .frame(maxWidth: .infinity, minHeight: Self.buttonHeight)
                     .background(
                         RoundedRectangle(cornerRadius: PPRadius.large)
@@ -280,7 +279,6 @@ private struct PopupDetailBottomBar: View {
 
                 Text(verbatim: "\(detail.favoriteCount)")
                     .popupDetailText(.favoriteCount)
-                    .foregroundStyle(PPColor.textPrimary)
             }
         }
         .padding(.top, PPSpacing.s15)

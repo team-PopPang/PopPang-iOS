@@ -11,15 +11,31 @@ struct PopupTitleSection: View {
         VStack(alignment: .leading, spacing: PPSpacing.s12) {
             // 디자인과 카드처럼 첫 카테고리 하나만 보여 준다 (Q4).
             if let category = detail.recommendList.first {
-                PopupCategoryTag(text: category)
+                PopupDetailCategoryChip(text: category)
             }
 
             Text(detail.name)
                 .popupDetailText(.title)
-                .foregroundStyle(PPColor.textPrimary)
                 .lineLimit(2)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// 이름 위 주황 카테고리 칩. 시안(2432:8857) 값이라 다른 화면이 쓰는 DSKit `PopupCategoryTag`와 따로 둔다 (D-22).
+private struct PopupDetailCategoryChip: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .popupDetailText(.categoryChip)
+            .lineLimit(1)
+            .padding(.vertical, PPSpacing.s5)
+            .padding(.horizontal, PPSpacing.s10)
+            .background(
+                RoundedRectangle(cornerRadius: PopupDetailLayout.categoryChipCornerRadius)
+                    .fill(PopupDetailColor.categoryChipBackground)
+            )
     }
 }
 
@@ -65,11 +81,9 @@ struct PopupVisitInfoSection: View {
                 VStack(alignment: .leading, spacing: PPSpacing.s4 / 2) {
                     Text(primary)
                         .popupDetailText(.infoPrimary)
-                        .foregroundStyle(PPColor.textPrimary)
                     if let secondary = lines.secondary {
                         Text(secondary)
                             .popupDetailText(.infoSecondary)
-                            .foregroundStyle(PPColor.textSecondary)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -109,7 +123,6 @@ struct PopupVisitInfoSection: View {
             infoIcon(.calendar, label: Text("운영 날짜", bundle: .module))
             Text(PopupDetailFormat.period(start: detail.startDate, end: detail.endDate))
                 .popupDetailText(.infoPrimary)
-                .foregroundStyle(PPColor.textPrimary)
         }
     }
 
@@ -121,7 +134,6 @@ struct PopupVisitInfoSection: View {
                 infoIcon(.clock, label: Text("운영 시간", bundle: .module))
                 Text(verbatim: hours)
                     .popupDetailText(.infoPrimary)
-                    .foregroundStyle(PPColor.textPrimary)
 
                 Spacer(minLength: 0)
 
@@ -217,7 +229,6 @@ struct PopupOpenBadge: View {
     var body: some View {
         Text("운영 중", bundle: .module)
             .popupDetailText(.openBadge)
-            .foregroundStyle(PPColor.success)
             .padding(.vertical, PPSpacing.s4 / 2)
             .padding(.horizontal, PPSpacing.s5)
             .background(

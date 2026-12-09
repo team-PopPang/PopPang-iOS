@@ -39,13 +39,11 @@ struct PopupPosterCard: View {
 
             Text(popup.name)
                 .popupDetailText(.cardName)
-                .foregroundStyle(PPColor.textPrimary)
                 .lineLimit(1)
                 .padding(.top, popup.recommendList.isEmpty ? PPSpacing.s12 : PPSpacing.s10)
 
             Text(PopupDetailFormat.cardPeriod(start: popup.startDate, end: popup.endDate))
                 .popupDetailText(.cardPeriod)
-                .foregroundStyle(PPColor.textSecondary)
                 .lineLimit(1)
                 .padding(.top, PPSpacing.s4)
         }
@@ -55,20 +53,19 @@ struct PopupPosterCard: View {
     }
 }
 
-/// 카드의 회색 카테고리 칩. 상세 제목 위의 주황 칩(`PopupCategoryTag`)과 구분한다.
+/// 카드의 회색 카테고리 칩. 상세 제목 위의 주황 칩(`PopupDetailCategoryChip`)과 구분한다.
 private struct PopupCardCategoryChip: View {
     let text: String
 
     var body: some View {
         Text(text)
             .popupDetailText(.cardChip)
-            .foregroundStyle(PPColor.textSecondary)
             .lineLimit(1)
-            .padding(.vertical, PPSpacing.s4)
-            .padding(.horizontal, PPSpacing.s8)
+            .padding(.vertical, PopupDetailLayout.cardChipVerticalPadding)
+            .padding(.horizontal, PopupDetailLayout.cardChipHorizontalPadding)
             .background(
                 RoundedRectangle(cornerRadius: PPRadius.small)
-                    .fill(PPColor.divider)
+                    .fill(PopupDetailColor.cardChipBackground)
             )
     }
 }

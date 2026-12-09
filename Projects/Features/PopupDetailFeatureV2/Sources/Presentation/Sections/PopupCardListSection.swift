@@ -15,8 +15,7 @@ struct PopupCardListSection: View {
             VStack(alignment: .leading, spacing: PPSpacing.s20) {
                 HStack {
                     Text(kind.title)
-                        .popupDetailText(.sectionTitle)
-                        .foregroundStyle(PPColor.textPrimary)
+                        .popupDetailText(kind.titleText)
                     Spacer()
                     Button(action: onMore) {
                         HStack(spacing: PPSpacing.s4 / 2) {
@@ -25,7 +24,7 @@ struct PopupCardListSection: View {
                             PopupDetailIcon.chevronRight.image(size: Self.moreIconSize)
                                 .accessibilityHidden(true)
                         }
-                        .foregroundStyle(PPColor.textSecondary)
+                        .foregroundStyle(PopupDetailColor.muted)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(PressableButtonStyle())
@@ -62,6 +61,14 @@ extension PopupCollectionKind {
             String(localized: "이런 팝업은 어때요?", bundle: .module)
         case .nearby:
             String(localized: "이 근처 다른 팝업", bundle: .module)
+        }
+    }
+
+    /// 섹션 제목 글자 역할. 시안에서 "이 근처 다른 팝업"만 21pt다.
+    var titleText: PopupDetailText {
+        switch self {
+        case .related: .sectionTitle
+        case .nearby: .sectionTitleLarge
         }
     }
 }

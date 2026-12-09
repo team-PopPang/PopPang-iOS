@@ -10,7 +10,6 @@ struct PopupSourceSection: View {
         HStack {
             Text("SNS · 홈페이지", bundle: .module)
                 .popupDetailText(.sectionTitle)
-                .foregroundStyle(PPColor.textPrimary)
             Spacer()
             PopupSourceButton(link: link)
         }
