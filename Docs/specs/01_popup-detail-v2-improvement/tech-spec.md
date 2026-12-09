@@ -2,7 +2,7 @@
 
 - 프로젝트: PopPang-iOS
 - 브랜치: `feat/popup-detail-v2` (`origin/develop` `21ebbd9`에서 땀). 스펙은 `dd54a45`에서 쓰기 시작했어요
-- 상태: 구현 중 (2026-12-09, 11/12단계 완료). 9단계 Figma 시안 반영(D-16 · D-17), 데모 화면 스택(D-19), 10단계 Noto Sans KR 글자 맞추기(D-20 · D-21 · D-22)에 이어 11단계 Figma 배치 통일(D-23 · D-25)과 "운영 중" 배지 숨김(D-24), 12단계 화면 코드 구조체 분리(D-26)까지 커밋했어요. 7단계는 실기기 확인만 남았어요. 질문 Q8(전체 화면 사진 보기를 V2로 옮길지)이 미정이에요
+- 상태: 구현 중 (2026-12-09, 12/13단계 완료). 9단계 Figma 시안 반영(D-16 · D-17), 데모 화면 스택(D-19), 10단계 Noto Sans KR 글자 맞추기(D-20 · D-21 · D-22)에 이어 11단계 Figma 배치 통일(D-23 · D-25)과 "운영 중" 배지 숨김(D-24), 12단계 화면 코드 구조체 분리(D-26), 13단계 전체 화면 사진 보기 옮기기(Q8 · D-27)까지 커밋했어요. 7단계는 실기기 확인만 남았어요
 - 작성일: 2026-12-08
 - 출처: 사용자 요청(2026-12-08) "global planning2스킬로 기획해서 spec라는폴더를 이플젝루트에두고 그폴더에 기획만들어줄래", 첨부 디자인 "팝업 상세 v2 (개선안)", 팀 슬랙 대화(서버 · Android 답변)
 - 같은 내용: `tech-spec.html`
@@ -109,7 +109,7 @@ instaPostUrl 하나 → 출처 버튼 1개
 ```
 
 - 디자인은 인스타그램과 지구본 버튼을 함께 그리지만, 응답에는 링크가 하나뿐이라 버튼도 하나예요(Q1). 홈페이지 버튼은 지구본 대신 집 모양 아이콘이에요(D-16).
-- 전체 화면 사진 보기는 이번 범위에서 빼요(Q5). 그 뒤 develop의 기존 상세 모듈에 들어와서(#166) V2에도 옮길지 묻고 있어요(Q8).
+- 전체 화면 사진 보기는 처음 범위에서 뺐어요(Q5). 그 뒤 develop의 기존 상세 모듈에 들어와서(#166) 13단계에서 V2로 옮겼어요(Q8 · D-27).
 
 ## 요약
 
@@ -137,7 +137,7 @@ instaPostUrl 하나 → 출처 버튼 1개
 이번에 하지 않아요.
 
 - 공유 · 찜 · 조회 기록 동작과 실패 시 자동 재시도는 바꾸지 않아요.
-- 전체 화면 사진 보기는 넣지 않아요(Q5). develop의 기존 모듈에 들어온 뷰어(#166)를 V2에 옮길지는 Q8에서 정해요.
+- 전체 화면 사진 보기는 처음에 넣지 않았어요(Q5). develop의 기존 모듈에 들어온 뷰어(#166)를 13단계에서 V2로 옮겼어요(Q8 · D-27).
 - 동영상 · 여러 장 게시물을 따로 보여 주지 않아요. 지금처럼 모두 사진으로 보여요.
 - 네이버지도가 아닌 지도 앱은 넣지 않아요.
 - 더보기 목록에 광고를 넣지 않아요.
@@ -147,9 +147,9 @@ instaPostUrl 하나 → 출처 버튼 1개
 
 ### 남은 결정
 
-Q1~Q7은 2026-12-08 체크리스트를 승인할 때 모두 추천대로 정했어요. 남은 결정은 Q8 하나예요.
+Q1~Q7은 2026-12-08 체크리스트를 승인할 때 모두 추천대로 정했어요. Q8은 2026-12-09에 사용자가 옮기기로 정했어요. 남은 결정은 없어요.
 
-- **Q8(미정)**: develop에 들어온 전체 화면 사진 보기(#166)를 V2 상세에도 옮길지 정해야 해요. 지금 브랜치를 그대로 합치면 앱이 V2를 쓰게 되어 사진을 눌러도 전체 화면이 열리지 않아요.
+- **Q8**: develop에 들어온 전체 화면 사진 보기(#166)를 V2 상세로 옮겼어요. 사진을 누르면 전체 화면에서 좌우로 넘기고 확대해 볼 수 있어요(D-27).
 
 - **Q1**: SNS 줄에는 링크 종류에 맞는 버튼 하나만 보여요.
 - **Q2**: 추천 대상 값을 미리 받을 수 있게 해 뒀어요. 서버가 `recommendedAudience`로 값을 넣는 날부터 카드가 보여요.
@@ -572,6 +572,7 @@ case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
 | D-24 | "운영 중" 배지는 화면에 그리지 않아요. 판정 규칙(`PopupOpenStatus`, D-4)과 배지 모양은 남겨 두고 `PopupVisitInfoSection.showsOpenBadge`(지금 `false`)만 바꿔 다시 켜요 | 정한 사람: 사용자(2026-12-09 "운영중 태그 숨기는거도커밋헤", "운영중은 제거"). 판정이 기간과 시작 · 종료 시각만 봐서 휴무일 · 브레이크타임에도 배지가 떠요. 서버가 휴무 정보를 주면 다시 켜요 |
 | D-25 | 시안에서 행간이 "auto"인 글자(섹션 제목 · 칩 · 배지 · 더보기 · 길찾기 · 공유 · 찜 수 등 11개 역할)는 크기의 약 5.6%만큼 위로 옮겨 그려요(`PopupDetailText.glyphOffset`). 글상자 크기는 그대로예요. 고정 행간 글자는 옮기지 않아요 | 정한 사람: 사용자(2026-12-09 "글자크기, 자간, 행간, 폰트, 버튼크기 등등 정확히 일치하지 않는 부분이있어서 … 맞추고"). Figma는 auto 글자를 글꼴의 OS/2 typo 지표(위 0.88, 아래 0.12)로, iOS는 hhea 지표(위 1.16, 아래 0.288)로 글상자에 놓아요. 그래서 "팝업 소개"(20pt)가 약 1pt, 공유 버튼 글자(18pt)가 0.9pt, "이런 분께 추천해요"(13pt)가 0.7pt 시안보다 아래에 있었어요. 고정 행간인 소개 본문 · 주소 줄은 시안과 같은 높이였어요 |
 | D-26 | 상세 화면을 그리는 코드는 섹션 · 줄 · 버튼 · 배지까지 모두 `struct ...: View`로 나눠요. `some View`를 돌려주는 계산 프로퍼티 · 함수와 `@ViewBuilder` 프로퍼티는 쓰지 않아요. 하위 view는 `body`에서 읽는 값과 `onXxx` closure만 받아요. 아이콘 함수도 `PopupDetailIconImage` 구조체로 바꿨어요. 화면 모양은 그대로예요 | 정한 사람: 사용자(2026-12-09 "버튼같은거 따로 구조체로 만들고 섹션별로 구조체로분리하고. 변수나 함수로 뷰를 만드는건금지야", 아이콘 함수 · 문서 기록은 추천대로 승인). 같은 기준을 팀 문서(`tca-feature.md` "하위 view 나누기", `swiftstyle.md`, `AGENTS.md`)에 적었어요. 근거는 [SwiftUI Diffing 글](https://indextrown.github.io/SwiftUI-diff/)이에요 |
+| D-27 | 기존 상세 모듈의 전체 화면 사진 보기(#166, `PopupPhotoViewer` · `ZoomableRemoteImage`)를 V2 모듈로 옮겨요. 대표 이미지 사진을 누르면 `fullScreenCover`로 열고, 사진 위치(`selectedIndex`)는 대표 이미지와 뷰어가 함께 써요. 열림 상태는 화면 전용이라 대표 이미지 섹션의 `@State`에 둬요. 뷰어 위쪽 막대 · 닫기 버튼은 D-26에 맞춰 구조체로 나눴어요. 기존 모듈은 그대로 두고, 사진 보기 브랜치(`feature/popup-detail-photo-viewer`)와 그 워크트리는 지웠어요 | 정한 사람: 사용자(2026-12-09, Q8). Reducer · 화면 전환(Path · Destination)을 바꾸지 않으려고 섹션 안에서 열어요. 기존 모듈과 같은 방식이라 좌우 넘기기와 사진 누르기가 함께 동작해요 |
 
 ### 질문
 
@@ -584,7 +585,7 @@ case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
 | Q5 | 사진을 눌러 전체 화면으로 크게 보는 기능은 이번 범위에서 뺄까요? | 네. 디자인과 iOS 요청에 없고 새 화면이 하나 더 생겨요. Android에는 있어서 후속 작업으로 남겨요 | 네(승인 때 추천 채택, 2026-12-08) |
 | Q6 | 네이버지도 설치를 확인하려고 앱 Info.plist의 설치 확인 목록에 `nmap`을 더할까요? | 네. 네이버 공식 문서의 방식이에요. 더하지 않으면 설치 확인이 동작하지 않아 깔려 있어도 App Store로 가요. Info.plist 변경이라 승인이 필요해요 | 네(승인 때 추천 채택, 2026-12-08) |
 | Q7 | 흰 원형 뒤로가기 버튼을 화면 위에 고정할까요? | 네. 스크롤해도 바로 뒤로 갈 수 있고, 흰 원 배경이라 흰 본문 위에서도 보여요. 툴바를 바꾸므로 Release 빌드로 확인해야 해요. "아니요"면 Android처럼 대표 이미지와 함께 스크롤되어 사라져요 | 네(승인 때 추천 채택, 2026-12-08) |
-| Q8 | develop에 들어온 전체 화면 사진 보기(#166, 기존 `PopupDetailFeature`의 `PopupPhotoViewer` · `ZoomableRemoteImage`)를 V2 상세에도 옮길까요? | 네. 옮기지 않고 합치면 앱이 V2를 쓰는 순간 사진을 눌러도 전체 화면이 열리지 않아요. 두 파일과 문구를 V2로 복사하고 대표 이미지 섹션에서 열면 돼서 범위가 작아요. "아니요"면 이 기능이 앱에서 빠진 채로 출시돼요 | 미정 (2026-12-08 질문) |
+| Q8 | develop에 들어온 전체 화면 사진 보기(#166, 기존 `PopupDetailFeature`의 `PopupPhotoViewer` · `ZoomableRemoteImage`)를 V2 상세에도 옮길까요? | 네. 옮기지 않고 합치면 앱이 V2를 쓰는 순간 사진을 눌러도 전체 화면이 열리지 않아요. 두 파일과 문구를 V2로 복사하고 대표 이미지 섹션에서 열면 돼서 범위가 작아요. "아니요"면 이 기능이 앱에서 빠진 채로 출시돼요 | 네, 옮겨요. 사용자(2026-12-09 "상세화면에서 사진눌러서 사진 좌우스크롤, 확대축소되는기능인데 … 이 브랜치에서 기능 그대로가져오고싶어"). D-27 |
 
 ## 개발 체크리스트
 
@@ -817,6 +818,18 @@ case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
 - [x] 앱과 데모를 빌드하고 화면이 그대로인지 봐요. 확인: V2 Demo 빌드 명령(iPhone 17) `** BUILD SUCCEEDED **` 종료 코드 0, `PopPangApp` 빌드 명령(iPhone 17) 종료 코드 0. 눈 확인: 바꾸기 전 코드로 지은 Demo와 바꾼 뒤 Demo를 같은 위치에서 찍어 픽셀로 비교했어요. 첫 화면(상태 막대 아래)과 스크롤 끝 화면은 같았고, 중간 화면(소개 · 추천 상자)은 스크롤이 1pt 다르게 멈춘 것을 빼면 스크롤 내용과 하단 막대가 같았어요
 - [x] 뷰 작성 기준을 팀 문서에 적어요. 확인: 눈 확인: `AGENTS.md` 아키텍처 규칙, `tca-feature.md` "하위 view 나누기", `swiftstyle.md` "SwiftUI view" diff를 읽었어요
 
+### 13. 전체 화면 사진 보기 옮기기 (Q8 · D-27)
+
+대상: V2 모듈 `PopupPhotoViewer.swift`(새 파일), `ZoomableRemoteImage.swift`(새 파일), `Sections/PopupHeroImageSection.swift`, `Resources/Localizable.xcstrings` / 이 테크 스펙
+
+건드리지 않을 것: 기존 상세 모듈 `PopupDetailFeature`, Reducer · State · Action, 화면 전환(Path · Destination), 모듈 의존성, Tuist 설정
+
+완료 조건: V2 상세 테스트, V2 Demo 빌드, `PopPangApp` 빌드가 모두 종료 코드 0이고, 시뮬레이터에서 사진 누르기 · 넘기기 · 확대 · 닫기가 동작해요
+
+- [x] 기존 모듈의 뷰어 두 파일과 문구 2개를 V2로 옮기고, 대표 이미지 사진을 누르면 열어요(D-27). 뷰어 위쪽 막대 · 닫기 버튼은 구조체로 나눠요(D-26). 확인: `mise exec -- tuist generate` 성공, V2 상세 테스트 명령(iPhone 17) 종료 코드 0, `** TEST SUCCEEDED **`, 38개 통과
+- [x] 앱과 데모를 빌드하고 시뮬레이터에서 눌러 봐요. 확인: V2 Demo 빌드 명령(iPhone 17) `** BUILD SUCCEEDED **` 종료 코드 0, `PopPangApp` 빌드 명령(iPhone 17) 종료 코드 0. 눈 확인: Device Hub 시뮬레이터(iPhone 17)에서 대표 이미지를 누르면 검은 전체 화면 뷰어가 "1 / 2"로 열렸고, 왼쪽으로 밀면 "2 / 2"로 넘어갔고, 두 번 탭하면 확대됐어요. 닫으면 대표 이미지가 "2 / 2"에 남았고, 사진 위에서 시작한 세로 스크롤도 그대로 됐어요
+- [x] 사진 보기 브랜치를 지워요. 확인: `orca worktree rm --worktree branch:feature/popup-detail-photo-viewer --delete-branch` 결과 `removed: true`, `git push origin --delete feature/popup-detail-photo-viewer` 결과 `[deleted]`, `git ls-remote --heads origin feature/popup-detail-photo-viewer` 결과 0줄, 세 명령 모두 종료 코드 0. 지우기 전에 그 브랜치에 미커밋 변경이 없고 내용이 `21ebbd9`(#166)와 같은 것을 `git diff 21ebbd9 HEAD`로 봤어요
+
 ## 근거 1. iOS 코드 (develop `dd54a45`)
 
 <details>
@@ -994,6 +1007,7 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 | `Sections/PopupDetailStyle.swift`(`PopupDetailLayout` 배치 값 · `PopupDetailColor` 띠 · 테두리 색 · `PopupDetailLabel`), `PopupDetailFeatureView.swift`, 섹션 파일 6개, `Tests/PopupDetailTextTests.swift`, `Docs/architecture/design-system.md` | 사용자가 시안과 다른 여백 · 모서리를 모두 대조해 맞추라고 승인했어요. 두 줄 이름은 UIKit으로 감싸 그리자고 했어요. 11단계로 더했어요 | D-23 |
 | `Sections/PopupVisitInfoSection.swift`(`showsOpenBadge`), `Sections/PopupDetailStyle.swift`(`glyphOffset`), `Tests/PopupDetailTextTests.swift`, `Demo/Sources/PopupDetailFeatureV2DemoApp.swift`(주석), `Docs/architecture/design-system.md` | 사용자가 "운영 중" 배지를 숨기라고 했고, 글자 크기 · 자간 · 행간까지 시안과 정확히 맞추라고 해서 auto 행간 글자 위치를 고쳤어요. 11단계에 넣었어요 | D-24 · D-25 |
 | `PopupDetailFeatureView.swift`, `PopupDetailSkeletonView.swift`, `Sections/` 파일 5개(`PopupDetailStyle` · `PopupVisitInfoSection` · `PopupHeroImageSection` · `PopupSourceSection` · `PopupCardListSection`), `AGENTS.md`, `Docs/architecture/tca-feature.md`, `Docs/development/swiftstyle.md` | 사용자가 변수 · 함수로 만든 뷰를 금지하고 버튼 · 섹션을 구조체로 나누라고 했고, 그 기준을 하네스에 적으라고 했어요. 12단계로 더했어요 | D-26 |
+| `Sources/Presentation/PopupPhotoViewer.swift`(새 파일), `Sources/Presentation/ZoomableRemoteImage.swift`(새 파일), `Sections/PopupHeroImageSection.swift`, `Resources/Localizable.xcstrings`(문구 2개) | 사용자가 사진 보기 브랜치를 없애고 그 기능을 이 브랜치로 가져오라고 했어요. 13단계로 더했어요 | D-27 |
 
 **10단계에서 더한 파일** (`2e3b4aa`, D-20 · D-21 · D-22)
 
@@ -1008,6 +1022,11 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 - 테스트: `Projects/Features/PopupDetailFeatureV2/Tests/PopupDetailTextTests.swift`
 - 문서: `Docs/architecture/design-system.md`
 - 새 파일은 없어요.
+
+**13단계에서 더하고 고친 파일** (D-27)
+
+- 새 파일: `Projects/Features/PopupDetailFeatureV2/Sources/Presentation/PopupPhotoViewer.swift`, `Projects/Features/PopupDetailFeatureV2/Sources/Presentation/ZoomableRemoteImage.swift`
+- 고친 파일: `Sections/PopupHeroImageSection.swift`, `Resources/Localizable.xcstrings`("닫기" · "사진 크게 보기", 기존 모듈의 en · ja 번역 그대로)
 
 **12단계에서 고친 파일** (D-26)
 
@@ -1086,7 +1105,7 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 
 **범위에서 뺀 것**
 
-- 전체 화면 사진 보기(Q5)예요. develop의 기존 모듈에는 #166으로 들어왔고, V2로 옮길지는 Q8에서 정해요.
+- 전체 화면 사진 보기(Q5)예요. develop의 기존 모듈에 #166으로 들어온 뒤 13단계에서 V2로 옮겼어요(Q8 · D-27).
 - 실기기 확인(네이버지도 길찾기 · App Store 이동, 스크롤 중 지도 성능, 근처 10개, ko · en · ja 문구)이에요. 이 환경에 기기가 없어서 7단계에 남겨요.
 
 **안과 달라진 점**
@@ -1121,6 +1140,7 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 - 2026-12-09: 사용자 승인으로 11단계(D-23)를 더해 여백 · 모서리 · 테두리 · 띠 색을 시안 값으로 맞추고, 두 줄 이름을 UILabel로 그렸어요. 사용자 요청으로 "운영 중" 배지를 숨겼어요(D-24). 스크린샷을 재 보니 auto 행간 글자만 시안보다 크기의 약 5.6% 아래에 있어서 글꼴 지표 차이를 보정했어요(D-25). 테스트 38개, Demo · 앱 빌드가 모두 종료 코드 0이에요. Figma MCP는 호출 한도에 걸려, 10 · 11단계에서 받아 둔 시안 그림과 디자인 값으로 비교했어요.
 - 2026-12-09: 사용자 요청으로 글자 위치를 옮긴 뒤 나머지 버튼 · 칩 · 배지를 시뮬레이터 스크린샷으로 다시 쟀어요. 크기는 모두 시안과 같고 글자 위치 차이는 0.7pt 이하라 코드는 바꾸지 않았어요.
 - 2026-12-09: 사용자 승인으로 12단계(D-26)를 더해 상세 화면의 변수 · 함수 뷰와 버튼을 모두 구조체로 나눴어요. 테스트 38개, Demo · 앱 빌드가 모두 종료 코드 0이고, 바꾸기 전 코드로 지은 Demo와 스크린샷을 픽셀로 비교해 화면이 같은 것을 확인했어요. 같은 기준을 `AGENTS.md` · `tca-feature.md` · `swiftstyle.md`에 적었어요.
+- 2026-12-09: 사용자가 Q8을 옮기기로 정해 13단계(D-27)를 더했어요. 기존 모듈의 전체 화면 사진 보기를 V2로 옮기고, 사진 보기 브랜치와 hatchetfish 워크트리 · 원격 브랜치를 지웠어요. 테스트 38개, Demo · 앱 빌드가 모두 종료 코드 0이고, 시뮬레이터에서 열기 · 넘기기 · 확대 · 닫기를 눌러 봤어요.
 
 ### 버전 히스토리
 
@@ -1138,5 +1158,6 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 | 2026-12-09 | D-20 · D-21 · D-22 · 10단계(Noto Sans KR 글자, 시안 전용 색 · 칩) 추가, D-18 대체, 구현을 `2e3b4aa`로 커밋 |
 | 2026-12-09 | D-23 · D-24 · D-25 · 11단계(Figma 배치 통일, 운영 중 배지 숨김, auto 행간 글자 위치) 추가 |
 | 2026-12-09 | D-26 · 12단계(화면 코드 구조체 분리, 뷰 작성 기준 문서화) 추가 |
+| 2026-12-09 | Q8 결정, D-27 · 13단계(전체 화면 사진 보기를 V2로 옮김) 추가 |
 
 </details>

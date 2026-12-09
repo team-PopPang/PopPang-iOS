@@ -5,6 +5,7 @@ import SwiftUI
 
 /// 대표 이미지. 사진을 옆으로 넘기고, 왼쪽 아래에 조회수, 오른쪽 아래에 사진 번호, 관리자에게는 오른쪽 위에 비활성화 버튼을 보여 준다.
 /// 위로 당기면 이미지가 늘어난다. 기본 페이지 점은 사진 번호와 겹치는 정보라 숨긴다 (D-9, D-10).
+/// 사진을 누르면 전체 화면 사진 뷰어가 열리고, 뷰어와 같은 사진 위치를 쓴다 (D-27).
 /// 높이와 배지 모양은 Figma 상세 시안(2432:8829)을 따른다.
 struct PopupHeroImageSection: View {
     let detail: PopupDetail
@@ -13,7 +14,9 @@ struct PopupHeroImageSection: View {
     let topInset: CGFloat
     let onDeactivate: () -> Void
 
+    /// 대표 이미지와 전체 화면 사진 뷰어가 함께 쓰는 현재 사진 위치
     @State private var selectedIndex = 0
+    @State private var isPhotoViewerPresented = false
 
     static let height: CGFloat = 340
     var body: some View {
@@ -23,13 +26,12 @@ struct PopupHeroImageSection: View {
             ZStack(alignment: .bottom) {
                 TabView(selection: $selectedIndex) {
                     ForEach(Array(detail.imageUrlList.enumerated()), id: \.offset) { index, imageUrl in
-                        KFImage(URL(string: imageUrl))
-                            .placeholder { PPColor.backgroundSecondary }
-                            .resizable()
-                            .aspectRatio(contentMode: .fill)
-                            .frame(width: geo.size.width, height: Self.height + pull)
-                            .clipped()
-                            .tag(index)
+                        PopupHeroPhotoButton(
+                            imageUrl: imageUrl,
+                            size: CGSize(width: geo.size.width, height: Self.height + pull),
+                            action: { isPhotoViewerPresented = true }
+                        )
+                        .tag(index)
                     }
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
@@ -62,6 +64,31 @@ struct PopupHeroImageSection: View {
         .onChange(of: detail.imageUrlList) { _, _ in
             selectedIndex = 0
         }
+        .fullScreenCover(isPresented: $isPhotoViewerPresented) {
+            PopupPhotoViewer(imageUrlList: detail.imageUrlList, selectedIndex: $selectedIndex)
+        }
+    }
+}
+
+/// 대표 이미지 사진 한 장. 누르면 전체 화면 사진 뷰어를 연다.
+/// 화면 너비를 채우는 사진이라 눌렀을 때 줄어드는 효과를 넣지 않는다.
+private struct PopupHeroPhotoButton: View {
+    let imageUrl: String
+    let size: CGSize
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            KFImage(URL(string: imageUrl))
+                .placeholder { PPColor.backgroundSecondary }
+                .resizable()
+                .aspectRatio(contentMode: .fill)
+                .frame(width: size.width, height: size.height)
+                .clipped()
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("사진 크게 보기", bundle: .module))
     }
 }
 
