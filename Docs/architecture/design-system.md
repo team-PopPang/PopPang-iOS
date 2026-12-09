@@ -27,7 +27,7 @@
 
 Figma 같은 디자인 원본이 없다. 그래서 토큰의 역할과 단계는 2026-10-09 기준 화면 코드에서 많이 쓰는 값으로 정했다.
 
-화면 하나 단위로는 Figma 시안을 따르는 화면이 있다. 팝업 상세(`PopupDetailFeatureV2`)는 Figma 「팝업 상세 v2 (개선안)」(파일 `asdKpjfFHPVtvKvDT3mMLs`, 노드 2432:8829)을 따른다. 시안의 진한 주황은 `brandStrong` 토큰으로 더했다. 글자는 시안과 똑같이 그린다. 글꼴은 시안의 Noto Sans KR이고, 시안 전용 글자색 · 크기 · 행간 · 칩 여백과 모서리는 토큰에 더하지 않고 그 모듈의 `PopupDetailStyle.swift`(`PopupDetailText` · `PopupDetailColor` · `PopupDetailLayout`)에 모은다. 그 밖에 토큰에 없는 여백 · 모서리는 가장 가까운 토큰으로 그린다. 시안의 선 아이콘(뒤로 · 눈 · 핀 · 달력 · 시계 · 복사 · 길찾기 · › · 인스타그램)은 DSKit이 아니라 그 모듈의 `Resources/Assets.xcassets/Icon`에 템플릿 이미지로 있다. 다른 화면에서도 쓰게 되면 DSKit으로 옮긴다.
+화면 하나 단위로는 Figma 시안을 따르는 화면이 있다. 팝업 상세(`PopupDetailFeatureV2`)는 Figma 「팝업 상세 v2 (개선안)」(파일 `asdKpjfFHPVtvKvDT3mMLs`, 노드 2432:8829)을 따른다. 시안의 진한 주황은 `brandStrong` 토큰으로 더했다. 글자와 배치는 시안과 똑같이 그린다. 글꼴은 시안의 Noto Sans KR이고, 시안 전용 글자색 · 크기 · 행간과 토큰에 없는 여백 · 모서리 · 테두리 · 띠 색은 토큰에 더하지 않고 그 모듈의 `PopupDetailStyle.swift`(`PopupDetailText` · `PopupDetailColor` · `PopupDetailLayout`)에 모은다. 시안은 테두리 두께도 크기에 넣으므로 테두리는 안쪽으로 그린다(`strokeBorder`). 시안의 선 아이콘(뒤로 · 눈 · 핀 · 달력 · 시계 · 복사 · 길찾기 · › · 인스타그램)은 DSKit이 아니라 그 모듈의 `Resources/Assets.xcassets/Icon`에 템플릿 이미지로 있다. 다른 화면에서도 쓰게 되면 DSKit으로 옮긴다.
 
 ## 색
 
@@ -86,7 +86,7 @@ Text(popup.roadAddress)
 - SCDream에는 한자와 장음 기호(`ー`)가 없다. `UIFont.scdream`이 빠진 글자를 화면 언어에 맞는 시스템 고딕(일본어는 히라기노 고딕, 한국어는 Apple SD Gothic Neo)으로 채운다. ([다국어 문구](../development/localization.md#글꼴))
 - 앱 기본 글꼴은 S-Core Dream이다. Noto Sans KR(`UIFont.notoSansKR(_:size:)`, 굵기 `regular` · `medium` · `bold`)은 Figma 시안을 그대로 따르는 팝업 상세 v2에서만 쓴다.
   - 파일은 `Resources/Fonts/NotoSansKR-Variable.ttf`이다. 굵기 축(wght) 하나에 모든 굵기를 담은 가변 글꼴이고, google/fonts에서 받았다. 크기는 10.4MB이고 라이선스는 OFL 1.1(`NotoSansKR-OFL.txt`)이다.
-  - Noto Sans KR의 기본 줄 높이는 글자 크기의 1.448배다(S-Core Dream은 1.194배). 그래서 시안 행간이 이보다 작으면 `ppStyleFont`로는 맞출 수 없다. 팝업 상세는 `popupDetailText`로 위아래 여백과 줄 간격을 줄여 맞춘다.
+  - Noto Sans KR의 기본 줄 높이는 글자 크기의 1.448배다(S-Core Dream은 1.194배). 그래서 시안 행간이 이보다 작으면 `ppStyleFont`로는 맞출 수 없다. 팝업 상세는 `popupDetailText`로 위아래 여백을 줄여 한 줄 높이를 맞춘다. SwiftUI는 음수 줄 간격을 무시하므로, 두 줄 이상에서도 줄 높이를 줄여야 하는 팝업 이름은 UILabel을 감싼 `PopupDetailLabel`로 그린다. 시안에서 행간이 "auto"인 글자는 Figma가 OS/2 typo 지표(위 0.88, 아래 0.12)로 글상자 가운데에 놓고 iOS는 hhea 지표(위 1.16, 아래 0.288)로 놓는다. 그래서 그대로 두면 글자가 크기의 약 5.6%만큼 시안보다 아래에 그려진다. `popupDetailText`는 이런 글자만 그만큼 위로 옮긴다(`PopupDetailText.glyphOffset`). 고정 행간 글자는 두 앱에서 같은 높이에 그려진다.
 - 예전 글꼴 토큰(`Font.largeTitle`, `title1`~`title3`, `caption1`~`caption3`, `bottomBtn`, `homeTitle`)은 쓰는 곳이 없어 지웠다. 이 가운데 `largeTitle`, `title2`, `title3`, `caption2`는 SwiftUI 기본 글꼴 이름과 겹쳤다.
 
 ## 여백과 모서리

@@ -5,7 +5,7 @@
   "rows": [
     { "label": "대표 이미지", "detail": "맨 위", "tone": "ui", "cells": ["조회수 배지", { "text": "+ 사진 번호 (현재 / 전체)", "note": "관리자 버튼은 오른쪽 위", "mark": "diff" }] },
     { "label": "장소", "detail": "주소 줄", "tone": "ui", "cells": ["도로명 한 줄 + 복사", { "text": "지번 + 다르면 도로명 (Q3)", "note": "복사는 도로명 그대로", "mark": "diff" }] },
-    { "label": "기간 · 시간", "detail": "아이콘 줄", "tone": "ui", "cells": ["yy.MM.dd - yy.MM.dd", { "text": "yy.MM.dd ~ yy.MM.dd", "note": "HH:mm – HH:mm + 운영 중", "mark": "diff" }] },
+    { "label": "기간 · 시간", "detail": "아이콘 줄", "tone": "ui", "cells": ["yy.MM.dd - yy.MM.dd", { "text": "yy.MM.dd ~ yy.MM.dd", "note": "HH:mm – HH:mm, 운영 중 배지는 숨김", "mark": "diff" }] },
     { "label": "지도", "detail": "장소 아래", "tone": "ui", "cells": ["없음", { "text": "지도 미리보기 + 길찾기", "note": "네이버지도", "mark": "diff" }] },
     { "label": "소개", "detail": "구분 띠 아래", "tone": "ui", "cells": ["본문만", { "text": "팝업 소개 + 추천 대상 카드", "note": "카드는 값이 올 때만", "mark": "diff" }] },
     { "label": "SNS", "detail": "소개 아래", "tone": "ui", "cells": ["SNS / 홈페이지 · 인스타 버튼", { "text": "SNS · 홈페이지 · 출처 버튼 1개", "note": "인스타그램 · X · 홈페이지", "mark": "diff" }] },

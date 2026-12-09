@@ -29,7 +29,7 @@
 <line x1="598" y1="203" x2="622" y2="203" stroke="var(--gp-muted,#5b6b75)" stroke-width="1.5" marker-end="url(#wd-arrow)"/>
 <rect x="625" y="177" width="395" height="52" rx="8" fill="var(--gp-bg,#ffffff)" stroke="#1f6fb2" stroke-width="2.5"/>
 <text x="635" y="198" text-anchor="start" fill="var(--gp-fg,#17232b)" font-size="12.5" font-weight="700">yy.MM.dd ~ yy.MM.dd</text>
-<text x="635" y="215" text-anchor="start" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">HH:mm – HH:mm + 운영 중</text>
+<text x="635" y="215" text-anchor="start" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">HH:mm – HH:mm, 운영 중 배지는 숨김</text>
 <rect x="20" y="241" width="150" height="52" rx="8" fill="#1f6fb2"/>
 <text x="95" y="264.5" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">지도</text>
 <text x="95" y="281.5" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="400">장소 아래</text>

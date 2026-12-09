@@ -11,7 +11,7 @@
 <text class="t" x="236" y="87.5">주소 줄 · 기간 ~ 표기</text>
 <rect x="20" y="100" width="170" height="24" rx="6" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="1.5"/><text class="t" x="30" y="116.5">운영 시간</text>
 <rect x="204" y="101" width="22" height="22" rx="5" fill="var(--ov-green, #2f8a12)"/><text class="w" style="font-size:16px" x="215" y="116.5" text-anchor="middle">+</text>
-<text class="t" x="236" y="116.5">운영 중 배지</text>
+<text class="t" x="236" y="116.5">운영 중 판정 (배지는 숨김)</text>
 <rect x="20" y="129" width="170" height="24" rx="6" fill="none" stroke="var(--ov-line, #c9d3db)" stroke-width="1.5"/><text class="t" x="30" y="145.5">지도</text>
 <rect x="204" y="130" width="22" height="22" rx="5" fill="var(--ov-green, #2f8a12)"/><text class="w" style="font-size:16px" x="215" y="145.5" text-anchor="middle">+</text>
 <text class="t" x="236" y="145.5">미리보기 · 네이버지도 길찾기</text>
