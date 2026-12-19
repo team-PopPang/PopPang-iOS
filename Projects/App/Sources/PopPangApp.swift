@@ -27,12 +27,18 @@ struct PopPangApp: App {
             AppRootFlowView(store: store)
                 .versionUpdateAlert()
                 .onOpenURL { url in
-                    deepLinkHandler.handleIncomingURL(url)
+                    handleIncomingURL(url)
                 }
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
                     guard let url = activity.webpageURL else { return }
-                    deepLinkHandler.handleIncomingURL(url)
+                    handleIncomingURL(url)
                 }
         }
+    }
+
+    /// 로그인 콜백은 handler가 끝내고, 팝업 링크면 상세 화면을 열도록 root store에 알린다
+    private func handleIncomingURL(_ url: URL) {
+        guard let popupUuid = deepLinkHandler.handleIncomingURL(url) else { return }
+        store.send(.popupLinkOpened(popupUuid: popupUuid))
     }
 }

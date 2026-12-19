@@ -106,6 +106,79 @@ struct MainTabFeatureTests {
         #expect(detailState.content.popupUuid == popup.popupUuid)
     }
 
+    @Test("링크로 받은 팝업의 상세 화면을 연다")
+    func popupLinkPushesPopupDetail() async {
+        let store = TestStore(initialState: MainTabFeature.State(session: makeSession())) {
+            MainTabFeature()
+        }
+
+        await store.send(.popupLinkOpened(popupUuid: "popup-1")) {
+            $0.core.path.append(.popupDetail(.init(popupUuid: "popup-1", isAdmin: false)))
+        }
+    }
+
+    @Test("같은 팝업 상세가 맨 위에 있으면 링크를 다시 열어도 쌓지 않고, 다른 팝업이면 쌓는다")
+    func popupLinkDoesNotStackSamePopup() async {
+        var initialState = MainTabFeature.State(session: makeSession())
+        initialState.core.path.append(.popupDetail(.init(popupUuid: "popup-1", isAdmin: false)))
+        let store = TestStore(initialState: initialState) {
+            MainTabFeature()
+        }
+
+        await store.send(.popupLinkOpened(popupUuid: "popup-1"))
+        await store.send(.popupLinkOpened(popupUuid: "popup-2")) {
+            $0.core.path.append(.popupDetail(.init(popupUuid: "popup-2", isAdmin: false)))
+        }
+    }
+
+    @Test("검색 화면이 떠 있으면 상세 화면을 쌓고 검색을 닫는다")
+    func popupLinkDismissesSearch() async {
+        var initialState = MainTabFeature.State(session: makeSession())
+        initialState.core.destination = .search(
+            .init(
+                userUuid: "user-1",
+                nickname: "팝팡"
+            )
+        )
+        let store = TestStore(initialState: initialState) {
+            MainTabFeature()
+        }
+
+        await store.send(.popupLinkOpened(popupUuid: "popup-1")) {
+            $0.core.path.append(.popupDetail(.init(popupUuid: "popup-1", isAdmin: false)))
+        }
+        await store.receive(\.searchDismissTeardownCompleted) {
+            $0.core.destination = nil
+        }
+    }
+
+    @Test("팝업 제보 화면이 떠 있으면 닫고 상세 화면을 연다")
+    func popupLinkDismissesPopupRequest() async {
+        var initialState = MainTabFeature.State(session: makeSession())
+        initialState.core.destination = .popupRequest(
+            .init(screen: .popupRequest, userUuid: "user-1")
+        )
+        let store = TestStore(initialState: initialState) {
+            MainTabFeature()
+        }
+
+        await store.send(.popupLinkOpened(popupUuid: "popup-1")) {
+            $0.core.destination = nil
+            $0.core.path.append(.popupDetail(.init(popupUuid: "popup-1", isAdmin: false)))
+        }
+    }
+
+    @Test("로그아웃하는 중에는 링크를 열지 않는다")
+    func popupLinkIsIgnoredWhileLoggingOut() async {
+        var initialState = MainTabFeature.State(session: makeSession())
+        initialState.isLoggingOut = true
+        let store = TestStore(initialState: initialState) {
+            MainTabFeature()
+        }
+
+        await store.send(.popupLinkOpened(popupUuid: "popup-1"))
+    }
+
     @Test("프로필 이름 변경을 HomeFeature에 전달하고 설정 화면을 닫는다")
     func updatesHomeNicknameAndDismissesProfileSetting() async {
         let session = makeSession()

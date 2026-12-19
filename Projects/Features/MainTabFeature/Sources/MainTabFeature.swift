@@ -179,6 +179,8 @@ public struct MainTabFeature {
     
     public enum Action {
         case selectedTabChanged(MainTab)
+        /// 카카오톡 공유 카드나 웹 링크로 팝업 상세를 연다
+        case popupLinkOpened(popupUuid: String)
         case calendar(CalendarFeature.Action)
         case favorites(FavoritesFeature.Action)
         case home(HomeFeature.Action)
@@ -233,6 +235,9 @@ public struct MainTabFeature {
             case .selectedTabChanged(let tab):
                 state.core.selectedTab = tab
                 return .none
+
+            case .popupLinkOpened(let popupUuid):
+                return openPopupLink(popupUuid: popupUuid, state: &state)
                 
             case .home(.delegate(.popupSelected(let popup))):
                 appendPopupDetail(popupUuid: popup.popupUuid, state: &state)
@@ -330,10 +335,7 @@ public struct MainTabFeature {
                 return .none
 
             case .destination(.presented(.search(.delegate(.dismiss)))):
-                return .run { send in
-                    await Task.yield()
-                    await send(.searchDismissTeardownCompleted)
-                }
+                return dismissSearch()
 
             case .destination(.presented(.popupRequest(.delegate(.dismiss)))):
                 state.core.destination = nil
@@ -385,6 +387,40 @@ public struct MainTabFeature {
 }
 
 private extension MainTabFeature {
+    /// 링크로 받은 팝업의 상세 화면을 연다.
+    ///
+    /// 검색과 팝업 제보는 fullScreen이라 상세 화면을 가리므로 닫는다. 같은 팝업이 이미 맨 위에 있으면 다시 쌓지 않는다.
+    func openPopupLink(popupUuid: String, state: inout State) -> Effect<Action> {
+        guard !state.isLoggingOut else { return .none }
+
+        let isAlreadyOnTop = if case .popupDetail(let detail)? = state.core.path.last {
+            detail.content.popupUuid == popupUuid
+        } else {
+            false
+        }
+        if !isAlreadyOnTop {
+            appendPopupDetail(popupUuid: popupUuid, state: &state)
+        }
+
+        switch state.core.destination {
+        case .search:
+            return dismissSearch()
+        case .popupRequest:
+            state.core.destination = nil
+            return .none
+        case nil:
+            return .none
+        }
+    }
+
+    /// 검색 view tree가 정리된 뒤 `searchDismissTeardownCompleted`에서 state를 지운다.
+    func dismissSearch() -> Effect<Action> {
+        .run { send in
+            await Task.yield()
+            await send(.searchDismissTeardownCompleted)
+        }
+    }
+
     /// 상세 화면은 `popupUuid`만 받아 직접 불러온다 (PopupDetail 스펙 D-6).
     func appendPopupDetail(popupUuid: String, state: inout State) {
         state.core.path.append(
