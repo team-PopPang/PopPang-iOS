@@ -1,3 +1,4 @@
+import Core
 import Foundation
 import KakaoSDKCommon
 import KakaoSDKShare
@@ -25,7 +26,8 @@ final class KakaoShareManager {
         let link = Link(
             webUrl: URL(string: appStoreURL),
             mobileWebUrl: URL(string: appStoreURL),
-            iosExecutionParams: ["popupId": popupId]
+            androidExecutionParams: PopupDeepLink.androidExecutionParams(popupUuid: popupId),
+            iosExecutionParams: PopupDeepLink.iosExecutionParams(popupUuid: popupId)
         )
         let button = Button(title: String(localized: "앱으로 보기", bundle: .module), link: link)
         let content = Content(
@@ -35,7 +37,8 @@ final class KakaoShareManager {
             link: Link(
                 webUrl: URL(string: universalLink),
                 mobileWebUrl: URL(string: universalLink),
-                iosExecutionParams: ["popupId": popupId]
+                androidExecutionParams: PopupDeepLink.androidExecutionParams(popupUuid: popupId),
+                iosExecutionParams: PopupDeepLink.iosExecutionParams(popupUuid: popupId)
             )
         )
 

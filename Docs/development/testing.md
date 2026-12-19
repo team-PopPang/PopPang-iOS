@@ -22,11 +22,11 @@
 
 | 모듈 | 타깃 | 파일 수 | `@Test` 수 | 내용 |
 | --- | --- | --- | --- | --- |
-| Core | `CoreTests` | 9 | 51 | 네트워크(Moya stub), V2 인증 헤더·토큰 갱신·재요청, 로컬 저장소. `KeychainStore` 테스트 1개는 entitlement가 없는 테스트 환경이라 건너뛴다. |
+| Core | `CoreTests` | 10 | 66 | 네트워크(Moya stub), V2 인증 헤더·토큰 갱신·재요청, 로컬 저장소, 팝업 링크 읽기와 공유 카드 값. `KeychainStore` 테스트 1개는 entitlement가 없는 테스트 환경이라 건너뛴다. |
 | SheetKit | `SheetKitTests` | 4 | 33 | 하단 시트 높이 계산, 최대 높이로 그린 시트를 내리는 거리와 가려지는 아래쪽 높이, 부동소수점 오차만큼의 높이 변화 무시, 손을 뗀 높이와 속도로 고르는 멈출 높이, 짧게 튕겨도 한 단계 가기, 나타나고 숨을 때 움직일 거리, 손잡이 탭·VoiceOver 조절, 겹친 시트 가운데 더 높이 올라온 시트의 높이 고르기, 겹친 시트가 끄는 거리의 합, 끌기를 받을 곳 판단 |
 | Data | `DataTests` | 9 | 121 | DTO 변환, 계약, 서버 헬스 체크 판정(`URLProtocol` stub), V2 인증 요청 형식·로그인·가입·세션 복구(가짜 소셜 로그인 전략과 Moya stub), 가입 화면 닉네임 추천·인기 키워드 요청 형식과 응답(빈 배열 포함), V2 내 정보 요청 형식·응답·실패 코드·탈퇴 재요청, 가입 OS 채우기 마이그레이션 실행·기록, 회원 팝업 V2 검색과 팝업 응답의 null 필드, V2 찜 목록·등록·해제 요청 형식과 실패 변환, V2 팝업 상세 단건 조회·조회 기록·관련 팝업 요청 형식과 응답·없는 팝업(404 4301) 변환, V2 관리자 팝업 비활성화 요청 형식과 실패 변환, V2 알림함 목록·삭제와 알림 키워드 목록·등록·삭제 요청 형식·응답·실패 변환 |
 | HomeFeatureV2 | `HomeFeatureV2Tests` (`Tests/HomeFeatureTests.swift`) | 1 | 8 | TCA `TestStore`, 광고 배치 정책 |
-| MainTabFeature | `MainTabFeatureTests` | 1 | 7 | delegate → path·destination 전환, 해제 순서, 팝업 상세를 `popupUuid`만으로 열기 |
+| MainTabFeature | `MainTabFeatureTests` | 1 | 12 | delegate → path·destination 전환, 해제 순서, 팝업 상세를 `popupUuid`만으로 열기, 링크로 팝업 상세 열기(중복 방지, 떠 있는 화면 닫기, 로그아웃 중 무시) |
 | PopPangRNFeature | `PopPangRNFeatureTests` | 1 | 4 | TCA `TestStore`, RN 제출 완료·닫기를 화면별 delegate(제보 `.dismiss`, 제보 관리 `.pop`)로 바꾸기 |
 | PopupDetailFeature | `PopupDetailFeatureTests` | 1 | 8 | TCA `TestStore`, `popupUuid`로 상세 받기(로딩 → 내용), 없는 팝업 화면, 실패하면 받을 때까지 다시 요청, 로그인 끊김 때 멈춤, 관련 팝업·조회 기록 실패에도 내용 표시, 하트 실패 되돌리기, 불러오기 전 하트·비활성화 막기, 관리자 비활성화 |
 | FavoritesFeature | `FavoritesFeatureTests` | 1 | 9 | TCA `TestStore`, 찜 해제를 먼저 숨기기, 해제 중에 온 목록 응답, 연달아 해제 중 실패, 실패·로그인 끊김 때 되돌리기, 같은 하트 반복 탭, 찜하지 않은 팝업 무시, 목록 실패 문구와 다시 받은 뒤 지우기 |

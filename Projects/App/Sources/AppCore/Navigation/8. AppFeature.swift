@@ -62,6 +62,9 @@ struct AppFeature {
         /// SwiftUI가 MainTab view tree를 해제하는 동안의 로그아웃 전환 여부
         var isLoggingOut = false
 
+        /// 링크로 받았지만 메인 화면이 아직 없어 열지 못한 팝업 UUID. 로그인이 끝나면 연다
+        var pendingPopupUuid: String?
+
         /// 초기 사용자 세션을 전달받아 공유 상태로 생성
         init(session: UserSession = .init()) {
             self._session = Shared(value: session)
@@ -101,6 +104,9 @@ struct AppFeature {
 
         /// 앱을 쓰는 중에 인증 토큰을 쓸 수 없게 돼 다시 로그인해야 할 때 전달
         case sessionExpired
+
+        /// 카카오톡 공유 카드나 웹 링크로 팝업 상세를 열어야 할 때 전달
+        case popupLinkOpened(popupUuid: String)
 
         /// 메인 탭 루트 view가 화면에서 사라졌음을 전달
         case mainTabViewDidDisappear
@@ -208,7 +214,10 @@ struct AppFeature {
                 guard state.destination == .main, let user = session.user else { return .none }
                 // 로그인 복구가 끝났으므로 푸시 토큰을 서버에 보낸다(로그인으로 들어온 경우는 configureAuthenticatedSession에서 보낸다)
                 AppNotificationManager.shared.startSession()
-                return runPendingMigrations(userUuid: user.userUuid)
+                return .merge(
+                    runPendingMigrations(userUuid: user.userUuid),
+                    openPendingPopupIfPossible(state: &state)
+                )
 
             case .serverHealthCheckFailed(let reason):
                 // 로그인 흐름으로 가지 않고 점검 화면을 표시
@@ -266,6 +275,11 @@ struct AppFeature {
                     }
                 )
 
+            case .popupLinkOpened(let popupUuid):
+                // 여러 번 열면 마지막 링크만 남긴다
+                state.pendingPopupUuid = popupUuid
+                return openPendingPopupIfPossible(state: &state)
+
             case .authCompleted(let user):
                 // 인증 완료 사용자 정보를 앱 상태에 반영
                 applyAuthenticatedUser(user, state: &state)
@@ -275,7 +289,8 @@ struct AppFeature {
                     .run { _ in
                         await localSessionClient.saveUser(user)
                     },
-                    runPendingMigrations(userUuid: user.userUuid)
+                    runPendingMigrations(userUuid: user.userUuid),
+                    openPendingPopupIfPossible(state: &state)
                 )
 
             case .registerCompleted(let user):
@@ -283,9 +298,12 @@ struct AppFeature {
                 applyAuthenticatedUser(user, state: &state)
 
                 // 최신 사용자 세션을 로컬에 저장
-                return .run { _ in
-                    await localSessionClient.saveUser(user)
-                }
+                return .merge(
+                    .run { _ in
+                        await localSessionClient.saveUser(user)
+                    },
+                    openPendingPopupIfPossible(state: &state)
+                )
 
             case .mainTab(.delegate(.logout)):
                 // Keep mainTab alive until SwiftUI completes its pending lifecycle callbacks.
@@ -404,6 +422,19 @@ private extension AppFeature {
         }
     }
     
+    /// 링크로 받은 팝업이 있고 메인 화면을 쓸 수 있으면 상세 화면을 연다. 아니면 그대로 두고 로그인이 끝날 때 다시 부른다.
+    func openPendingPopupIfPossible(state: inout State) -> Effect<Action> {
+        guard let popupUuid = state.pendingPopupUuid,
+              state.destination == .main,
+              state.mainTab != nil,
+              !state.isLoggingOut
+        else {
+            return .none
+        }
+        state.pendingPopupUuid = nil
+        return .send(.mainTab(.popupLinkOpened(popupUuid: popupUuid)))
+    }
+
     /// 메인 화면에 들어갈 때 이 사용자에게 남은 마이그레이션을 실행한다. 화면 전환은 기다리지 않는다.
     ///
     /// 로그아웃하면 취소한다. 요청은 그때의 Access Token으로 나가므로, 다음 계정의 토큰으로 이전 사용자의 마이그레이션을 하지 않게 한다.
