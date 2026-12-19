@@ -91,7 +91,7 @@ Projects
 - `AppDependencyRegistry`가 Repository 구현체와 Usecase 구현체를 만든다.
 - `AppBootstrap`이 feature-scoped client를 조립하고 `makeAppStore()`의 `withDependencies`로 주입한다. 자세한 내용은 [의존성 주입](dependency-injection.md)을 본다.
 - `AppFeature`와 `AppRootFlowView`가 launch, onboarding, auth, register, main 루트 전환을 소유한다.
-- Info.plist, entitlements, 앱 리소스, 딥링크(`AppDeepLinkHandler`), 푸시(`AppNotificationManager`)를 관리한다.
+- Info.plist, entitlements, 앱 리소스, 딥링크(`AppDeepLinkHandler`), 푸시(`AppNotificationManager`)를 관리한다. 링크로 팝업 상세를 여는 흐름은 [TCA Navigation](tca-navigation.md#링크로-팝업-상세-열기)을 본다.
 
 넣지 않을 것: 화면별 비즈니스 규칙, 특정 탭의 상태.
 
@@ -151,7 +151,7 @@ Projects
 
 | 모듈 | 맡는 일 | 주의 |
 | --- | --- | --- |
-| `Core` | `Network`(BaseAPI, NetworkProvider, MoyaProvider+Async, NetworkError, APIResponse, V2 인증 plugin과 토큰 갱신), `LocalStorage`(공통 `Storing`과 UserDefaults·Keychain 구현, Session, PushToken, RecentSearch, DeepLink, AuthToken), `Logging`, `Support`(AppConfig, `UserSession` 등), Foundation 확장 | `BaseAPI`, `NetworkProvider`, `MoyaProvider+Async`를 바꾸면 모든 네트워크 호출에 영향이 있다. |
+| `Core` | `Network`(BaseAPI, NetworkProvider, MoyaProvider+Async, NetworkError, APIResponse, V2 인증 plugin과 토큰 갱신), `LocalStorage`(공통 `Storing`과 UserDefaults·Keychain 구현, Session, PushToken, RecentSearch, AuthToken), `Logging`, `Support`(AppConfig, `UserSession`, 팝업 링크 규격 `PopupDeepLink` 등), Foundation 확장 | `BaseAPI`, `NetworkProvider`, `MoyaProvider+Async`를 바꾸면 모든 네트워크 호출에 영향이 있다. |
 | `DSKit` | 디자인 시스템(색·글자·여백·모서리 토큰, 버튼 스타일), 공통 컴포넌트, 폰트·색상·이미지(`DSKitResource`) | 두 개 이상의 feature에서 쓰거나 디자인 시스템 성격이 분명할 때만 올린다. 토큰과 화면 코드 규칙은 [디자인 시스템](design-system.md)을 본다. |
 | `SheetKit` | 화면 위에 겹쳐 띄우는 하단 시트(`bottomSheet(detent:)`, `bottomSheet(item:detent:)`), 높이 단계(`BottomSheetDetent`), 시트를 끄는 곳을 정하는 `bottomSheetDragHandle()`, 시트 높이를 알리는 `onBottomSheetGeometryChange(_:)` | 다른 앱에서도 쓸 수 있게 SwiftUI 말고는 의존하지 않는다. PopPang 모양은 DSKit `ppBottomSheetStyle()`로 입힌다. 사용법은 [SheetKit](sheet-kit.md)을 본다. |
 | `ADKit` | Google Mobile Ads 초기화와 네이티브 광고, 목록에 광고를 끼워 넣는 `AdInjectedListItem` | `GoogleMobileAds`를 직접 링크한다. 광고 ID는 `Secrets.xcconfig`의 `ADMOB_APP_ID`, `ADMOB_NATIVE_AD_UNIT_ID`에서 읽는다. |

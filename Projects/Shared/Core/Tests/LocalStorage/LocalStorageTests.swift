@@ -65,27 +65,22 @@ struct LocalStorageTests {
         #expect(recentSearchStorage.load() == ["부산", "성수", "여의도", "연남"])
     }
 
-    @Test("푸시 토큰과 딥링크 값을 저장하고 삭제한다")
-    func storesAndRemovesPushTokenAndDeepLinkValues() {
+    @Test("푸시 토큰을 저장하고 삭제한다")
+    func storesAndRemovesPushToken() {
         let suiteName = "CoreTests.StorageValues"
         let userDefaults = UserDefaults(suiteName: suiteName)!
         userDefaults.removePersistentDomain(forName: suiteName)
 
         let store = UserDefaultsStore(userDefaults: userDefaults)
         let pushTokenStorage = PushTokenStorage(store: store)
-        let deepLinkStorage = DeepLinkStorage(store: store)
 
         pushTokenStorage.save("fcm-token")
-        deepLinkStorage.savePopupID("123")
 
         #expect(pushTokenStorage.load() == "fcm-token")
-        #expect(deepLinkStorage.loadPopupID() == "123")
 
         pushTokenStorage.remove()
-        deepLinkStorage.removePopupID()
 
         #expect(pushTokenStorage.load() == nil)
-        #expect(deepLinkStorage.loadPopupID() == nil)
     }
 
     @Test("앱 세션 저장소는 userID와 온보딩 여부만 저장한다")

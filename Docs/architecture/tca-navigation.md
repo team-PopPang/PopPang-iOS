@@ -14,6 +14,7 @@
 - [Child에서 Parent로 의도를 올리는 흐름](#child에서-parent로-의도를-올리는-흐름)
 - [DestinationFeature 래퍼](#destinationfeature-래퍼)
 - [View 연결 규칙](#view-연결-규칙)
+- [링크로 팝업 상세 열기](#링크로-팝업-상세-열기)
 - [세션 동기화](#세션-동기화)
 - [해제 순서가 필요한 전환](#해제-순서가-필요한-전환)
 - [Closure 구분](#closure-구분)
@@ -159,6 +160,29 @@ child feature의 공개 API가 parent의 path와 맞지 않으면, parent 모듈
 - `destination:` 클로저에서 `switch store.state`로 path case별 view를 만든다.
 - presentation은 case마다 `.fullScreenCover(item: $store.scope(state: \.core.destination?.search, action: \.destination.search))`처럼 연결한다.
 - fullScreenCover 안에서 다시 push가 필요하면 그 destination feature가 자체 `NavigationStack`과 `Path`를 갖는다(`SearchDestinationView`).
+
+## 링크로 팝업 상세 열기
+
+카카오톡 공유 카드나 웹 링크로 앱이 열리면 아래 순서로 팝업 상세를 연다.
+
+```text
+PopPangApp.onOpenURL
+→ AppDeepLinkHandler가 로그인 콜백을 처리하고, 팝업 링크면 popupUuid를 돌려준다
+→ AppFeature `.popupLinkOpened(popupUuid:)`
+→ 메인 화면이 있으면 바로, 없으면 `pendingPopupUuid`에 두었다가 자동 로그인·로그인·가입이 끝난 뒤
+→ MainTabFeature `.popupLinkOpened(popupUuid:)`가 path에 `popupDetail`을 추가한다
+```
+
+| 링크 | 형식 |
+| --- | --- |
+| 카카오톡 공유 카드 | `kakao{앱 키}://kakaolink?popupUuid={uuid}`. 예전 키 `popupId`도 읽는다. |
+| 웹 | `https://poppang.co.kr/popup/{uuid}`, `https://poppang.co.kr/store/detail?popupUuid={uuid}` |
+
+- 링크를 읽는 규칙과 공유 카드에 넣는 값은 `Core/Sources/Support/PopupDeepLink.swift` 한곳에서 정한다. Android 앱과 같은 키를 쓰므로 키를 바꿀 때는 Android와 함께 맞춘다.
+- 웹 링크는 서버의 `apple-app-site-association`에 경로가 있어야 앱으로 열린다. 2026-12-19에 확인한 경로는 `/popup/*`, `/share/*`이고 `/store/detail`은 없다.
+- 검색과 팝업 제보 fullScreen은 상세 화면을 가리므로 닫는다. 작성하던 제보 내용은 남지 않는다.
+- 같은 팝업의 상세가 이미 path 맨 위에 있으면 다시 쌓지 않는다.
+- `pendingPopupUuid`는 메모리에만 둔다. 로그인하지 않고 앱을 종료하면 사라진다.
 
 ## 세션 동기화
 
