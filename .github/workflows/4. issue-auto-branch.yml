@@ -33,6 +33,7 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       (
         startsWith(github.event.pull_request.head.ref, 'feature/') ||
+        startsWith(github.event.pull_request.head.ref, 'feat/') ||
         startsWith(github.event.pull_request.head.ref, 'fix/') ||
         startsWith(github.event.pull_request.head.ref, 'chore/') ||
         startsWith(github.event.pull_request.head.ref, 'refactor/') ||
