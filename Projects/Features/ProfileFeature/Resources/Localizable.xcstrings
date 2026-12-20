@@ -24,6 +24,29 @@
         }
       }
     },
+    "개인정보처리방침" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Privacy Policy"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "プライバシーポリシー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인정보처리방침"
+          }
+        }
+      }
+    },
     "공백은 사용할 수 없습니다." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -66,6 +89,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "공지사항"
+          }
+        }
+      }
+    },
+    "기기 알림이 꺼져 있어 받을 수 없어요. 설정에서 켜 주세요." : {
+      "comment" : "Shown under the keyword alert switch when it is on but notifications are off in the device settings",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Notifications are off on this device. Turn them on in Settings."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "デバイスの通知がオフのため届きません。設定でオンにしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기기 알림이 꺼져 있어 받을 수 없어요. 설정에서 켜 주세요."
           }
         }
       }
@@ -368,29 +415,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "사용할 수 없는 닉네임이에요. 다른 닉네임을 입력해 주세요."
-          }
-        }
-      }
-    },
-    "서비스 이용약관" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Terms of Service"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "利用規約"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "서비스 이용약관"
           }
         }
       }
