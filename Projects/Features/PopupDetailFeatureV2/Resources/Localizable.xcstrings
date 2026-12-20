@@ -25,12 +25,6 @@
         }
       }
     },
-    "-" : {
-
-    },
-    "%@" : {
-
-    },
     "%@명이 봤어요" : {
 
     },
@@ -118,12 +112,6 @@
         }
       }
     },
-    "|" : {
-
-    },
-    "2026.01.03" : {
-
-    },
     "닫기" : {
       "comment" : "VoiceOver label of the button that closes the full-screen photo viewer",
       "extractionState" : "manual",
@@ -173,6 +161,7 @@
       }
     },
     "뒤로 가기" : {
+      "comment" : "Back button of the popup detail, and the button that leaves it when the popup no longer exists",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -193,11 +182,7 @@
             "value" : "뒤로 가기"
           }
         }
-      },
-      "comment" : "Back button of the popup detail, and the button that leaves it when the popup no longer exists"
-    },
-    "리뷰 %@개" : {
-
+      }
     },
     "복사되었습니다." : {
       "extractionState" : "manual",
@@ -241,6 +226,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "비활성화"
+          }
+        }
+      }
+    },
+    "사진 %@ / %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "사진 %1$@ / %2$@"
           }
         }
       }
@@ -698,6 +693,7 @@
       }
     },
     "팝업 정보를 불러오는 중" : {
+      "comment" : "VoiceOver label while the popup detail is loading",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -718,10 +714,10 @@
             "value" : "팝업 정보를 불러오는 중"
           }
         }
-      },
-      "comment" : "VoiceOver label while the popup detail is loading"
+      }
     },
     "팝업을 찾을 수 없어요" : {
+      "comment" : "Popup detail failed: the popup no longer exists",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -742,8 +738,7 @@
             "value" : "팝업을 찾을 수 없어요"
           }
         }
-      },
-      "comment" : "Popup detail failed: the popup no longer exists"
+      }
     },
     "홈페이지" : {
       "comment" : "Accessibility label of the website source link button",
