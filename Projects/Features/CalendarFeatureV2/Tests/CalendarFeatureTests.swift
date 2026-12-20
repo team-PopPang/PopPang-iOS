@@ -62,6 +62,34 @@ struct CalendarFeatureTests {
         #expect(requests.value == [.init(region: "서울", district: "성동구", sort: "NEWEST")])
     }
 
+    @Test("구를 고르지 않고 지역만 골라도 새 지역의 첫 번째 구로 다시 불러온다")
+    func regionSelectedReloadsWithFirstDistrict() async {
+        let requests = LockIsolated<[FilterRequest]>([])
+        var state = CalendarFeature.State()
+        state.selectedRegion = .seoul
+        state.selectedDistrict = "성동구"
+        let store = TestStore(initialState: state) {
+            CalendarFeature()
+        } withDependencies: {
+            $0.calendarFeatureClient = .mock(
+                getFilteredPopupList: { region, district, sort in
+                    requests.withValue { $0.append(.init(region: region, district: district, sort: sort)) }
+                    return [.fixture()]
+                }
+            )
+        }
+        store.exhaustivity = .off(showSkippedAssertions: false)
+
+        await store.send(.regionSelected(.busan))
+        await store.finish()
+        await store.skipReceivedActions(strict: false)
+
+        #expect(store.state.selectedDistrict == "전체")
+        #expect(store.state.calendarPopups == [.fixture()])
+        #expect(store.state.isLoading == false)
+        #expect(requests.value == [.init(region: "부산", district: "전체", sort: "NEWEST")])
+    }
+
     @Test("정렬을 바꾸면 지금 지역·구와 바꾼 정렬로 다시 불러온다")
     func sortOptionSelectedReloadsWithSort() async {
         let requests = LockIsolated<[FilterRequest]>([])
@@ -155,6 +183,7 @@ struct CalendarFeatureTests {
         await store.skipReceivedActions(strict: false)
 
         #expect(store.state.errorMessage == CalendarFeature.loadFailedMessage)
+        #expect(store.state.isLoadFailed)
         #expect(store.state.isLoading == false)
         #expect(store.state.calendarPopups.isEmpty)
     }
@@ -196,6 +225,7 @@ struct CalendarFeatureTests {
         await store.skipReceivedActions(strict: false)
 
         #expect(store.state.errorMessage == CalendarFeature.favoriteFailedMessage)
+        #expect(store.state.isLoadFailed == false)
         #expect(store.state.calendarPopups.first?.isFavorited == false)
         #expect(store.state.calendarPopups.first?.favoriteCount == 3)
     }

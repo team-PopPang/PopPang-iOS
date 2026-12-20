@@ -52,6 +52,7 @@ public struct CalendarFeatureView: View {
                         selectedOption: store.selectedOption,
                         isLoading: store.isLoading,
                         errorMessage: store.errorMessage,
+                        isLoadFailed: store.isLoadFailed,
                         onRegionTapped: {
                             sheetRoute = .region
                         },
@@ -155,6 +156,7 @@ private struct CalendarPopupListView: View {
     let selectedOption: SortButton.SortOption
     let isLoading: Bool
     let errorMessage: String?
+    let isLoadFailed: Bool
     let onRegionTapped: () -> Void
     let onSortTapped: () -> Void
     let onToggleLike: (Popup) -> Void
@@ -190,9 +192,11 @@ private struct CalendarPopupListView: View {
             }
 
             if popups.isEmpty && !isLoading {
-                Text("선택한 날짜에 팝업이 없습니다", bundle: .module)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .padding(.top, 24)
+                if !isLoadFailed {
+                    Text("선택한 날짜에 팝업이 없습니다", bundle: .module)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.top, 24)
+                }
             } else {
                 ScrollView(showsIndicators: false) {
                     LazyVStack(spacing: 10) {

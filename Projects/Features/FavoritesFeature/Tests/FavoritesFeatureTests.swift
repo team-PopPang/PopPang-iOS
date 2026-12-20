@@ -227,6 +227,7 @@ struct FavoritesFeatureTests {
             $0.isLoading = false
         }
         #expect(store.state.errorMessage != nil)
+        #expect(store.state.isLoadFailed)
     }
 }
 
