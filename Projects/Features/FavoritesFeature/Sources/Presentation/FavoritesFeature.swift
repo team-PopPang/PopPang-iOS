@@ -13,6 +13,8 @@ public struct FavoritesFeature {
         public var popupEventCounts: [Date: Int] = [:]
         public var isLoading = false
         public var errorMessage: String?
+        /// 찜 목록을 받지 못했다. 이때는 "찜한 팝업이 없다"는 문구를 함께 띄우지 않는다.
+        var isLoadFailed: Bool { errorMessage == FavoritesFeature.loadFailedMessage }
         /// 서버에서 마지막으로 받은 찜 목록. 화면에는 숨길 팝업을 뺀 `favoritePopups`를 보여 준다.
         var loadedPopups: [Popup] = []
         /// 해제 요청을 보내고 응답을 기다리는 팝업. 어떤 목록 응답이 와도 화면에서 뺀다.

@@ -77,13 +77,13 @@ struct RegisterCompleteStepView: View {
                 )
                 BenefitRow(
                     title: Text("받을 알림은 직접 고를 수 있어요", bundle: .module, comment: "Benefit on the sign-up complete card: you can choose which alerts to get"),
-                    description: Text("마이 > 알림 설정에서 언제든 바꿀 수 있어요", bundle: .module, comment: "Where to change alert settings later"),
+                    description: Text("마이 > 키워드 알림에서 켜고 끌 수 있어요", bundle: .module, comment: "Where to turn keyword alerts on or off later. 'My > Keyword Alerts' is the switch on the profile screen"),
                     prefersSingleLine: true
                 )
             } else {
                 BenefitRow(
                     title: Text("키워드는 나중에 등록해도 돼요", bundle: .module, comment: "Sign-up complete card when the keyword step was skipped: keywords can be added later"),
-                    description: Text("마이 > 키워드 알림에서 추가할 수 있어요", bundle: .module, comment: "Where to add keywords later. 'My > Keyword alerts' is the profile menu name"),
+                    description: Text("알림 > 키워드 설정에서 추가할 수 있어요", bundle: .module, comment: "Where to add keywords later. 'Notifications > Keywords' is the tab on the notifications screen"),
                     prefersSingleLine: true
                 )
                 BenefitRow(

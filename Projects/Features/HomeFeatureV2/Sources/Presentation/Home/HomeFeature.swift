@@ -16,6 +16,8 @@ public struct HomeFeature {
         var bestPopups: [Popup] = []
         var comingPopups: [Popup] = []
         var gridPopups: [Popup] = []
+        /// 그리드에 보여 줄 팝업이 없을 때 대신 보여 주는 안내. 아직 한 번도 받지 않았으면 nil이다.
+        var gridNotice: HomeGridNotice?
         
         var isLoading = false
         var errorMessage: String?
@@ -44,6 +46,7 @@ public struct HomeFeature {
         case loadingChanged(Bool)
         case refreshFilteredPopupList
         case filteredGridPopupList([Popup])
+        case filteredGridPopupListFailed
         
         // toggle
         case favoriteToggleTapped(popupUuid: String)
@@ -130,7 +133,15 @@ public struct HomeFeature {
                 
             case .filteredGridPopupList(let popups):
                 state.gridPopups = popups
+                state.gridNotice = popups.isEmpty ? .empty : nil
                 state.errorMessage = nil
+                return .none
+                
+            case .filteredGridPopupListFailed:
+                // 앞서 받은 목록이 있으면 그대로 둔다. 비어 있을 때는 "팝업이 없다"고 보이지 않게 실패 안내로 바꾼다.
+                if state.gridPopups.isEmpty {
+                    state.gridNotice = .loadFailed
+                }
                 return .none
                 
             case .popupSelected(let popup):
@@ -297,6 +308,7 @@ extension HomeFeature {
                 await send(.filteredGridPopupList(popups))
             } catch {
                 await send(.errorMessageChanged(error.localizedDescription))
+                await send(.filteredGridPopupListFailed)
             }
             
             await send(.loadingChanged(false))
@@ -367,6 +379,14 @@ extension [RegionList] {
             return false
         }
     }
+}
+
+/// 그리드에 팝업이 없을 때 보여 주는 안내
+enum HomeGridNotice: Hashable, Sendable {
+    /// 조회에 성공했지만 고른 조건에 맞는 팝업이 없다.
+    case empty
+    /// 조회에 실패했고 보여 줄 앞선 목록도 없다.
+    case loadFailed
 }
 
 public struct HomePopupSections: Equatable, Sendable {

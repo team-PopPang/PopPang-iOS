@@ -9,8 +9,11 @@ import WebKit
 public struct ProfileFeatureView: View {
     let store: StoreOf<ProfileFeature>
     @State private var showPermissionAlert = false
+    /// 기기 설정에서 알림을 껐다. 스위치를 켜 두어도 알림이 오지 않으므로 화면에서 알려 준다.
+    @State private var isDeviceNotificationDenied = false
 
     @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
 
     private let email = SupportEmail(
         toAddress: "poppang.app@gmail.com",
@@ -56,7 +59,7 @@ public struct ProfileFeatureView: View {
                     VStack(alignment: .leading, spacing: 0) {
                         Text("키워드 알림", bundle: .module)
                             .ppStyleFont(.scdream(.regular, size: 12))
-                        Text("키워드의 팝업이 등록되면 안내해 드립니다.", bundle: .module)
+                        keywordAlertDescription
                             .ppStyleFont(.scdream(.light, size: 10))
                     }
 
@@ -85,7 +88,7 @@ public struct ProfileFeatureView: View {
                 }
                 .padding(.horizontal, 24)
 
-                NavigationButton(title: String(localized: "서비스 이용약관", bundle: .module), buttonType: .navigation) {
+                NavigationButton(title: String(localized: "개인정보처리방침", bundle: .module), buttonType: .navigation) {
                     store.send(.serviceTermsTapped)
                 }
                 .padding(.horizontal, 24)
@@ -121,9 +124,29 @@ public struct ProfileFeatureView: View {
         } message: {
             Text("팝업스토어 키워드 알림을 받으려면 알림 권한을 허용해 주세요.", bundle: .module)
         }
+        // 설정 앱에서 권한을 바꾸고 돌아와도 문구가 맞도록 앱이 다시 활성화될 때마다 확인한다.
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
+            let status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+            isDeviceNotificationDenied = status == .denied
+        }
+    }
+
+    private var keywordAlertDescription: Text {
+        if store.localIsAlerted && isDeviceNotificationDenied {
+            Text("기기 알림이 꺼져 있어 받을 수 없어요. 설정에서 켜 주세요.", bundle: .module)
+        } else {
+            Text("키워드의 팝업이 등록되면 안내해 드립니다.", bundle: .module)
+        }
     }
 
     private func handleToggleChange(_ newValue: Bool) {
+        // 기기 알림 권한은 켤 때만 필요하다. 권한이 없어도 끌 수는 있어야 한다.
+        guard newValue else {
+            store.send(.alertStatusChanged(false))
+            return
+        }
+
         UNUserNotificationCenter.current().getNotificationSettings { settings in
             switch settings.authorizationStatus {
             case .denied:
@@ -136,6 +159,7 @@ public struct ProfileFeatureView: View {
                         if granted {
                             store.send(.alertStatusChanged(newValue))
                         } else {
+                            isDeviceNotificationDenied = true
                             showPermissionAlert = true
                         }
                     }
@@ -306,7 +330,7 @@ public struct ServiceTermsFeatureView: View {
 
     public var body: some View {
         WebView(url: ExternalLinkConfig.serviceTermsURL)
-            .ppBackNavigationBar(title: String(localized: "서비스 이용약관", bundle: .module)) {
+            .ppBackNavigationBar(title: String(localized: "개인정보처리방침", bundle: .module)) {
                 dismiss()
             }
     }

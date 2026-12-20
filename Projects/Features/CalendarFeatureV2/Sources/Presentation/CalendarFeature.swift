@@ -18,6 +18,8 @@ public struct CalendarFeature {
         public var selectedOption: SortButton.SortOption = .newest
         public var isLoading = false
         public var errorMessage: String?
+        /// 팝업을 받지 못했다. 이때는 "팝업이 없다"는 문구를 함께 띄우지 않는다.
+        var isLoadFailed: Bool { errorMessage == CalendarFeature.loadFailedMessage }
         /// 찜 요청을 보내고 응답을 기다리는 팝업. 응답 전에 같은 하트를 다시 누르면 무시한다.
         /// V2 찜은 같은 요청을 두 번 보내면 409·404로 거절하므로 중복 요청을 막는다.
         public var favoriteInFlight: Set<String> = []
@@ -79,7 +81,10 @@ public struct CalendarFeature {
             case .regionSelected(let region):
                 state.selectedRegion = region
                 state.selectedDistrict = region.districtList.first
-                return .none
+                state.isLoading = true
+                state.errorMessage = nil
+                // 구를 고르지 않고 닫아도 목록이 고른 지역과 맞도록 바로 다시 받는다.
+                return loadCurrentPopups(state: state)
 
             case .districtSelected(let district):
                 state.selectedDistrict = district

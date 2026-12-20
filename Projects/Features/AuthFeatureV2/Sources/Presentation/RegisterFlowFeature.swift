@@ -36,6 +36,17 @@ public struct RegisterFlowFeature {
         /// 가입할 소셜 로그인 제공자. 로그인 결과가 가입 필요(PENDING)일 때 받는다.
         public let provider: Provider
 
+        /// 완료 카드 1번 설명. 고른 카테고리 이름과 키워드를 고른 순서대로 " · "로 잇는다. 이름이 같으면 한 번만 쓴다.
+        var interestSummary: String {
+            let categoryNames = selectedCategories.compactMap { id in
+                recommendList.first { $0.id == id }?.recommendName
+            }
+            var shownNames = Set<String>()
+            return (categoryNames + keywords)
+                .filter { shownNames.insert($0).inserted }
+                .joined(separator: " · ")
+        }
+
         public init(provider: Provider) {
             self.provider = provider
         }

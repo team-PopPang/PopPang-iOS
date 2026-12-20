@@ -772,6 +772,19 @@ struct RegisterFlowFeatureTests {
         await store.receive(\.delegate, .completed(.sample))
     }
 
+    @Test("완료 카드는 카테고리와 키워드 이름이 같으면 한 번만 보여 준다")
+    func interestSummaryShowsSameNameOnce() {
+        var state = makeState()
+        state.recommendList = [
+            Recommend(id: 1, recommendName: "디저트"),
+            Recommend(id: 2, recommendName: "전시")
+        ]
+        state.selectedCategories = [2, 1]
+        state.keywords = ["소금빵", "전시"]
+
+        #expect(state.interestSummary == "전시 · 디저트 · 소금빵")
+    }
+
     private func makeState() -> RegisterFlowFeature.State {
         var state = RegisterFlowFeature.State(provider: .google)
         state.nickname = "팝팡"

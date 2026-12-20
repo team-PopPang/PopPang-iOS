@@ -39,6 +39,7 @@ public struct FavoritesFeatureView: View {
                         popups: store.favoritePopups,
                         isLoading: store.isLoading,
                         errorMessage: store.errorMessage,
+                        isLoadFailed: store.isLoadFailed,
                         onBrowsePopups: {
                             store.send(.browsePopupsTapped)
                         },
@@ -55,6 +56,7 @@ public struct FavoritesFeatureView: View {
                         popupEventCounts: store.popupEventCounts,
                         isLoading: store.isLoading,
                         errorMessage: store.errorMessage,
+                        isLoadFailed: store.isLoadFailed,
                         onDateSelected: { date in
                             store.send(.dateSelected(date))
                         },
@@ -82,6 +84,7 @@ private struct FavoriteListView: View {
     let popups: [Popup]
     let isLoading: Bool
     let errorMessage: String?
+    let isLoadFailed: Bool
     let onBrowsePopups: () -> Void
     let onSelectPopup: (Popup) -> Void
     let onToggleLike: (Popup) -> Void
@@ -103,6 +106,9 @@ private struct FavoriteListView: View {
                     onToggleLike: onToggleLike
                 )
                 .padding(.top, 24)
+            } else if isLoadFailed {
+                // 위의 실패 문구만 목록 맨 위에 남긴다.
+                Spacer()
             } else if !isLoading {
                 VStack {
                     Text("찜한 팝업스토어가 없어요", bundle: .module)
@@ -220,6 +226,7 @@ private struct FavoriteCalendarView: View {
     let popupEventCounts: [Date: Int]
     let isLoading: Bool
     let errorMessage: String?
+    let isLoadFailed: Bool
     let onDateSelected: (Date) -> Void
     let onSelectPopup: (Popup) -> Void
     let onToggleLike: (Popup) -> Void
@@ -240,6 +247,7 @@ private struct FavoriteCalendarView: View {
                     popups: selectedPopups,
                     isLoading: isLoading,
                     errorMessage: errorMessage,
+                    isLoadFailed: isLoadFailed,
                     onSelectPopup: onSelectPopup,
                     onToggleLike: onToggleLike
                 )
@@ -277,6 +285,7 @@ private struct FavoriteCalendarPopupListView: View {
     let popups: [Popup]
     let isLoading: Bool
     let errorMessage: String?
+    let isLoadFailed: Bool
     let onSelectPopup: (Popup) -> Void
     let onToggleLike: (Popup) -> Void
 
@@ -299,9 +308,11 @@ private struct FavoriteCalendarPopupListView: View {
             }
 
             if popups.isEmpty && !isLoading {
-                Text("선택한 날짜에 팝업이 없습니다", bundle: .module)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .padding(.top, 24)
+                if !isLoadFailed {
+                    Text("선택한 날짜에 팝업이 없습니다", bundle: .module)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.top, 24)
+                }
             } else {
                 ScrollView(showsIndicators: false) {
                     LazyVStack(spacing: 10) {
