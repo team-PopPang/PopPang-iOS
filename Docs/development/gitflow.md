@@ -189,7 +189,7 @@ PR에 아래 댓글을 달면 `6. pr-command.yml`이 해당 workflow를 실행�
 
 ### 병합 후
 
-- 같은 저장소의 일반 작업 브랜치가 `develop`으로 병합되면 workflow가 head 브랜치를 지워요. 대상 접두사는 `feature/`, `fix/`, `chore/`, `refactor/`, `test/`, `docs/`예요.
+- 같은 저장소의 일반 작업 브랜치가 `develop`으로 병합되면 workflow가 head 브랜치를 지워요. 대상 접두사는 `feature/`, `feat/`, `fix/`, `chore/`, `refactor/`, `test/`, `docs/`예요.
 - `main`, `develop`, `release/*`, `hotfix/*`는 자동 삭제하지 않아요. GitHub의 일괄 head 브랜치 자동 삭제 설정도 끈 상태로 유지해요.
 - `develop`이 기본 브랜치이므로 일반 PR의 `close #번호`로 이슈를 닫아요. `autoCloseIssue: true`는 유지하지만 `hotfix/#번호` 같은 이름을 action이 인식해 닫는지는 확인이 필요해요. `main` 대상 hotfix PR을 병합한 뒤에는 이슈 상태도 확인해요.
 - 로컬에서는 `git switch develop` 후 `git pull --ff-only origin develop`으로 최신화해요. `git fetch --prune origin`으로 원격 추적 정보를 정리해요.
