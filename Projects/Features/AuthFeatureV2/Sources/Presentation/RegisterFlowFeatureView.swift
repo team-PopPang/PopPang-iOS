@@ -108,7 +108,7 @@ public struct RegisterFlowFeatureView: View {
 
                 RegisterCompleteStepView(
                     nickname: store.signedUpUser?.nickname ?? store.nickname,
-                    interestSummary: interestSummary,
+                    interestSummary: store.interestSummary,
                     hasKeywords: !store.keywords.isEmpty,
                     onStart: { store.send(.startTapped) }
                 )
@@ -120,14 +120,6 @@ public struct RegisterFlowFeatureView: View {
             .animation(.easeInOut(duration: 0.3), value: store.currentStep)
         }
         .clipped()
-    }
-
-    /// 완료 카드 1번 설명. 고른 카테고리 이름과 키워드를 고른 순서대로 " · "로 잇는다.
-    private var interestSummary: String {
-        let categoryNames = store.selectedCategories.compactMap { id in
-            store.recommendList.first { $0.id == id }?.recommendName
-        }
-        return (categoryNames + store.keywords).joined(separator: " · ")
     }
 
     private func offset(for route: RegisterRoute, in width: CGFloat) -> CGFloat {
