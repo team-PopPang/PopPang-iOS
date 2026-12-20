@@ -91,6 +91,24 @@ struct HomeFeatureTests {
         }
     }
 
+    @Test("HomeFilterFeature는 지역을 바꾸면 구를 새 지역의 첫 번째 값으로 바꾼다")
+    func homeFilterFeatureResetsDistrictWhenRegionChanges() async {
+        let seoul = RegionList(region: "서울", districtList: ["전체", "성동구"])
+        let busan = RegionList(region: "부산", districtList: ["전체", "해운대구"])
+        var initialState = HomeFilterFeature.State()
+        initialState.regions = [seoul, busan]
+        initialState.selectedRegion = seoul
+        initialState.selectedDistrict = "성동구"
+        let store = TestStore(initialState: initialState) {
+            HomeFilterFeature()
+        }
+
+        await store.send(.regionSelected(busan)) {
+            $0.selectedRegion = busan
+            $0.selectedDistrict = "전체"
+        }
+    }
+
     @Test("HomeFeature가 onAppear 시 필터와 섹션 데이터를 함께 로드한다")
     func homeFeatureLoadsSectionsOnAppear() async {
         let user = makeUser()
@@ -253,6 +271,56 @@ struct HomeFeatureTests {
 
         await store.receive(.loadingChanged(false)) {
             $0.isLoading = false
+        }
+    }
+
+    @Test("HomeFeature는 조건에 맞는 팝업이 없으면 빈 안내를, 다시 받으면 안내를 지운다")
+    func homeFeatureShowsEmptyNoticeForEmptyGrid() async {
+        let results = LockIsolated<[[Popup]]>([[], [makePopup(popupUuid: "popup-1", name: "성수 팝업")]])
+        let store = TestStore(initialState: HomeFeature.State(user: makeUser())) {
+            HomeFeature()
+        } withDependencies: {
+            $0.homePopupClient.getFilteredPopupList = { _, _, _ in
+                results.withValue { $0.removeFirst() }
+            }
+        }
+        store.exhaustivity = .off(showSkippedAssertions: false)
+        #expect(store.state.gridNotice == nil)
+
+        await store.send(.refreshFilteredPopupList)
+        await store.finish()
+        await store.skipReceivedActions(strict: false)
+        #expect(store.state.gridNotice == .empty)
+
+        await store.send(.refreshFilteredPopupList)
+        await store.finish()
+        await store.skipReceivedActions(strict: false)
+        #expect(store.state.gridNotice == nil)
+        #expect(store.state.gridPopups.count == 1)
+    }
+
+    @Test("HomeFeature는 그리드를 받지 못하면 빈 안내 대신 실패 안내를, 앞선 목록이 있으면 목록을 둔다")
+    func homeFeatureShowsFailureNoticeOnlyWithoutPopups() async {
+        struct LoadError: Error {}
+        let popup = makePopup(popupUuid: "popup-1", name: "성수 팝업")
+
+        for popups in [[], [popup]] {
+            var initialState = HomeFeature.State(user: makeUser())
+            initialState.gridPopups = popups
+            initialState.gridNotice = popups.isEmpty ? .empty : nil
+            let store = TestStore(initialState: initialState) {
+                HomeFeature()
+            } withDependencies: {
+                $0.homePopupClient.getFilteredPopupList = { _, _, _ in throw LoadError() }
+            }
+            store.exhaustivity = .off(showSkippedAssertions: false)
+
+            await store.send(.refreshFilteredPopupList)
+            await store.finish()
+            await store.skipReceivedActions(strict: false)
+
+            #expect(store.state.gridNotice == (popups.isEmpty ? .loadFailed : nil))
+            #expect(store.state.gridPopups == popups)
         }
     }
 

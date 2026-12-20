@@ -492,50 +492,26 @@
         }
       }
     },
-    "마이 > 알림 설정에서 언제든 바꿀 수 있어요" : {
-      "comment" : "Where to change alert settings later",
+    "마이 > 키워드 알림에서 켜고 끌 수 있어요" : {
+      "comment" : "Where to turn keyword alerts on or off later. 'My > Keyword Alerts' is the switch on the profile screen",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Change anytime in My > Notification settings"
+            "value" : "Turn them on or off in My > Keyword Alerts"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "マイ > 通知設定でいつでも変更できます"
+            "value" : "マイ > キーワード通知でいつでもオン・オフできます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "마이 > 알림 설정에서 언제든 바꿀 수 있어요"
-          }
-        }
-      }
-    },
-    "마이 > 키워드 알림에서 추가할 수 있어요" : {
-      "comment" : "Where to add keywords later. 'My > Keyword alerts' is the profile menu name",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Add them in My > Keyword alerts"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "マイ > キーワード通知から追加できます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "마이 > 키워드 알림에서 추가할 수 있어요"
+            "value" : "마이 > 키워드 알림에서 켜고 끌 수 있어요"
           }
         }
       }
@@ -680,6 +656,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "아직 고를 수 있는 카테고리가 없어요. 잠시 후 다시 시도해 주세요."
+          }
+        }
+      }
+    },
+    "알림 > 키워드 설정에서 추가할 수 있어요" : {
+      "comment" : "Where to add keywords later. 'Notifications > Keywords' is the tab on the notifications screen",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add them in Notifications > Keywords"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "通知 > キーワード設定から追加できます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림 > 키워드 설정에서 추가할 수 있어요"
           }
         }
       }

@@ -38,6 +38,9 @@ public struct SearchFeatureView: View {
                     )
                 )
                 .focused($isFocused)
+                .onSubmit {
+                    store.send(.searchSubmitted)
+                }
                 .accessibilityIdentifier("home_search_textfield")
             }
             .padding(.top, 10)
@@ -69,7 +72,7 @@ public struct SearchFeatureView: View {
                     }
                     .padding(.top, 15)
 
-                    if store.searchText.isEmpty == false && store.isLoading == false {
+                    if store.showsEmptyResult {
                         VStack(spacing: 0) {
                             DSKitResource.image("noResult")
                                 .resizable()

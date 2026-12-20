@@ -19,6 +19,22 @@ let project = Project(
                 .project(target: "ThirdParty", path: "../../Shared/ThirdParty"),
             ]
         ),
+        .target(
+            name: "SearchFeatureTests",
+            destinations: [.iPhone],
+            product: .unitTests,
+            bundleId: "com.poppang.features.search.tests",
+            deploymentTargets: .iOS("17.0"),
+            infoPlist: .default,
+            sources: ["Tests/**"],
+            dependencies: [
+                .target(name: "SearchFeature"),
+                .project(target: "Domain", path: "../../Domain"),
+                .project(target: "DSKit", path: "../../Shared/DSKit"),
+                .project(target: "Core", path: "../../Shared/Core"),
+                .project(target: "ThirdParty", path: "../../Shared/ThirdParty"),
+            ]
+        ),
         // .target(
         //     name: "SearchFeatureDemo",
         //     destinations: [.iPhone],
