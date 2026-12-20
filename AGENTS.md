@@ -59,6 +59,7 @@ Codex, Claude Code 같은 AI 에이전트가 이 저장소에서 지킬 규칙�
 - `Domain`은 다른 프로젝트 모듈에 의존하지 않는다. DTO, Moya, SDK 타입을 `Domain`에 들이지 않는다.
 - 외부 SDK 선언은 `Projects/Shared/ThirdParty/Project.swift`와 `Tuist/Package.swift`에 모은다. product type은 링크 위험이 크므로 근거 없이 바꾸지 않는다.
 - `*.xcodeproj`, `*.xcworkspace`, `Derived/` 같은 Tuist 생성물은 직접 고치지 않는다.
+- SwiftUI 화면은 섹션 · 버튼 같은 하위 view를 모두 `struct`로 나눈다. `some View` 계산 프로퍼티 · 함수, `@ViewBuilder` 프로퍼티 · 함수로 뷰를 만들지 않는다. 하위 view에는 `body`에서 읽는 값과 `onXxx` 이벤트 closure만 넘긴다. 기준은 [TCA Feature 작성 규칙](Docs/architecture/tca-feature.md#하위-view-나누기)에 있다.
 
 ## 4. 작업 중 판단 기준
 
@@ -84,3 +85,7 @@ Codex, Claude Code 같은 AI 에이전트가 이 저장소에서 지킬 규칙�
 
 - 열람하거나 출력하지 않는다: `.env`, `*.xcconfig`, `GoogleService-Info.plist`, `*.p8`, `*.p12`, 인증키·토큰·비밀번호가 담긴 파일. 예외로 Swagger 로그인 계정(`SWAGGER_ID`, `SWAGGER_PASSWORD`)은 `grep -E '^SWAGGER_' Projects/App/Secrets.xcconfig`로만 읽고, 값을 커밋·PR·문서에 옮기지 않는다. git worktree에는 이 파일이 없으므로 `git worktree list` 첫 줄(원본 체크아웃)의 같은 경로에서 읽는다.
 - 커밋하지 않는다: 위 파일, `.codex/logs/*.jsonl`, `.DS_Store`, Xcode·Tuist 생성물(`*.xcodeproj/`, `*.xcworkspace/`, `**/Derived/`, `.tuist/`, `Tuist/.build/`), 빌드 산출물(`DerivedData/`, `*.ipa`, `*.dSYM`), `fastlane/metadata/`, `fastlane/report.xml`
+
+## global-planning
+
+- 테크 스펙 저장 경로: `Docs/specs`

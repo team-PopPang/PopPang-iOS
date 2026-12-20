@@ -1,0 +1,457 @@
+{
+  "title": "팝업 상세 v2 개선 구현 아키텍처 변경(실제, 커밋 전)",
+  "plan": false,
+  "layers": [
+    {
+      "name": "App",
+      "boxes": [
+        {
+          "id": "appProject",
+          "kind": "mod",
+          "name": "Project.swift (App)",
+          "lines": [
+            "LSApplicationQueriesSchemes에 nmap (Q6)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Features",
+      "sub": "MainTabFeature",
+      "boxes": [
+        {
+          "id": "mainTab",
+          "kind": "mod",
+          "name": "MainTabFeature · View",
+          "lines": [
+            "탭 공통 Path에 popupCollection",
+            "목록 destination (탭바 유지)"
+          ]
+        },
+        {
+          "id": "searchDest",
+          "kind": "mod",
+          "name": "SearchDestinationFeature",
+          "lines": [
+            "검색 Path에 popupCollection",
+            "목록 destination (탭바 숨김)"
+          ]
+        },
+        {
+          "id": "detailDest",
+          "kind": "mod",
+          "name": "PopupDetailDestinationFeature",
+          "lines": [
+            "+ showPopupCollection delegate",
+            "- relatedPopupSelected · deactivateCompleted"
+          ]
+        },
+        {
+          "id": "mainTabDeps",
+          "kind": "mod",
+          "name": "Project.swift · Dependencies (MainTab)",
+          "lines": [
+            "의존성 · import를 PopupDetailFeatureV2로 (D-15)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Features",
+      "sub": "DetailV2",
+      "boxes": [
+        {
+          "id": "detail",
+          "kind": "add",
+          "name": "PopupDetailFeature · View",
+          "lines": [
+            "근처 목록 · 카드 · 더보기 delegate",
+            "화면 전환 closure 없음"
+          ]
+        },
+        {
+          "id": "sections",
+          "kind": "add",
+          "name": "상세 섹션 뷰 · PopupPosterCard",
+          "lines": [
+            "대표 이미지 · 방문 정보 · 소개 · SNS · 카드 목록",
+            "Figma 시안 모양 · 선 아이콘 (D-16) · 글자 역할 (D-21 · D-22)"
+          ]
+        },
+        {
+          "id": "mapView",
+          "kind": "add",
+          "name": "PopupLocationMapView · ContainerView",
+          "lines": [
+            "NMFMapView, 제스처 끔, 임시 주황 핀",
+            "pivot으로 핀 몸통을 가운데에"
+          ]
+        },
+        {
+          "id": "rules",
+          "kind": "add",
+          "name": "PopupOpenStatus · NaverMapLink",
+          "lines": [
+            "운영 중 판정 · nmap URL"
+          ]
+        },
+        {
+          "id": "format",
+          "kind": "add",
+          "name": "PopupDetailFormat",
+          "lines": [
+            "기간 · 카드 기간 · 운영 시간 표기"
+          ]
+        },
+        {
+          "id": "collection",
+          "kind": "add",
+          "name": "PopupCollectionFeature · View",
+          "lines": [
+            "더보기 2열 목록, 중복 제거"
+          ]
+        },
+        {
+          "id": "kind",
+          "kind": "add",
+          "name": "PopupCollectionKind",
+          "lines": [
+            "related · nearby"
+          ]
+        },
+        {
+          "id": "client",
+          "kind": "add",
+          "name": "PopupDetailClient",
+          "lines": [
+            "getNearbyPopupList 포함"
+          ]
+        },
+        {
+          "id": "skeleton",
+          "kind": "add",
+          "name": "PopupDetailSkeletonView",
+          "lines": [
+            "새 배치"
+          ]
+        },
+        {
+          "id": "strings",
+          "kind": "add",
+          "name": "Localizable.xcstrings",
+          "lines": [
+            "상세 문구 + 새 문구 14개"
+          ]
+        },
+        {
+          "id": "demo",
+          "kind": "add",
+          "name": "PopupDetailFeatureV2DemoApp.swift",
+          "lines": [
+            "카드 5개씩, 지도 키 넣기, 카드 이동 없음"
+          ]
+        },
+        {
+          "id": "v2project",
+          "kind": "add",
+          "name": "Project.swift (PopupDetailFeatureV2)",
+          "lines": [
+            "타깃 3개 · 번들 ID .v2 (D-15)",
+            "Demo는 앱 번들 ID · 지도 키 · KakaoShareManager 복사"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Domain",
+      "boxes": [
+        {
+          "id": "usecase",
+          "kind": "mod",
+          "name": "PopupUsecaseProtocol · Impl",
+          "lines": [
+            "+ getNearbyPopupList"
+          ]
+        },
+        {
+          "id": "repoProto",
+          "kind": "mod",
+          "name": "PopupRepositoryProtocol",
+          "lines": [
+            "+ getNearbyPopupList"
+          ]
+        },
+        {
+          "id": "entity",
+          "kind": "mod",
+          "name": "PopupDetail",
+          "lines": [
+            "+ sourceLink",
+            "+ recommendedAudience (Q2)"
+          ]
+        },
+        {
+          "id": "sourceLink",
+          "kind": "add",
+          "name": "PopupSourceLink",
+          "lines": [
+            "instagram · x · website"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Data",
+      "boxes": [
+        {
+          "id": "repoImpl",
+          "kind": "mod",
+          "name": "PopupRepositoryImpl",
+          "lines": [
+            "+ getNearbyPopupList"
+          ]
+        },
+        {
+          "id": "api",
+          "kind": "mod",
+          "name": "V2PopupAPI",
+          "lines": [
+            "+ nearby /user/popups/{uuid}/nearby"
+          ]
+        },
+        {
+          "id": "dto",
+          "kind": "mod",
+          "name": "PopupDetailDTO · PopupFieldMapping",
+          "lines": [
+            "출처 판별 매핑",
+            "+ recommendedAudience (Q2)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shared",
+      "boxes": [
+        {
+          "id": "notoFont",
+          "kind": "add",
+          "name": "UIFont+NotoSansKR (DSKit)",
+          "lines": [
+            "Noto Sans KR 가변 글꼴 · OFL (D-20)",
+            "일본 한자 대체 글꼴"
+          ]
+        },
+        {
+          "id": "token",
+          "kind": "mod",
+          "name": "PPColor (DSKit)",
+          "lines": [
+            "+ successSubtle (운영 중 배지 배경)",
+            "+ brandStrong (시안 진한 주황, D-17)"
+          ]
+        },
+        {
+          "id": "nmaps",
+          "kind": "same",
+          "name": "NMapsMap (ThirdParty)",
+          "lines": [
+            "Project.swift 그대로"
+          ]
+        },
+        {
+          "id": "listkit",
+          "kind": "same",
+          "name": "PopPangListKit (ThirdParty)",
+          "lines": [
+            "VerticalGridLayout 2열"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tuist",
+      "boxes": [
+        {
+          "id": "tuistPkg",
+          "kind": "mod",
+          "name": "Package.swift (Tuist)",
+          "lines": [
+            "KakaoSDK 주석에 V2 모듈 이름"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "테스트",
+      "boxes": [
+        {
+          "id": "dataTests",
+          "kind": "mod",
+          "name": "MobileAPIRouteTests · PopupRepositoryTests",
+          "lines": [
+            "nearby 경로(41건) · 응답 4개"
+          ]
+        },
+        {
+          "id": "mappingTests",
+          "kind": "add",
+          "name": "PopupDetailMappingTests",
+          "lines": [
+            "출처 판별 · 추천 대상"
+          ]
+        },
+        {
+          "id": "detailTests",
+          "kind": "add",
+          "name": "PopupDetailFeatureTests (V2)",
+          "lines": [
+            "근처 · 카드 선택 · 더보기 · 비활성화"
+          ]
+        },
+        {
+          "id": "textTests",
+          "kind": "add",
+          "name": "PopupDetailTextTests",
+          "lines": [
+            "글꼴 · 굵기 · 줄 높이 · 일본 한자 대체"
+          ]
+        },
+        {
+          "id": "ruleTests",
+          "kind": "add",
+          "name": "PopupOpenStatusTests · NaverMapLinkTests",
+          "lines": [
+            "운영 중 · 길찾기 URL"
+          ]
+        },
+        {
+          "id": "collectionTests",
+          "kind": "add",
+          "name": "PopupCollectionFeatureTests",
+          "lines": [
+            "카드 선택 · 중복 제거"
+          ]
+        },
+        {
+          "id": "mainTabTests",
+          "kind": "mod",
+          "name": "MainTabFeatureTests",
+          "lines": [
+            "래퍼 delegate · 목록 push · 닫기 (탭 · 검색)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "문서",
+      "boxes": [
+        {
+          "id": "docs",
+          "kind": "mod",
+          "name": "Docs/architecture · Docs/development",
+          "lines": [
+            "api-v2-migration · architecture · design-system",
+            "localization · poppang-listkit · tca-navigation · testing"
+          ]
+        }
+      ]
+    }
+  ],
+  "arrows": [
+    {
+      "from": "mainTab",
+      "to": "detailDest",
+      "label": "path delegate"
+    },
+    {
+      "from": "mainTab",
+      "to": "collection",
+      "label": "push"
+    },
+    {
+      "from": "searchDest",
+      "to": "collection",
+      "label": "push"
+    },
+    {
+      "from": "detailDest",
+      "to": "detail",
+      "label": "Scope"
+    },
+    {
+      "from": "detail",
+      "to": "sections",
+      "label": "배치"
+    },
+    {
+      "from": "sections",
+      "to": "mapView",
+      "label": "지도 상자"
+    },
+    {
+      "from": "sections",
+      "to": "rules",
+      "label": "판정 · URL"
+    },
+    {
+      "from": "sections",
+      "to": "format",
+      "label": "표기"
+    },
+    {
+      "from": "detail",
+      "to": "client",
+      "label": "근처 · 연관"
+    },
+    {
+      "from": "client",
+      "to": "usecase",
+      "label": "근처 조회"
+    },
+    {
+      "from": "usecase",
+      "to": "repoProto",
+      "label": "위임"
+    },
+    {
+      "from": "repoImpl",
+      "to": "repoProto",
+      "label": "채택"
+    },
+    {
+      "from": "repoImpl",
+      "to": "api",
+      "label": "asyncRequest"
+    },
+    {
+      "from": "dto",
+      "to": "entity",
+      "label": "toEntity"
+    },
+    {
+      "from": "dto",
+      "to": "sourceLink",
+      "label": "출처 판별"
+    },
+    {
+      "from": "mapView",
+      "to": "nmaps"
+    },
+    {
+      "from": "collection",
+      "to": "listkit",
+      "label": "격자"
+    },
+    {
+      "from": "mainTabDeps",
+      "to": "v2project",
+      "label": "의존"
+    },
+    {
+      "from": "sections",
+      "to": "notoFont",
+      "label": "글꼴"
+    }
+  ]
+}

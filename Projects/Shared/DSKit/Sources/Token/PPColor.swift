@@ -8,6 +8,8 @@ public enum PPColor {
     public static let brand = Color.mainOrange
     /// 브랜드 색을 옅게 깐 배경
     public static let brandSubtle = Color.subOrange2
+    /// 브랜드 색보다 진한 주황. 피그마 "팝업 상세 v2 (개선안)"(2432:8829)의 공유 버튼과 방문 정보 아이콘이 쓰는 `#E8590C`다.
+    public static let brandStrong = Color(hex: "#E8590C")
 
     /// 본문 글자
     public static let textPrimary = Color.mainBlack
@@ -34,6 +36,8 @@ public enum PPColor {
     public static let error = Color.mainRed
     /// 성공 안내
     public static let success = Color.mainGreen
+    /// 성공 색 글자 뒤에 옅게 까는 배경. 팝업 상세의 "운영 중" 배지가 쓴다(Android 상세와 같은 `#E3F4EA`).
+    public static let successSubtle = Color(hex: "#E3F4EA")
 
     /// 탭바에서 고른 탭의 아이콘·글자. 피그마 "팝팡 리뉴얼 최종" 탭바(2467:10374)의 `#A3172B`다.
     public static let tabSelected = Color(hex: "#A3172B")

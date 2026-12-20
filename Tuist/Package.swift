@@ -77,7 +77,7 @@ import PackageDescription
     //   - 이유: `ThirdParty` 허브에만 SPM product를 모으고 Data가 `import GoogleSignIn`을 직접 쓰는 구조에서,
     //     기본 static product로 두면 Data 링크 단계가 AppAuth/AppCheck/GTM/GoogleUtilities 심볼을 찾지 못한다.
     // - KakaoSDK 직접 사용 product: `.framework` 유지
-    //   - 이유: Data는 KakaoSDKAuth/User를, PopupDetailFeature는 KakaoSDKShare/Template을 직접 import한다.
+    //   - 이유: Data는 KakaoSDKAuth/User를, PopupDetailFeature·PopupDetailFeatureV2는 KakaoSDKShare/Template을 직접 import한다.
     //     기본 static product로 두면 KakaoSDKCommon 코드가 Data.framework와 Coordinator.framework에 각각 포함되어 런타임 duplicate class 경고가 난다.
     // - Moya, Alamofire: `.framework` 유지
     //   - 이유: 기본값으로 둘 때 `Moya` 쪽에서 `Alamofire`를 못 찾는 모듈 해석 문제가 실제로 재현됐다.

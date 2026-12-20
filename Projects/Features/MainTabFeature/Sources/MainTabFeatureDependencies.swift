@@ -6,7 +6,7 @@ import Domain
 import FavoritesFeature
 import HomeFeatureV2
 import MapFeatureV2
-import PopupDetailFeature
+import PopupDetailFeatureV2
 import ProfileFeature
 import SearchFeature
 

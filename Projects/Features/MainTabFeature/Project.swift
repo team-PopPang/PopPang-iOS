@@ -21,7 +21,7 @@ let project = Project(
                 .project(target: "FavoritesFeature", path: "../FavoritesFeature"),
                 .project(target: "HomeFeatureV2", path: "../HomeFeatureV2"),
                 .project(target: "MapFeatureV2", path: "../MapFeatureV2"),
-                .project(target: "PopupDetailFeature", path: "../PopupDetailFeature"),
+                .project(target: "PopupDetailFeatureV2", path: "../PopupDetailFeatureV2"),
                 .project(target: "PopPangRNFeature", path: "../PopPangRNFeature"),
                 .project(target: "ProfileFeature", path: "../ProfileFeature"),
                 .project(target: "ReviewFeature", path: "../ReviewFeature"),

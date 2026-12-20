@@ -121,7 +121,8 @@ SCDream 글꼴에는 한자와 장음 기호(`ー`)가 없어요. `UIFont.scdrea
 | ko | Apple SD Gothic Neo |
 
 - 글꼴 파일이 스스로를 세리프체로 분류해요. 그래서 이 처리가 없으면 iOS가 빠진 글자를 명조체(일본어는 히라기노 명조)로 채워요.
-- 앱의 모든 글꼴이 `UIFont.scdream`을 거치므로 화면 코드에서 따로 할 일은 없어요.
+- 팝업 상세 v2는 Figma 시안대로 Noto Sans KR(`UIFont.notoSansKR`)을 써요. Noto Sans KR에는 한국 한자(KS X 1001)와 가나는 있지만 일본 신자체 한자(営 · 読 · 込 · 戻 등)가 없어요. `UIFont.notoSansKR`도 빠진 글자를 위 표의 글꼴로 채워요. 그래서 일본어 「営業中」 배지는 営만 히라기노 고딕이고 業中은 Noto Sans KR로 그려져요.
+- 앱의 글꼴은 모두 `UIFont.scdream`이나 `UIFont.notoSansKR`을 거치므로 화면 코드에서 따로 할 일은 없어요.
 
 ## 언어별로 확인하기
 

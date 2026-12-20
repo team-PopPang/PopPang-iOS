@@ -52,6 +52,9 @@ public protocol PopupUsecaseProtocol {
     /// 상세 화면의 관련 팝업 조회 (V2, 사용자는 Access Token으로 정해짐)
     func getRelatedPopupList(popupUuid: String) async throws -> [Popup]
 
+    /// 상세 화면의 근처 팝업 조회 (V2). 지금 팝업을 빼고 가까운 순으로 최대 10개, 기준 좌표가 없으면 빈 배열
+    func getNearbyPopupList(popupUuid: String) async throws -> [Popup]
+
     /// 로그인한 사용자의 알림함 팝업 목록을 가져옵니다 (V2)
     func getAlertPopupList() async throws -> [Popup]
 

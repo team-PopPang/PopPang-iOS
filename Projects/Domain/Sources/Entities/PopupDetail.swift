@@ -3,7 +3,7 @@ import Foundation
 /// 팝업 상세 화면이 보여 주는 데이터
 ///
 /// 목록용 `Popup`과 따로 둔다. 상세 전용 데이터(예: 리뷰, 운영 정보)가 붙어도 목록 모델은 바뀌지 않는다.
-/// 지금은 단건 조회 응답의 값이 `Popup`과 같다.
+/// `Popup`의 값에 출처 링크와 추천 대상이 더 있다.
 public struct PopupDetail: Hashable, Identifiable, Sendable {
     public var id: String { popupUuid }
 
@@ -28,6 +28,10 @@ public struct PopupDetail: Hashable, Identifiable, Sendable {
     public var viewCount: Int
     public var isFavorited: Bool
     public let recommendList: [String]
+    /// 게시물 링크를 판별한 출처. 비었거나 판별하지 못하면 `nil`이다.
+    public let sourceLink: PopupSourceLink?
+    /// 추천 대상 문구. 앞뒤 공백을 뺀 값이고, 응답에 없거나 비면 `nil`이다.
+    public let recommendedAudience: String?
 
     public init(
         popupUuid: String,
@@ -49,7 +53,9 @@ public struct PopupDetail: Hashable, Identifiable, Sendable {
         favoriteCount: Int,
         viewCount: Int,
         isFavorited: Bool,
-        recommendList: [String]
+        recommendList: [String],
+        sourceLink: PopupSourceLink? = nil,
+        recommendedAudience: String? = nil
     ) {
         self.popupUuid = popupUuid
         self.name = name
@@ -71,5 +77,7 @@ public struct PopupDetail: Hashable, Identifiable, Sendable {
         self.viewCount = viewCount
         self.isFavorited = isFavorited
         self.recommendList = recommendList
+        self.sourceLink = sourceLink
+        self.recommendedAudience = recommendedAudience
     }
 }

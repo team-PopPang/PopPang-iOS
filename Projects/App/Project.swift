@@ -50,6 +50,8 @@ let project = Project(
                         "kakaokompassauth",
                         "kakaolink",
                         "kakaoplus",
+                        // 팝업 상세의 길찾기 버튼이 네이버지도 설치 여부를 확인한다 (canOpenURL).
+                        "nmap",
                     ],
                     "NMFClientID": "$(NMFClientID)",
                     "NSLocationAlwaysAndWhenInUseUsageDescription": "주변 팝업스토어를 지도에서 보여주고 거리 순으로 제공하기 위해 위치 정보가 필요합니다.",

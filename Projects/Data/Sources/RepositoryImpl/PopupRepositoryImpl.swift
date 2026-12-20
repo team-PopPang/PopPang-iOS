@@ -149,6 +149,14 @@ public final class PopupRepositoryImpl: PopupRepositoryProtocol {
         }
     }
 
+    public func getNearbyPopupList(popupUuid: String) async throws -> [Popup] {
+        // 관련 팝업처럼 감싸지 않은 팝업 배열이다. 기준 좌표가 없으면 서버가 빈 배열을 준다.
+        try await popupRequest {
+            try await makeV2Provider().asyncRequest(.nearby(popupUuid: popupUuid), decodeTo: [PopupDTO].self)
+                .map { $0.toEntity() }
+        }
+    }
+
     public func getAlertPopupList() async throws -> [Popup] {
         // 알림함 목록은 `APIResponse`로 감싼 팝업 배열이다. 팝업마다 오는 읽음 여부(`isRead`)는 아직 쓰지 않는다.
         try await popupRequest {

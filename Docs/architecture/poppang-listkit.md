@@ -31,7 +31,7 @@
 | 관리 | 우리 팀이 만들고 관리하는 라이브러리다. 문제가 라이브러리에 있으면 [라이브러리를 고쳐야 할 때](#라이브러리를-고쳐야-할-때) 절차로 직접 고친다. |
 | 의존성 | DifferenceKit |
 | 연결 위치 | `Projects/Shared/ThirdParty/Project.swift`의 `.external(name: "PopPangListKit")` |
-| 사용하는 곳 | `HomeFeatureV2`(앱), `AlertFeature` Demo(페이지네이션 실험) |
+| 사용하는 곳 | `HomeFeatureV2`(앱), `PopupDetailFeatureV2`(더보기 목록 화면 `PopupCollectionFeatureView`), `AlertFeature` Demo(페이지네이션 실험) |
 
 PopPangListKit은 SwiftUI에서 쓰지만 내부는 UIKit이다.
 
@@ -134,7 +134,7 @@ extension HomeFeatureView {
 | --- | --- | --- |
 | `HorizontalLayout(spacing:scrollingBehavior:)` | `.fitContent(estimatedSize:)`. paging 동작을 쓰면 모든 셀이 같은 모드여야 한다. | 홈 best(`.continuousGroupLeadingBoundary`), coming(`.groupPaging`) |
 | `VerticalLayout(spacing:)` | `.flexibleHeight(estimatedHeight:)` | AlertFeature Demo |
-| `VerticalGridLayout(numberOfItemsInRow:itemSpacing:lineSpacing:)` | `.flexibleHeight(estimatedHeight:)` | 홈 grid (2열) |
+| `VerticalGridLayout(numberOfItemsInRow:itemSpacing:lineSpacing:)` | `.flexibleHeight(estimatedHeight:)` | 홈 grid (2열), 팝업 상세 더보기 목록 (2열) |
 
 - 크기가 고정된 SwiftUI 셀은 `static let layoutSize` 또는 `static let estimatedHeight`를 두고, view에도 같은 `.frame`을 준다. hosting 셀은 제안된 너비와 무제한 높이로 측정되기 때문이다.
 - `GridPopupCell`의 너비 계산(`(화면 너비 - contentPadding * 2 - 15) / 2`)은 grid의 `itemSpacing: 15`와 insets에 맞춰져 있다. 둘 중 하나를 바꾸면 다른 쪽도 고친다.

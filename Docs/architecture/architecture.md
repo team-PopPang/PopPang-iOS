@@ -42,6 +42,7 @@ Projects
 │   ├── CalendarFeature, MapFeatureV1, FavoritesFeature, ProfileFeature
 │   ├── AuthFeatureV2         로그인·회원가입 화면 (App이 사용하는 인증, 기존 AuthFeature는 남겨 둠)
 │   ├── OnboardingFeatureV2   온보딩 화면 (App이 사용하는 온보딩, 기존 OnboardingFeature는 남겨 둠)
+│   ├── PopupDetailFeatureV2  팝업 상세·더보기 목록 (MainTabFeature가 사용하는 상세, 기존 PopupDetailFeature는 남겨 둠)
 │   ├── PopupDetailFeature, ReviewFeature, SearchFeature, AlertFeature
 │   ├── MaintenanceFeature    앱 시작 헬스 체크 실패 시 점검·오프라인 안내 화면
 │   └── PopPangRNFeature      React Native 화면 호스트 (팝업 제보·관리)
@@ -67,11 +68,12 @@ Projects
 | Shared/SheetKit | framework | 없음 | Demo (지도 모양 시트), `SheetKitTests` |
 | Shared/ADKit | framework | Core, GoogleMobileAds, JavaScriptCore | 없음 |
 | Shared/ThirdParty | framework | 외부 패키지만 | 없음 |
-| MainTabFeature | staticFramework | Alert, CalendarFeatureV2, Favorites, HomeFeatureV2, MapFeatureV2, PopupDetail, PopPangRN, Profile, Review, Search Feature, Domain, Core, DSKit | `MainTabFeatureTests` |
+| MainTabFeature | staticFramework | Alert, CalendarFeatureV2, Favorites, HomeFeatureV2, MapFeatureV2, PopupDetailFeatureV2, PopPangRN, Profile, Review, Search Feature, Domain, Core, DSKit | `MainTabFeatureTests` |
 | HomeFeatureV2 | staticFramework | ADKit, Domain, DSKit, Core, ThirdParty | Demo, `HomeFeatureV2Tests` |
 | CalendarFeatureV2 | staticFramework | Domain, Core, DSKit, ThirdParty | Demo, `CalendarFeatureV2Tests` |
 | Alert, Calendar, Favorites, Profile Feature | staticFramework | Domain, Core, DSKit, ThirdParty | Demo |
-| PopupDetailFeature | staticFramework | Domain, Core, DSKit, ThirdParty | Demo, `PopupDetailFeatureTests` |
+| PopupDetailFeatureV2 | staticFramework | Domain, Core, DSKit, ThirdParty | Demo, `PopupDetailFeatureV2Tests` |
+| PopupDetailFeature | staticFramework | Domain, Core, DSKit, ThirdParty | Demo, `PopupDetailFeatureTests` (앱에서 쓰지 않음) |
 | MapFeatureV2 | staticFramework | Domain, DSKit, Core, SheetKit, ThirdParty | Demo, `MapFeatureV2Tests` |
 | MapFeatureV1 | staticFramework | Domain, DSKit, Core, SheetKit, ThirdParty | Demo (예전 지도, 앱에서 쓰지 않음) |
 | SearchFeature | staticFramework | Domain, DSKit, Core, ThirdParty | 없음 |
@@ -91,7 +93,7 @@ Projects
 - `AppDependencyRegistry`가 Repository 구현체와 Usecase 구현체를 만든다.
 - `AppBootstrap`이 feature-scoped client를 조립하고 `makeAppStore()`의 `withDependencies`로 주입한다. 자세한 내용은 [의존성 주입](dependency-injection.md)을 본다.
 - `AppFeature`와 `AppRootFlowView`가 launch, onboarding, auth, register, main 루트 전환을 소유한다.
-- Info.plist, entitlements, 앱 리소스, 딥링크(`AppDeepLinkHandler`), 푸시(`AppNotificationManager`)를 관리한다.
+- Info.plist, entitlements, 앱 리소스, 딥링크(`AppDeepLinkHandler`), 푸시(`AppNotificationManager`)를 관리한다. 링크로 팝업 상세를 여는 흐름은 [TCA Navigation](tca-navigation.md#링크로-팝업-상세-열기)을 본다.
 
 넣지 않을 것: 화면별 비즈니스 규칙, 특정 탭의 상태.
 
@@ -117,7 +119,7 @@ Projects
 
 두 모양 모두 safe area를 따르는 탭 화면은 탭바 위까지만 그려진다. 두 모양은 DSKit 데모의 탭바 비교 화면에서 비교한다. 실행 인자 `-tabBarStyle system` 또는 `-tabBarStyle classic`으로 고른다. safe area를 무시하고 그리는 화면만 탭바 높이를 직접 더하고, 이때 `@Environment(\.popPangTabBarStyle)`로 스타일을 확인한다(예: `MapFeatureView`의 목록 보기 버튼).
 
-내비게이션 바는 시스템 바를 그대로 쓴다. Xcode 27로 빌드하면 툴바 항목 뒤에 유리 배경이 붙으므로, 툴바는 `toolbar` 대신 DSKit `ppToolbar`로 붙여 유리 배경을 끈다. 공통 뒤로가기 바 `ppBackNavigationBar`는 이미 `ppToolbar`를 쓰고, 툴바 항목을 직접 넣는 화면만 따로 쓴다(예: `PopupDetailFeatureView`의 뒤로가기 버튼).
+내비게이션 바는 시스템 바를 그대로 쓴다. Xcode 27로 빌드하면 툴바 항목 뒤에 유리 배경이 붙으므로, 툴바는 `toolbar` 대신 DSKit `ppToolbar`로 붙여 유리 배경을 끈다. 공통 뒤로가기 바 `ppBackNavigationBar`는 이미 `ppToolbar`를 쓰고, 툴바 항목을 직접 넣는 화면만 따로 쓴다(예: `PopupDetailFeatureV2`의 `PopupDetailFeatureView` 뒤로가기 버튼).
 
 툴바 내용 안에서 `if #available`로 분기하지 않는다. 이렇게 하면 SDK에 심볼이 없는 `ToolbarContentBuilder.buildLimitedAvailability`를 거쳐서, 다른 모듈에서 쓸 때 Release 빌드의 링크가 실패한다. Debug 빌드와 CI는 통과하므로, 툴바를 바꾸면 Release·기기용 빌드로 확인한다.
 
@@ -151,7 +153,7 @@ Projects
 
 | 모듈 | 맡는 일 | 주의 |
 | --- | --- | --- |
-| `Core` | `Network`(BaseAPI, NetworkProvider, MoyaProvider+Async, NetworkError, APIResponse, V2 인증 plugin과 토큰 갱신), `LocalStorage`(공통 `Storing`과 UserDefaults·Keychain 구현, Session, PushToken, RecentSearch, DeepLink, AuthToken), `Logging`, `Support`(AppConfig, `UserSession` 등), Foundation 확장 | `BaseAPI`, `NetworkProvider`, `MoyaProvider+Async`를 바꾸면 모든 네트워크 호출에 영향이 있다. |
+| `Core` | `Network`(BaseAPI, NetworkProvider, MoyaProvider+Async, NetworkError, APIResponse, V2 인증 plugin과 토큰 갱신), `LocalStorage`(공통 `Storing`과 UserDefaults·Keychain 구현, Session, PushToken, RecentSearch, AuthToken), `Logging`, `Support`(AppConfig, `UserSession`, 팝업 링크 규격 `PopupDeepLink` 등), Foundation 확장 | `BaseAPI`, `NetworkProvider`, `MoyaProvider+Async`를 바꾸면 모든 네트워크 호출에 영향이 있다. |
 | `DSKit` | 디자인 시스템(색·글자·여백·모서리 토큰, 버튼 스타일), 공통 컴포넌트, 폰트·색상·이미지(`DSKitResource`) | 두 개 이상의 feature에서 쓰거나 디자인 시스템 성격이 분명할 때만 올린다. 토큰과 화면 코드 규칙은 [디자인 시스템](design-system.md)을 본다. |
 | `SheetKit` | 화면 위에 겹쳐 띄우는 하단 시트(`bottomSheet(detent:)`, `bottomSheet(item:detent:)`), 높이 단계(`BottomSheetDetent`), 시트를 끄는 곳을 정하는 `bottomSheetDragHandle()`, 시트 높이를 알리는 `onBottomSheetGeometryChange(_:)` | 다른 앱에서도 쓸 수 있게 SwiftUI 말고는 의존하지 않는다. PopPang 모양은 DSKit `ppBottomSheetStyle()`로 입힌다. 사용법은 [SheetKit](sheet-kit.md)을 본다. |
 | `ADKit` | Google Mobile Ads 초기화와 네이티브 광고, 목록에 광고를 끼워 넣는 `AdInjectedListItem` | `GoogleMobileAds`를 직접 링크한다. 광고 ID는 `Secrets.xcconfig`의 `ADMOB_APP_ID`, `ADMOB_NATIVE_AD_UNIT_ID`에서 읽는다. |

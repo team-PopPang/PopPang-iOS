@@ -7,7 +7,7 @@ import FavoritesFeature
 import Foundation
 import HomeFeatureV2
 import MapFeatureV2
-import PopupDetailFeature
+import PopupDetailFeatureV2
 import PopPangRNFeature
 import ProfileFeature
 import ReviewFeature
@@ -131,6 +131,8 @@ public struct MainTabFeature {
                 lhsState == rhsState
             case (.popupDetail(let lhsState), .popupDetail(let rhsState)):
                 lhsState == rhsState
+            case (.popupCollection(let lhsState), .popupCollection(let rhsState)):
+                lhsState == rhsState
             case (.reviewDetail(let lhsState), .reviewDetail(let rhsState)):
                 lhsState == rhsState
             case (.alert(let lhsState), .alert(let rhsState)):
@@ -177,6 +179,8 @@ public struct MainTabFeature {
     
     public enum Action {
         case selectedTabChanged(MainTab)
+        /// 카카오톡 공유 카드나 웹 링크로 팝업 상세를 연다
+        case popupLinkOpened(popupUuid: String)
         case calendar(CalendarFeature.Action)
         case favorites(FavoritesFeature.Action)
         case home(HomeFeature.Action)
@@ -199,6 +203,7 @@ public struct MainTabFeature {
         case popupRequestManagement(PopPangRNFeature)
         case homeComingPopupDetail(HomeComingPopupDetailDestinationFeature)
         case popupDetail(PopupDetailDestinationFeature)
+        case popupCollection(PopupCollectionFeature)
         case reviewDetail(ReviewFeature)
         case alert(AlertFeature)
         case profileSetting(ProfileSettingFeature)
@@ -230,6 +235,9 @@ public struct MainTabFeature {
             case .selectedTabChanged(let tab):
                 state.core.selectedTab = tab
                 return .none
+
+            case .popupLinkOpened(let popupUuid):
+                return openPopupLink(popupUuid: popupUuid, state: &state)
                 
             case .home(.delegate(.popupSelected(let popup))):
                 appendPopupDetail(popupUuid: popup.popupUuid, state: &state)
@@ -327,10 +335,7 @@ public struct MainTabFeature {
                 return .none
 
             case .destination(.presented(.search(.delegate(.dismiss)))):
-                return .run { send in
-                    await Task.yield()
-                    await send(.searchDismissTeardownCompleted)
-                }
+                return dismissSearch()
 
             case .destination(.presented(.popupRequest(.delegate(.dismiss)))):
                 state.core.destination = nil
@@ -382,6 +387,40 @@ public struct MainTabFeature {
 }
 
 private extension MainTabFeature {
+    /// 링크로 받은 팝업의 상세 화면을 연다.
+    ///
+    /// 검색과 팝업 제보는 fullScreen이라 상세 화면을 가리므로 닫는다. 같은 팝업이 이미 맨 위에 있으면 다시 쌓지 않는다.
+    func openPopupLink(popupUuid: String, state: inout State) -> Effect<Action> {
+        guard !state.isLoggingOut else { return .none }
+
+        let isAlreadyOnTop = if case .popupDetail(let detail)? = state.core.path.last {
+            detail.content.popupUuid == popupUuid
+        } else {
+            false
+        }
+        if !isAlreadyOnTop {
+            appendPopupDetail(popupUuid: popupUuid, state: &state)
+        }
+
+        switch state.core.destination {
+        case .search:
+            return dismissSearch()
+        case .popupRequest:
+            state.core.destination = nil
+            return .none
+        case nil:
+            return .none
+        }
+    }
+
+    /// 검색 view tree가 정리된 뒤 `searchDismissTeardownCompleted`에서 state를 지운다.
+    func dismissSearch() -> Effect<Action> {
+        .run { send in
+            await Task.yield()
+            await send(.searchDismissTeardownCompleted)
+        }
+    }
+
     /// 상세 화면은 `popupUuid`만 받아 직접 불러온다 (PopupDetail 스펙 D-6).
     func appendPopupDetail(popupUuid: String, state: inout State) {
         state.core.path.append(
@@ -409,6 +448,14 @@ private extension MainTabFeature {
             return .none
             
         case .popupDetail(.delegate(.pushPopupDetail(let popupUuid))):
+            appendPopupDetail(popupUuid: popupUuid, state: &state)
+            return .none
+
+        case let .popupDetail(.delegate(.showPopupCollection(kind, popups))):
+            state.core.path.append(.popupCollection(.init(kind: kind, popups: popups)))
+            return .none
+
+        case .popupCollection(.delegate(.popupSelected(let popupUuid))):
             appendPopupDetail(popupUuid: popupUuid, state: &state)
             return .none
 
@@ -473,13 +520,12 @@ public struct PopupDetailDestinationFeature {
     
     public enum Action: Equatable {
         case content(PopupDetailFeature.Action)
-        case relatedPopupSelected(popupUuid: String)
-        case deactivateCompleted
-        case reviewsTapped([Review])
         case delegate(Delegate)
         
         public enum Delegate: Equatable {
             case pushPopupDetail(popupUuid: String)
+            /// 상세의 카드 목록 섹션에서 "더보기"를 눌렀다. 상세를 연 스택에 목록 화면을 쌓는다 (D-7).
+            case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
             case showReviews([Review])
             case favoriteChanged(popupUuid: String, isFavorited: Bool, favoriteCount: Int)
             case close
@@ -501,14 +547,16 @@ public struct PopupDetailDestinationFeature {
                     isFavorited: isFavorited,
                     favoriteCount: favoriteCount
                 )))
+            case .content(.delegate(.popupSelected(let popupUuid))):
+                return .send(.delegate(.pushPopupDetail(popupUuid: popupUuid)))
+            case let .content(.delegate(.moreTapped(kind, popups))):
+                return .send(.delegate(.showPopupCollection(kind: kind, popups: popups)))
+            case .content(.delegate(.reviewsTapped(let reviews))):
+                return .send(.delegate(.showReviews(reviews)))
+            case .content(.delegate(.deactivated)):
+                return .send(.delegate(.close))
             case .content:
                 return .none
-            case .relatedPopupSelected(let popupUuid):
-                return .send(.delegate(.pushPopupDetail(popupUuid: popupUuid)))
-            case .deactivateCompleted:
-                return .send(.delegate(.close))
-            case .reviewsTapped(let reviews):
-                return .send(.delegate(.showReviews(reviews)))
             case .delegate:
                 return .none
             }
@@ -521,6 +569,7 @@ public struct SearchDestinationFeature {
     @Reducer
     public enum Path {
         case popupDetail(PopupDetailDestinationFeature)
+        case popupCollection(PopupCollectionFeature)
         case reviewDetail(ReviewFeature)
     }
 
@@ -560,6 +609,8 @@ public struct SearchDestinationFeature {
         ) -> Bool {
             switch (lhs, rhs) {
             case (.popupDetail(let lhsState), .popupDetail(let rhsState)):
+                lhsState == rhsState
+            case (.popupCollection(let lhsState), .popupCollection(let rhsState)):
                 lhsState == rhsState
             case (.reviewDetail(let lhsState), .reviewDetail(let rhsState)):
                 lhsState == rhsState
@@ -629,6 +680,14 @@ private extension SearchDestinationFeature {
     ) -> Effect<Action> {
         switch action {
         case .popupDetail(.delegate(.pushPopupDetail(let popupUuid))):
+            appendPopupDetail(popupUuid: popupUuid, state: &state)
+            return .none
+
+        case let .popupDetail(.delegate(.showPopupCollection(kind, popups))):
+            state.path.append(.popupCollection(.init(kind: kind, popups: popups)))
+            return .none
+
+        case .popupCollection(.delegate(.popupSelected(let popupUuid))):
             appendPopupDetail(popupUuid: popupUuid, state: &state)
             return .none
 

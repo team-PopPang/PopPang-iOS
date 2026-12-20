@@ -6,10 +6,10 @@ import Testing
 @testable import Data
 
 /// 앱이 호출하는 V2 API가 서버의 모바일 전용 경로(`/api/v2/mobile/...`)만 쓰는지 확인한다.
-/// 기준은 서버가 공유한 모바일 API 정리본의 AFTER 40건이다.
+/// 기준은 서버가 공유한 모바일 API 정리본의 AFTER 40건에, 정리본 뒤에 나온 근처 팝업 경로 1건을 더한 41건이다.
 /// 관리자 API(`V2AdminAPI`)는 모바일 전환 대상이 아니라 기존 `/api/v2/admin` 경로를 쓰므로 대상에서 뺀다.
 struct MobileAPIRouteTests {
-    /// 정리본의 AFTER 40건. 경로 변수 `{popupUuid}`는 아래 요청에서 쓰는 `popup-1`로 바꿔 적는다.
+    /// 정리본의 AFTER 40건과 근처 팝업 경로 1건. 경로 변수 `{popupUuid}`는 아래 요청에서 쓰는 `popup-1`로 바꿔 적는다.
     static let mobileRoutes: Set<String> = [
         // 앱 시작·인증
         "POST /api/v2/mobile/auth/apple/mobile/login",
@@ -45,6 +45,8 @@ struct MobileAPIRouteTests {
         "GET /api/v2/mobile/user/popups/upcoming",
         "GET /api/v2/mobile/user/popups/popup-1",
         "GET /api/v2/mobile/user/popups/popup-1/related",
+        // 정리본 밖: 상세의 근처 팝업 (팀 Swagger, 2026-12-08 운영 배포)
+        "GET /api/v2/mobile/user/popups/popup-1/nearby",
         // 찜·알림·키워드
         "DELETE /api/v2/mobile/alert-keyword",
         "GET /api/v2/mobile/alert-keyword",
@@ -57,9 +59,9 @@ struct MobileAPIRouteTests {
         "PATCH /api/v2/mobile/user/alert/read",
     ]
 
-    @Test("정리본의 AFTER 목록은 40건이다")
+    @Test("정리본의 AFTER 목록과 근처 팝업 경로를 합치면 41건이다")
     func mobileRouteCount() {
-        #expect(Self.mobileRoutes.count == 40)
+        #expect(Self.mobileRoutes.count == 41)
     }
 
     @Test("앱이 호출하는 V2 API는 모두 정리본의 AFTER 경로 중 하나다")
@@ -107,6 +109,7 @@ struct MobileAPIRouteTests {
             .detail(popupUuid: popupUuid),
             .view(popupUuid: popupUuid),
             .related(popupUuid: popupUuid),
+            .nearby(popupUuid: popupUuid),
             .filteredHome(region: "서울", district: "성동구", homeSortStandard: "NEWEST"),
             .regionList,
             .random,

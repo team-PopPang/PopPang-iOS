@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1238 277" role="img" aria-label="길찾기 버튼이 네이버지도를 여는 순서" font-family="Pretendard, -apple-system, Apple SD Gothic Neo, Noto Sans KR, sans-serif">
+<defs><marker id="wd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="var(--gp-muted,#5b6b75)" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect width="1238" height="277" fill="var(--gp-bg,#ffffff)"/>
+<rect x="20" y="16" width="150" height="60" rx="8" fill="var(--gp-bg,#ffffff)" stroke="#0e7490" stroke-width="1.5"/>
+<path d="M20,24 a8,8 0 0 1 8,-8 h134 a8,8 0 0 1 8,8 v23 h-150 z" fill="#0e7490"/>
+<text x="95" y="37" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">① 상세를 받음</text>
+<text x="95" y="67" text-anchor="middle" fill="var(--gp-muted,#5b6b75)" font-size="11.5" font-weight="400">좌표 · 주소 확인</text>
+<line x1="174" y1="46" x2="278" y2="46" stroke="var(--gp-muted,#5b6b75)" stroke-width="1.5" marker-end="url(#wd-arrow)"/>
+<text x="226" y="38" text-anchor="middle" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">좌표가 유효하면</text>
+<rect x="282" y="16" width="150" height="60" rx="8" fill="var(--gp-bg,#ffffff)" stroke="#0e7490" stroke-width="1.5"/>
+<path d="M282,24 a8,8 0 0 1 8,-8 h134 a8,8 0 0 1 8,8 v23 h-150 z" fill="#0e7490"/>
+<text x="357" y="37" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">② 길찾기 URL 만들기</text>
+<text x="357" y="67" text-anchor="middle" fill="var(--gp-muted,#5b6b75)" font-size="11.5" font-weight="400">nmap://route/public</text>
+<line x1="436" y1="46" x2="540" y2="46" stroke="var(--gp-muted,#5b6b75)" stroke-width="1.5" marker-end="url(#wd-arrow)"/>
+<text x="488" y="38" text-anchor="middle" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">버튼 보임</text>
+<rect x="544" y="16" width="150" height="60" rx="8" fill="var(--gp-bg,#ffffff)" stroke="#1f6fb2" stroke-width="1.5"/>
+<path d="M544,24 a8,8 0 0 1 8,-8 h134 a8,8 0 0 1 8,8 v23 h-150 z" fill="#1f6fb2"/>
+<text x="619" y="37" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">③ 길찾기 버튼 탭</text>
+<text x="619" y="67" text-anchor="middle" fill="var(--gp-muted,#5b6b75)" font-size="11.5" font-weight="400">지도 앱으로 길찾기</text>
+<line x1="698" y1="46" x2="802" y2="46" stroke="var(--gp-muted,#5b6b75)" stroke-width="1.5" marker-end="url(#wd-arrow)"/>
+<text x="750" y="38" text-anchor="middle" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">탭</text>
+<rect x="806" y="16" width="150" height="60" rx="8" fill="var(--gp-bg,#ffffff)" stroke="#1f6fb2" stroke-width="1.5"/>
+<path d="M806,24 a8,8 0 0 1 8,-8 h134 a8,8 0 0 1 8,8 v23 h-150 z" fill="#1f6fb2"/>
+<text x="881" y="37" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">④ 설치 확인</text>
+<text x="881" y="67" text-anchor="middle" fill="var(--gp-muted,#5b6b75)" font-size="11.5" font-weight="400">nmap 스킴을 열 수 있나</text>
+<line x1="960" y1="46" x2="1064" y2="46" stroke="var(--gp-muted,#5b6b75)" stroke-width="1.5" marker-end="url(#wd-arrow)"/>
+<text x="1012" y="38" text-anchor="middle" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">설치됨</text>
+<rect x="1068" y="16" width="150" height="60" rx="8" fill="var(--gp-bg,#ffffff)" stroke="#2c7511" stroke-width="1.5"/>
+<path d="M1068,24 a8,8 0 0 1 8,-8 h134 a8,8 0 0 1 8,8 v23 h-150 z" fill="#2c7511"/>
+<text x="1143" y="37" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">⑤ 네이버지도 열림</text>
+<text x="1143" y="67" text-anchor="middle" fill="var(--gp-muted,#5b6b75)" font-size="11.5" font-weight="400">목적지 = 팝업 이름</text>
+<line x1="95" y1="80" x2="95" y2="106" stroke="var(--gp-muted,#5b6b75)" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#wd-arrow)"/>
+<rect x="20" y="110" width="260" height="54" rx="8" fill="none" stroke="#c8372b" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="32" y="130" text-anchor="start" fill="#c8372b" font-size="12" font-weight="700">좌표 무효 · 주소 있음</text>
+<text x="32" y="147" text-anchor="start" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">주소 검색 URL(nmap://search)로 만들어요</text>
+<line x1="357" y1="80" x2="357" y2="174" stroke="var(--gp-muted,#5b6b75)" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#wd-arrow)"/>
+<rect x="227" y="178" width="260" height="54" rx="8" fill="none" stroke="#c8372b" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="239" y="198" text-anchor="start" fill="#c8372b" font-size="12" font-weight="700">좌표 · 주소 둘 다 없음</text>
+<text x="239" y="215" text-anchor="start" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">URL이 없어 버튼을 그리지 않아요</text>
+<line x1="881" y1="80" x2="881" y2="106" stroke="var(--gp-muted,#5b6b75)" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#wd-arrow)"/>
+<rect x="751" y="110" width="260" height="54" rx="8" fill="none" stroke="#c8372b" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="763" y="130" text-anchor="start" fill="#c8372b" font-size="12" font-weight="700">설치 안 됨</text>
+<text x="763" y="147" text-anchor="start" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">App Store 네이버지도 id311867728을 열어요</text>
+<text x="20" y="256" text-anchor="start" fill="var(--gp-muted,#5b6b75)" font-size="11" font-weight="400">기준: Android PopupDetailLinks.kt (main 7cef3a8) · 네이버 지도 URL Scheme 문서</text>
+</svg>

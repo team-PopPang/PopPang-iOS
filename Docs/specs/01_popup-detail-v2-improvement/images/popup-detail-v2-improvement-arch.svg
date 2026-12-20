@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch-svg" viewBox="0 0 980 1810" role="img" aria-label="팝업 상세 v2 개선 구현 아키텍처 변경(실제, 커밋 전)" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif">
+<style>
+svg.arch-svg{--a-bg:#ffffff;--a-band:#f1f4f7;--a-fg:#1b2430;--a-muted:#5d6b78;--a-add:#1f9d55;--a-add-bg:#e8f6ee;--a-mod:#d9730d;--a-mod-bg:#fdf0e3;--a-del:#d93636;--a-del-bg:#fdecec;--a-same:#8a96a3;--a-box:#ffffff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) svg.arch-svg,svg.arch-svg:root{--a-bg:#12171d;--a-band:#1b232c;--a-fg:#e4e9ee;--a-muted:#98a6b3;--a-add:#4cc38a;--a-add-bg:#15302a;--a-mod:#f0a050;--a-mod-bg:#33261a;--a-del:#f07070;--a-del-bg:#3a1d1f;--a-same:#7d8995;--a-box:#151c23}}
+:root[data-theme="dark"] svg.arch-svg{--a-bg:#12171d;--a-band:#1b232c;--a-fg:#e4e9ee;--a-muted:#98a6b3;--a-add:#4cc38a;--a-add-bg:#15302a;--a-mod:#f0a050;--a-mod-bg:#33261a;--a-del:#f07070;--a-del-bg:#3a1d1f;--a-same:#7d8995;--a-box:#151c23}
+svg.arch-svg .bg{fill:var(--a-bg)}svg.arch-svg .band{fill:var(--a-band)}svg.arch-svg .lay{font-size:12px;font-weight:700;fill:var(--a-fg)}svg.arch-svg .sub{font-size:11px;fill:var(--a-muted)}
+svg.arch-svg .t{font-size:12.5px;font-weight:700;fill:var(--a-fg)}svg.arch-svg .l{font-size:11.5px;fill:var(--a-muted)}svg.arch-svg .ld{font-size:11.5px;fill:var(--a-del);text-decoration:line-through}
+svg.arch-svg .add{fill:var(--a-add-bg);stroke:var(--a-add);stroke-width:1.8}svg.arch-svg .mod{fill:var(--a-mod-bg);stroke:var(--a-mod);stroke-width:1.8}
+svg.arch-svg .del{fill:var(--a-del-bg);stroke:var(--a-del);stroke-width:1.8;stroke-dasharray:6 4}svg.arch-svg .same{fill:var(--a-box);stroke:var(--a-same);stroke-width:1.2;stroke-dasharray:5 4}
+svg.arch-svg .s-add{fill:var(--a-add)}svg.arch-svg .s-mod{fill:var(--a-mod)}svg.arch-svg .s-del{fill:var(--a-del)}svg.arch-svg .ar{fill:none;stroke:var(--a-muted);stroke-width:1.4}svg.arch-svg .ah{fill:var(--a-muted)}svg.arch-svg .al{font-size:10.5px;fill:var(--a-muted)}svg.arch-svg .alb{fill:var(--a-band);opacity:.92}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
+<rect class="bg" x="0" y="0" width="980" height="1810"/>
+<rect class="band" x="6" y="10" width="968" height="81" rx="8"/>
+<text class="lay" x="18" y="34">App</text>
+<rect class="band" x="6" y="99" width="968" height="196" rx="8"/>
+<text class="lay" x="18" y="123">Features</text>
+<text class="sub" x="18" y="139">MainTabFeature</text>
+<rect class="band" x="6" y="303" width="968" height="456" rx="8"/>
+<text class="lay" x="18" y="327">Features</text>
+<text class="sub" x="18" y="343">DetailV2</text>
+<rect class="band" x="6" y="767" width="968" height="179" rx="8"/>
+<text class="lay" x="18" y="791">Domain</text>
+<rect class="band" x="6" y="954" width="968" height="98" rx="8"/>
+<text class="lay" x="18" y="978">Data</text>
+<rect class="band" x="6" y="1060" width="968" height="179" rx="8"/>
+<text class="lay" x="18" y="1084">Shared</text>
+<rect class="band" x="6" y="1247" width="968" height="81" rx="8"/>
+<text class="lay" x="18" y="1271">Tuist</text>
+<rect class="band" x="6" y="1336" width="968" height="324" rx="8"/>
+<text class="lay" x="18" y="1360">테스트</text>
+<rect class="band" x="6" y="1668" width="968" height="98" rx="8"/>
+<text class="lay" x="18" y="1692">문서</text>
+<path class="ar" d="M247,183 L300,211" marker-end="url(#ah)"/>
+<path class="ar" d="M134,148 H124 V539.5 H393" marker-end="url(#ah)"/>
+<path class="ar" d="M404,183 V194 H112 V539.5 H393" marker-end="url(#ah)"/>
+<path class="ar" d="M300,281 L256,317" marker-end="url(#ah)"/>
+<path class="ar" d="M378,352 L406,352" marker-end="url(#ah)"/>
+<path class="ar" d="M616,387 L289.64,415" marker-end="url(#ah)"/>
+<path class="ar" d="M616,387 L606.24,415" marker-end="url(#ah)"/>
+<path class="ar" d="M422,387 V400 H100 V539.5 H134" marker-end="url(#ah)"/>
+<path class="ar" d="M134,352 H88 V620.5 H134" marker-end="url(#ah)"/>
+<path class="ar" d="M134,620.5 H76 V807.5 H134" marker-end="url(#ah)"/>
+<path class="ar" d="M377.24,807.5 L405.24,807.5" marker-end="url(#ah)"/>
+<path class="ar" d="M134,994.5 H64 V807.5 H405.24" marker-end="url(#ah)"/>
+<path class="ar" d="M316.76,994.5 L344.76,994.5" marker-end="url(#ah)"/>
+<path class="ar" d="M789.84,968 L749.24,851" marker-end="url(#ah)"/>
+<path class="ar" d="M789.84,968 L226.5,932" marker-end="url(#ah)"/>
+<path class="ar" d="M134,450 H52 V1100.5 H715" marker-end="url(#ah)"/>
+<path class="ar" d="M409,566 V589 H40 V1198.5 H134" marker-end="url(#ah)"/>
+<path class="ar" d="M510,264 V289 H28 V710 H450.6" marker-end="url(#ah)"/>
+<path class="ar" d="M422,387 V414 H16 V1109 H134" marker-end="url(#ah)"/>
+<rect class="mod" x="134" y="24" width="295" height="53" rx="6"/>
+<text class="t" x="146" y="44"><tspan class="s-mod">~ </tspan>Project.swift (App)</text>
+<text class="l" x="146" y="62">LSApplicationQueriesSchemes에 nmap (Q6)</text>
+<rect class="mod" x="134" y="113" width="226" height="70" rx="6"/>
+<text class="t" x="146" y="133"><tspan class="s-mod">~ </tspan>MainTabFeature · View</text>
+<text class="l" x="146" y="151">탭 공통 Path에 popupCollection</text>
+<text class="l" x="146" y="168">목록 destination (탭바 유지)</text>
+<rect class="mod" x="388" y="113" width="220.56" height="70" rx="6"/>
+<text class="t" x="400" y="133"><tspan class="s-mod">~ </tspan>SearchDestinationFeature</text>
+<text class="l" x="400" y="151">검색 Path에 popupCollection</text>
+<text class="l" x="400" y="168">목록 destination (탭바 숨김)</text>
+<rect class="mod" x="134" y="211" width="332" height="70" rx="6"/>
+<text class="t" x="146" y="231"><tspan class="s-mod">~ </tspan>PopupDetailDestinationFeature</text>
+<text class="l" x="146" y="249">+ showPopupCollection delegate</text>
+<text class="ld" x="146" y="266">relatedPopupSelected · deactivateCompleted</text>
+<rect class="mod" x="494" y="211" width="343" height="53" rx="6"/>
+<text class="t" x="506" y="231"><tspan class="s-mod">~ </tspan>Project.swift · Dependencies (MainTab)</text>
+<text class="l" x="506" y="249">의존성 · import를 PopupDetailFeatureV2로 (D-15)</text>
+<rect class="add" x="134" y="317" width="244" height="70" rx="6"/>
+<text class="t" x="146" y="337"><tspan class="s-add">+ </tspan>PopupDetailFeature · View</text>
+<text class="l" x="146" y="355">근처 목록 · 카드 · 더보기 delegate</text>
+<text class="l" x="146" y="372">화면 전환 closure 없음</text>
+<rect class="add" x="406" y="317" width="420" height="70" rx="6"/>
+<text class="t" x="418" y="337"><tspan class="s-add">+ </tspan>상세 섹션 뷰 · PopupPosterCard</text>
+<text class="l" x="418" y="355">대표 이미지 · 방문 정보 · 소개 · SNS · 카드 목록</text>
+<text class="l" x="418" y="372">Figma 시안 모양 · 선 아이콘 (D-16) · 글자 역할 (D-21 · D-22)</text>
+<rect class="add" x="134" y="415" width="311.28000000000003" height="70" rx="6"/>
+<text class="t" x="146" y="435"><tspan class="s-add">+ </tspan>PopupLocationMapView · ContainerView</text>
+<text class="l" x="146" y="453">NMFMapView, 제스처 끔, 임시 주황 핀</text>
+<text class="l" x="146" y="470">pivot으로 핀 몸통을 가운데에</text>
+<rect class="add" x="473.28000000000003" y="415" width="265.92" height="53" rx="6"/>
+<text class="t" x="485.28000000000003" y="435"><tspan class="s-add">+ </tspan>PopupOpenStatus · NaverMapLink</text>
+<text class="l" x="485.28000000000003" y="453">운영 중 판정 · nmap URL</text>
+<rect class="add" x="134" y="513" width="231" height="53" rx="6"/>
+<text class="t" x="146" y="533"><tspan class="s-add">+ </tspan>PopupDetailFormat</text>
+<text class="l" x="146" y="551">기간 · 카드 기간 · 운영 시간 표기</text>
+<rect class="add" x="393" y="513" width="258.36" height="53" rx="6"/>
+<text class="t" x="405" y="533"><tspan class="s-add">+ </tspan>PopupCollectionFeature · View</text>
+<text class="l" x="405" y="551">더보기 2열 목록, 중복 제거</text>
+<rect class="add" x="679.36" y="513" width="182.76000000000002" height="53" rx="6"/>
+<text class="t" x="691.36" y="533"><tspan class="s-add">+ </tspan>PopupCollectionKind</text>
+<text class="l" x="691.36" y="551">related · nearby</text>
+<rect class="add" x="134" y="594" width="181" height="53" rx="6"/>
+<text class="t" x="146" y="614"><tspan class="s-add">+ </tspan>PopupDetailClient</text>
+<text class="l" x="146" y="632">getNearbyPopupList 포함</text>
+<rect class="add" x="343" y="594" width="213" height="53" rx="6"/>
+<text class="t" x="355" y="614"><tspan class="s-add">+ </tspan>PopupDetailSkeletonView</text>
+<text class="l" x="355" y="632">새 배치</text>
+<rect class="add" x="584" y="594" width="197.88000000000002" height="53" rx="6"/>
+<text class="t" x="596" y="614"><tspan class="s-add">+ </tspan>Localizable.xcstrings</text>
+<text class="l" x="596" y="632">상세 문구 + 새 문구 14개</text>
+<rect class="add" x="134" y="675" width="288.6" height="53" rx="6"/>
+<text class="t" x="146" y="695"><tspan class="s-add">+ </tspan>PopupDetailFeatureV2DemoApp.swift</text>
+<text class="l" x="146" y="713">카드 5개씩, 지도 키 넣기, 카드 이동 없음</text>
+<rect class="add" x="450.6" y="675" width="370" height="70" rx="6"/>
+<text class="t" x="462.6" y="695"><tspan class="s-add">+ </tspan>Project.swift (PopupDetailFeatureV2)</text>
+<text class="l" x="462.6" y="713">타깃 3개 · 번들 ID .v2 (D-15)</text>
+<text class="l" x="462.6" y="730">Demo는 앱 번들 ID · 지도 키 · KakaoShareManager 복사</text>
+<rect class="mod" x="134" y="781" width="243.24" height="53" rx="6"/>
+<text class="t" x="146" y="801"><tspan class="s-mod">~ </tspan>PopupUsecaseProtocol · Impl</text>
+<text class="l" x="146" y="819">+ getNearbyPopupList</text>
+<rect class="mod" x="405.24" y="781" width="213" height="53" rx="6"/>
+<text class="t" x="417.24" y="801"><tspan class="s-mod">~ </tspan>PopupRepositoryProtocol</text>
+<text class="l" x="417.24" y="819">+ getNearbyPopupList</text>
+<rect class="mod" x="646.24" y="781" width="206" height="70" rx="6"/>
+<text class="t" x="658.24" y="801"><tspan class="s-mod">~ </tspan>PopupDetail</text>
+<text class="l" x="658.24" y="819">+ sourceLink</text>
+<text class="l" x="658.24" y="836">+ recommendedAudience (Q2)</text>
+<rect class="add" x="134" y="879" width="185" height="53" rx="6"/>
+<text class="t" x="146" y="899"><tspan class="s-add">+ </tspan>PopupSourceLink</text>
+<text class="l" x="146" y="917">instagram · x · website</text>
+<rect class="mod" x="134" y="968" width="182.76000000000002" height="53" rx="6"/>
+<text class="t" x="146" y="988"><tspan class="s-mod">~ </tspan>PopupRepositoryImpl</text>
+<text class="l" x="146" y="1006">+ getNearbyPopupList</text>
+<rect class="mod" x="344.76" y="968" width="269" height="53" rx="6"/>
+<text class="t" x="356.76" y="988"><tspan class="s-mod">~ </tspan>V2PopupAPI</text>
+<text class="l" x="356.76" y="1006">+ nearby /user/popups/{uuid}/nearby</text>
+<rect class="mod" x="641.76" y="968" width="296.16" height="70" rx="6"/>
+<text class="t" x="653.76" y="988"><tspan class="s-mod">~ </tspan>PopupDetailDTO · PopupFieldMapping</text>
+<text class="l" x="653.76" y="1006">출처 판별 매핑</text>
+<text class="l" x="653.76" y="1023">+ recommendedAudience (Q2)</text>
+<rect class="add" x="134" y="1074" width="261" height="70" rx="6"/>
+<text class="t" x="146" y="1094"><tspan class="s-add">+ </tspan>UIFont+NotoSansKR (DSKit)</text>
+<text class="l" x="146" y="1112">Noto Sans KR 가변 글꼴 · OFL (D-20)</text>
+<text class="l" x="146" y="1129">일본 한자 대체 글꼴</text>
+<rect class="mod" x="423" y="1074" width="264" height="70" rx="6"/>
+<text class="t" x="435" y="1094"><tspan class="s-mod">~ </tspan>PPColor (DSKit)</text>
+<text class="l" x="435" y="1112">+ successSubtle (운영 중 배지 배경)</text>
+<text class="l" x="435" y="1129">+ brandStrong (시안 진한 주황, D-17)</text>
+<rect class="same" x="715" y="1074" width="182.76000000000002" height="53" rx="6"/>
+<text class="t" x="727" y="1094">NMapsMap (ThirdParty)</text>
+<text class="l" x="727" y="1112">Project.swift 그대로</text>
+<rect class="same" x="134" y="1172" width="228.12" height="53" rx="6"/>
+<text class="t" x="146" y="1192">PopPangListKit (ThirdParty)</text>
+<text class="l" x="146" y="1210">VerticalGridLayout 2열</text>
+<rect class="mod" x="134" y="1261" width="206" height="53" rx="6"/>
+<text class="t" x="146" y="1281"><tspan class="s-mod">~ </tspan>Package.swift (Tuist)</text>
+<text class="l" x="146" y="1299">KakaoSDK 주석에 V2 모듈 이름</text>
+<rect class="mod" x="134" y="1350" width="356.64000000000004" height="53" rx="6"/>
+<text class="t" x="146" y="1370"><tspan class="s-mod">~ </tspan>MobileAPIRouteTests · PopupRepositoryTests</text>
+<text class="l" x="146" y="1388">nearby 경로(41건) · 응답 4개</text>
+<rect class="add" x="518.6400000000001" y="1350" width="213" height="53" rx="6"/>
+<text class="t" x="530.6400000000001" y="1370"><tspan class="s-add">+ </tspan>PopupDetailMappingTests</text>
+<text class="l" x="530.6400000000001" y="1388">출처 판별 · 추천 대상</text>
+<rect class="add" x="134" y="1431" width="250.8" height="53" rx="6"/>
+<text class="t" x="146" y="1451"><tspan class="s-add">+ </tspan>PopupDetailFeatureTests (V2)</text>
+<text class="l" x="146" y="1469">근처 · 카드 선택 · 더보기 · 비활성화</text>
+<rect class="add" x="412.8" y="1431" width="264" height="53" rx="6"/>
+<text class="t" x="424.8" y="1451"><tspan class="s-add">+ </tspan>PopupDetailTextTests</text>
+<text class="l" x="424.8" y="1469">글꼴 · 굵기 · 줄 높이 · 일본 한자 대체</text>
+<rect class="add" x="134" y="1512" width="341.52000000000004" height="53" rx="6"/>
+<text class="t" x="146" y="1532"><tspan class="s-add">+ </tspan>PopupOpenStatusTests · NaverMapLinkTests</text>
+<text class="l" x="146" y="1550">운영 중 · 길찾기 URL</text>
+<rect class="add" x="503.52000000000004" y="1512" width="243.24" height="53" rx="6"/>
+<text class="t" x="515.52" y="1532"><tspan class="s-add">+ </tspan>PopupCollectionFeatureTests</text>
+<text class="l" x="515.52" y="1550">카드 선택 · 중복 제거</text>
+<rect class="mod" x="134" y="1593" width="314" height="53" rx="6"/>
+<text class="t" x="146" y="1613"><tspan class="s-mod">~ </tspan>MainTabFeatureTests</text>
+<text class="l" x="146" y="1631">래퍼 delegate · 목록 push · 닫기 (탭 · 검색)</text>
+<rect class="mod" x="134" y="1682" width="423" height="70" rx="6"/>
+<text class="t" x="146" y="1702"><tspan class="s-mod">~ </tspan>Docs/architecture · Docs/development</text>
+<text class="l" x="146" y="1720">api-v2-migration · architecture · design-system</text>
+<text class="l" x="146" y="1737">localization · poppang-listkit · tca-navigation · testing</text>
+<rect class="alb" x="275.5" y="190" width="89.9" height="15" rx="3"/><text class="al" x="279.5" y="201">path delegate</text>
+<rect class="alb" x="84.8" y="336.75" width="33.2" height="15" rx="3"/><text class="al" x="88.8" y="347.75">push</text>
+<rect class="alb" x="72.8" y="336.75" width="33.2" height="15" rx="3"/><text class="al" x="76.8" y="347.75">push</text>
+<rect class="alb" x="280" y="292" width="39.5" height="15" rx="3"/><text class="al" x="284" y="303">Scope</text>
+<rect class="alb" x="377.2" y="304" width="29.6" height="13" rx="3"/><text class="al" x="381.2" y="315">배치</text>
+<rect class="alb" x="454.82" y="394" width="57.5" height="15" rx="3"/><text class="al" x="458.82" y="405">지도 상자</text>
+<rect class="alb" x="613.12" y="394" width="67.4" height="15" rx="3"/><text class="al" x="617.12" y="405">판정 · URL</text>
+<rect class="alb" x="64.4" y="438.75" width="29.6" height="15" rx="3"/><text class="al" x="68.4" y="449.75">표기</text>
+<rect class="alb" x="11.900000000000006" y="479.25" width="70.1" height="15" rx="3"/><text class="al" x="15.900000000000006" y="490.25">근처 · 연관</text>
+<rect class="alb" x="12.5" y="707" width="57.5" height="15" rx="3"/><text class="al" x="16.5" y="718">근처 조회</text>
+<rect class="alb" x="376.44" y="768" width="29.6" height="13" rx="3"/><text class="al" x="380.44" y="779">위임</text>
+<rect class="alb" x="28.4" y="894" width="29.6" height="15" rx="3"/><text class="al" x="32.4" y="905">채택</text>
+<rect class="alb" x="288.96" y="955" width="83.60000000000001" height="13" rx="3"/><text class="al" x="292.96" y="966">asyncRequest</text>
+<rect class="alb" x="771.54" y="902.5" width="58.4" height="15" rx="3"/><text class="al" x="775.54" y="913.5">toEntity</text>
+<rect class="alb" x="510.1700000000001" y="943" width="57.5" height="15" rx="3"/><text class="al" x="514.1700000000001" y="954">출처 판별</text>
+<rect class="alb" x="4.399999999999999" y="862" width="29.6" height="15" rx="3"/><text class="al" x="8.399999999999999" y="873">격자</text>
+<rect class="alb" x="-7.600000000000001" y="466.75" width="29.6" height="15" rx="3"/><text class="al" x="-3.6000000000000014" y="477.75">의존</text>
+<rect class="alb" x="-19.6" y="723.5" width="29.6" height="15" rx="3"/><text class="al" x="-15.600000000000001" y="734.5">글꼴</text>
+<text class="lay" x="18" y="1796">범례</text>
+<rect class="add" x="82" y="1784" width="18" height="14" rx="3"/>
+<text class="l" x="106" y="1796">+ 추가</text>
+<rect class="mod" x="166" y="1784" width="18" height="14" rx="3"/>
+<text class="l" x="190" y="1796">~ 변경</text>
+<rect class="del" x="250" y="1784" width="18" height="14" rx="3"/>
+<text class="l" x="274" y="1796">- 삭제</text>
+<rect class="same" x="334" y="1784" width="18" height="14" rx="3"/>
+<text class="l" x="358" y="1796">그대로 씀</text>
+<text class="l" x="435" y="1796">화살표: 부르는 방향 · 채택 · 주입</text>
+</svg>

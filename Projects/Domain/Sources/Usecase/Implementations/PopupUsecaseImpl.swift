@@ -85,6 +85,10 @@ public final class PopupUsecaseImpl: PopupUsecaseProtocol {
         try await popupRepository.getRelatedPopupList(popupUuid: popupUuid)
     }
 
+    public func getNearbyPopupList(popupUuid: String) async throws -> [Popup] {
+        try await popupRepository.getNearbyPopupList(popupUuid: popupUuid)
+    }
+
     public func getAlertPopupList() async throws -> [Popup] {
         try await popupRepository.getAlertPopupList()
     }

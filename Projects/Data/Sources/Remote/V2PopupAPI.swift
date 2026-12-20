@@ -15,6 +15,9 @@ public enum V2PopupAPI {
     case view(popupUuid: String)
     /// `GET /api/v2/mobile/user/popups/{popupUuid}/related` (UPOP-03). 상세 화면의 관련 팝업이다.
     case related(popupUuid: String)
+    /// `GET /api/v2/mobile/user/popups/{popupUuid}/nearby`. 상세 화면의 근처 팝업이다. 서버가 지금 팝업을 빼고
+    /// 오늘 진행 중인 팝업을 반경 제한 없이 가까운 순으로 최대 10개 준다. 기준 좌표가 없으면 빈 배열이다.
+    case nearby(popupUuid: String)
     /// `GET /api/v2/mobile/user/popups/filtered/home` (UPOP-04). 지역·구·정렬로 거른 팝업 목록이다. 달력·홈이 쓴다.
     case filteredHome(region: String, district: String, homeSortStandard: String)
     /// `GET /api/v2/mobile/popup/regions/districts` (POP-10). 지역과 그 안의 구 목록이다.
@@ -50,6 +53,8 @@ extension V2PopupAPI: BaseAPI {
             return "/popup/\(popupUuid)/view"
         case .related(let popupUuid):
             return "/user/popups/\(popupUuid)/related"
+        case .nearby(let popupUuid):
+            return "/user/popups/\(popupUuid)/nearby"
         case .filteredHome:
             return "/user/popups/filtered/home"
         case .regionList:
@@ -67,7 +72,7 @@ extension V2PopupAPI: BaseAPI {
 
     public var method: Moya.Method {
         switch self {
-        case .search, .detail, .related, .filteredHome, .regionList, .random, .upcoming, .filteredMap, .recommendMap:
+        case .search, .detail, .related, .nearby, .filteredHome, .regionList, .random, .upcoming, .filteredMap, .recommendMap:
             return .get
         case .view:
             return .post
@@ -105,7 +110,7 @@ extension V2PopupAPI: BaseAPI {
                 parameters["q"] = keyword
             }
             return .requestParameters(parameters: parameters, encoding: URLEncoding.queryString)
-        case .detail, .view, .related, .regionList, .random, .upcoming, .recommendMap:
+        case .detail, .view, .related, .nearby, .regionList, .random, .upcoming, .recommendMap:
             return .requestPlain
         }
     }

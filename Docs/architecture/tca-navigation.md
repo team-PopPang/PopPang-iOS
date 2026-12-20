@@ -14,6 +14,7 @@
 - [Child에서 Parent로 의도를 올리는 흐름](#child에서-parent로-의도를-올리는-흐름)
 - [DestinationFeature 래퍼](#destinationfeature-래퍼)
 - [View 연결 규칙](#view-연결-규칙)
+- [링크로 팝업 상세 열기](#링크로-팝업-상세-열기)
 - [세션 동기화](#세션-동기화)
 - [해제 순서가 필요한 전환](#해제-순서가-필요한-전환)
 - [Closure 구분](#closure-구분)
@@ -36,7 +37,7 @@
 | `AppFeature` | 같은 파일 | 온보딩에서 로그인으로 push | `StackState<OnboardingPath.State>` |
 | `MainTabFeature` | `Projects/Features/MainTabFeature/Sources/MainTabFeature.swift` | 탭 선택, 여러 탭에서 공통으로 쓰는 push | `StackState<Path.State>` |
 | `MainTabFeature` | 같은 파일 | 검색, RN 팝업 제보 fullScreen | `@Presents var destination: Destination.State?` |
-| `SearchDestinationFeature` | 같은 파일 | 검색 fullScreen 안의 팝업 상세·리뷰 push | 자체 `StackState<Path.State>` |
+| `SearchDestinationFeature` | 같은 파일 | 검색 fullScreen 안의 팝업 상세·더보기 목록·리뷰 push | 자체 `StackState<Path.State>` |
 | 각 tab feature | `Projects/Features/<Name>Feature/Sources/**` | 탭 내부 필터 sheet, 선택 상태처럼 화면 로컬 상태 | feature state 또는 view local state |
 
 `MainTabFeature`의 현재 `Path`와 `Destination`은 아래와 같다. 케이스를 추가하거나 지우면 이 표도 고친다.
@@ -45,7 +46,8 @@
 | --- | --- | --- |
 | `Path` | `popupRequestManagement` | `PopPangRNFeature` |
 | `Path` | `homeComingPopupDetail` | `HomeComingPopupDetailDestinationFeature` (`HomeFeatureV2`) |
-| `Path` | `popupDetail` | `PopupDetailDestinationFeature` |
+| `Path` | `popupDetail` | `PopupDetailDestinationFeature` (`PopupDetailFeatureV2`의 `PopupDetailFeature`를 감쌈) |
+| `Path` | `popupCollection` | `PopupCollectionFeature` (`PopupDetailFeatureV2`) |
 | `Path` | `reviewDetail` | `ReviewFeature` |
 | `Path` | `alert` | `AlertFeature` |
 | `Path` | `profileSetting` | `ProfileSettingFeature` |
@@ -54,12 +56,14 @@
 | `Destination` | `search` | `SearchDestinationFeature` |
 | `Destination` | `popupRequest` | `PopPangRNFeature` |
 
+`SearchDestinationFeature`의 `Path`는 `popupDetail`, `popupCollection`, `reviewDetail`이다. 검색에서 연 상세의 카드 선택과 더보기는 탭 공통 스택이 아니라 이 스택에 쌓인다.
+
 ## Tree-based와 Stack-based 선택 기준
 
 | 질문 | 예 | 선택 |
 | --- | --- | --- |
 | 동시에 하나만 떠 있어야 하나요? | 앱 루트, auth 단계, sheet, fullScreenCover, alert, confirmationDialog | tree-based |
-| 같은 종류의 화면이 계속 쌓일 수 있나요? | 팝업 상세 → 관련 팝업 상세 → 리뷰 | stack-based |
+| 같은 종류의 화면이 계속 쌓일 수 있나요? | 팝업 상세 → 더보기 목록 → 팝업 상세 → 리뷰 | stack-based |
 | 여러 탭에서 같은 화면으로 이동하나요? | 팝업 상세, 알림, 프로필 설정 | `MainTabFeature.Path` |
 | 한 화면 안에서만 의미가 있는 상태인가요? | 지역·정렬 sheet, segmented 선택, 하단 시트(SheetKit) 높이 | feature state 또는 view local state |
 
@@ -145,7 +149,7 @@ child feature의 공개 API가 parent의 path와 맞지 않으면, parent 모듈
 
 | 래퍼 | 위치 | 하는 일 |
 | --- | --- | --- |
-| `PopupDetailDestinationFeature` | `MainTabFeature.swift` | `PopupDetailFeature`의 관련 팝업 선택, 리뷰 보기, 비활성화 완료, 좋아요 변경을 delegate로 바꾼다. |
+| `PopupDetailDestinationFeature` | `MainTabFeature.swift` | `PopupDetailFeatureV2`의 `PopupDetailFeature` delegate(카드 선택, 더보기, 리뷰 보기, 비활성화 완료, 좋아요 변경)를 parent가 처리할 delegate(`pushPopupDetail`, `showPopupCollection`, `showReviews`, `close`, `favoriteChanged`)로 바꾼다. |
 | `SearchDestinationFeature` | `MainTabFeature.swift` | `SearchFeature`를 감싸고 fullScreen 안의 자체 `Path`를 소유한다. |
 | `HomeComingPopupDetailDestinationFeature` | `HomeFeatureV2` | 오픈 예정 팝업 목록의 팝업 선택을 delegate로 올린다. |
 | `NotificationDestinationFeature`, `ServiceTermsDestinationFeature` | `MainTabFeature.swift` | 아직 TCA reducer가 없는 정적 화면을 path에 올리기 위한 빈 reducer다. |
@@ -159,6 +163,29 @@ child feature의 공개 API가 parent의 path와 맞지 않으면, parent 모듈
 - `destination:` 클로저에서 `switch store.state`로 path case별 view를 만든다.
 - presentation은 case마다 `.fullScreenCover(item: $store.scope(state: \.core.destination?.search, action: \.destination.search))`처럼 연결한다.
 - fullScreenCover 안에서 다시 push가 필요하면 그 destination feature가 자체 `NavigationStack`과 `Path`를 갖는다(`SearchDestinationView`).
+
+## 링크로 팝업 상세 열기
+
+카카오톡 공유 카드나 웹 링크로 앱이 열리면 아래 순서로 팝업 상세를 연다.
+
+```text
+PopPangApp.onOpenURL
+→ AppDeepLinkHandler가 로그인 콜백을 처리하고, 팝업 링크면 popupUuid를 돌려준다
+→ AppFeature `.popupLinkOpened(popupUuid:)`
+→ 메인 화면이 있으면 바로, 없으면 `pendingPopupUuid`에 두었다가 자동 로그인·로그인·가입이 끝난 뒤
+→ MainTabFeature `.popupLinkOpened(popupUuid:)`가 path에 `popupDetail`을 추가한다
+```
+
+| 링크 | 형식 |
+| --- | --- |
+| 카카오톡 공유 카드 | `kakao{앱 키}://kakaolink?popupUuid={uuid}`. 예전 키 `popupId`도 읽는다. |
+| 웹 | `https://poppang.co.kr/popup/{uuid}`, `https://poppang.co.kr/store/detail?popupUuid={uuid}` |
+
+- 링크를 읽는 규칙과 공유 카드에 넣는 값은 `Core/Sources/Support/PopupDeepLink.swift` 한곳에서 정한다. Android 앱과 같은 키를 쓰므로 키를 바꿀 때는 Android와 함께 맞춘다.
+- 웹 링크는 서버의 `apple-app-site-association`에 경로가 있어야 앱으로 열린다. 2026-12-19에 확인한 경로는 `/popup/*`, `/share/*`이고 `/store/detail`은 없다.
+- 검색과 팝업 제보 fullScreen은 상세 화면을 가리므로 닫는다. 작성하던 제보 내용은 남지 않는다.
+- 같은 팝업의 상세가 이미 path 맨 위에 있으면 다시 쌓지 않는다.
+- `pendingPopupUuid`는 메모리에만 둔다. 로그인하지 않고 앱을 종료하면 사라진다.
 
 ## 세션 동기화
 
@@ -182,11 +209,11 @@ SwiftUI가 view tree를 해제하는 중에 state를 먼저 지우면 lifecycle 
 
 | 종류 | 예 | 기준 |
 | --- | --- | --- |
-| 화면 전환용 escaping closure | `PopupDetailFeatureView`의 `onSelectRelatedPopup`·`onShowReviews`, `ComingPopupDetailFeatureView`의 `onSelectPopup`처럼 다음 화면 이동을 parent에 맡기는 closure | 새로 추가하지 않는다. 남아 있는 closure는 해당 화면을 고칠 때 delegate action으로 바꾼다. |
+| 화면 전환용 escaping closure | `ComingPopupDetailFeatureView`의 `onSelectPopup`처럼 다음 화면 이동을 parent에 맡기는 closure | 새로 추가하지 않는다. 남아 있는 closure는 해당 화면을 고칠 때 delegate action으로 바꾼다. |
 | UI 이벤트 closure | `GridPopupCell`의 `toggleLike: { store.send(.favoriteToggleTapped(popupUuid: popup.popupUuid)) }`, `HomeNavigationBar`의 `onSearch`·`onAlert` | 허용한다. closure 안에서는 store action만 보낸다. |
 | SDK delegate bridge | `NaverMapCoordinator`(MapFeatureV2)의 지도·위치 delegate, `AppNotificationManager`의 알림 callback | 허용한다. 이름에 Coordinator가 있어도 화면 전환을 맡지 않는다. 가능하면 client dependency나 adapter로 감싸 reducer action으로 들어오게 한다. |
 
-`PopupDetailFeatureView`처럼 아직 callback 파라미터가 남은 화면은 parent의 destination view에서 callback을 `store.send(...)`로 바꿔 연결한다. callback을 늘리지 말고, 해당 feature를 고칠 때 delegate action으로 옮긴다.
+`ComingPopupDetailFeatureView`처럼 아직 callback 파라미터가 남은 화면은 parent의 destination view에서 callback을 `store.send(...)`로 바꿔 연결한다. callback을 늘리지 말고, 해당 feature를 고칠 때 delegate action으로 옮긴다. `PopupDetailFeatureV2`의 `PopupDetailFeatureView`는 화면 전환 callback 없이 delegate action만 쓴다.
 
 ## Equatable 처리
 
