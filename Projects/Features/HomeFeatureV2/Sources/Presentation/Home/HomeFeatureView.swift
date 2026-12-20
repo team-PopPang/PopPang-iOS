@@ -194,6 +194,18 @@ extension HomeFeatureView {
         onTap: @escaping (Popup) -> Void
     ) -> PopPangListKit.Section {
         Section(id: "grid") {
+            // 팝업이 없어도 섹션에 셀을 하나 둔다. 셀이 없는 섹션은 헤더도 그려지지 않아 지역·정렬 버튼까지 사라진다.
+            if let notice = store.gridNotice {
+                For([notice], id: \.self) { notice in
+                    HomeGridNoticeCell(notice: notice)
+                }
+                .layoutMode(
+                    .flexibleHeight(
+                        estimatedHeight: HomeGridNoticeCell.estimatedHeight
+                    )
+                )
+            }
+            
             For(gridItems, id: \.id) { item in
                 switch item {
                 case .content(let popup, _):
@@ -241,7 +253,7 @@ extension HomeFeatureView {
         .headerBackground(UIColor(Color.subWhite))
         .withSectionLayout(
             VerticalGridLayout(
-                numberOfItemsInRow: 2,
+                numberOfItemsInRow: store.gridNotice == nil ? 2 : 1,
                 itemSpacing: 15,
                 lineSpacing: 20
             )

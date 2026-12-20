@@ -53,7 +53,9 @@ public struct HomeFilterFeature {
         Reduce { state, action in
             switch action {
             case .regionSelected(let region):
+                // 구는 지역마다 다르므로 새 지역의 첫 번째 구로 바꾼다. 그대로 두면 "부산/성동구"처럼 없는 조합으로 조회한다.
                 state.selectedRegion = region
+                state.selectedDistrict = region.districtList.first
                 return .none
                 
             case .districtSelected(let district):
