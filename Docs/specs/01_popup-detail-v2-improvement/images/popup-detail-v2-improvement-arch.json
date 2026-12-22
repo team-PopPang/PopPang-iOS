@@ -83,7 +83,7 @@
           "kind": "add",
           "name": "PopupLocationMapView · ContainerView",
           "lines": [
-            "NMFMapView, 제스처 끔, 임시 주황 핀",
+            "NMFMapView, 제스처 끔, 시안 마커 (D-28)",
             "pivot으로 핀 몸통을 가운데에"
           ]
         },

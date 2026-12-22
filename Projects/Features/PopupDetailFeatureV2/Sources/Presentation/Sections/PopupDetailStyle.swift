@@ -8,8 +8,10 @@ import UIKit
 enum PopupDetailLayout {
     /// 화면 좌우 여백. 상세 화면은 다른 화면(`PPSpacing.screenHorizontal`)보다 넓게 둔다.
     static let horizontalPadding = PPSpacing.s20
-    /// 섹션 사이 회색 띠 높이 (2432:8898)
+    /// SNS와 소개 사이 회색 띠 높이 (2432:8919)
     static let sectionBandHeight = PPSpacing.s8
+    /// 방문 정보 아래 회색 띠 높이. 시안은 높이 8인 띠 두 개를 붙여 그린다 (2432:8898, 2432:8906).
+    static let visitInfoBandHeight = PPSpacing.s8 * 2
     /// 테두리 두께. 시안은 테두리도 크기에 넣는다.
     static let borderWidth: CGFloat = 1
 
@@ -45,6 +47,19 @@ enum PopupDetailLayout {
     static let mapCornerRadius: CGFloat = 12
     /// 길찾기 아이콘과 글자 사이
     static let directionsSpacing: CGFloat = 6
+
+    // MARK: 지도 마커 (2623:5528)
+
+    /// 마커 동그라미 지름. 테두리를 포함한다.
+    static let markerRingSize: CGFloat = 30
+    static let markerRingBorderWidth: CGFloat = 2
+    /// 동그라미 안 가게 아이콘 크기
+    static let markerIconSize: CGFloat = 16
+    /// 이름표 위아래 여백
+    static let markerLabelVerticalPadding: CGFloat = 3
+    static let markerLabelCornerRadius: CGFloat = 8
+    /// 이름표 최대 너비. 시안에는 없는 값이다. 긴 이름이 지도를 다 덮지 않게 넘치면 "…"로 줄인다 (D-28).
+    static let markerLabelMaxWidth: CGFloat = 160
 
     // MARK: 소개 (2432:8899)
 
@@ -95,9 +110,11 @@ enum PopupDetailIcon: String {
     case clock = "detail_clock"
     case copy = "detail_copy"
     case eye = "detail_eye"
+    case heart = "detail_heart"
     case instagram = "detail_instagram"
     case navigation = "detail_navigation"
     case pin = "detail_pin"
+    case store = "detail_store"
 }
 
 /// 상세 시안 선 아이콘 하나를 한 변이 `size`인 정사각형에 맞춰 그린다. 색은 바깥에서 `foregroundStyle`로 입힌다.
@@ -142,6 +159,20 @@ enum PopupDetailColor {
     /// 이름 위 카테고리 칩 바탕
     static let categoryChipBackground = Color(hex: "#FDEFE6")
 
+    /// 뒤로가기 아이콘 (2432:8832)
+    static let backIcon = Color(hex: "#1A1A1A")
+    /// 주소 복사 아이콘 (2432:8872)
+    static let copyIcon = Color(hex: "#555555")
+
+    /// 지도 마커 동그라미 테두리 (2623:5529)
+    static let markerRing = Color(hex: "#F04438")
+    /// 지도 마커 동그라미 안쪽 (2623:5530)
+    static let markerThumb = Color(hex: "#F7D59B")
+    /// 지도 마커 가게 아이콘 (2623:5531)
+    static let markerIcon = Color(hex: "#8A6A48")
+    /// 지도 마커 이름표 글자 (2623:5536)
+    static let markerName = Color(hex: "#191919")
+
     /// 섹션 사이 회색 띠 (2432:8898). 카드 칩 바탕과 같은 색이다.
     static let sectionBand = Color(hex: "#F2F3F5")
     /// 조회수 · 사진 번호 배지 바탕 (2432:8848)
@@ -170,6 +201,8 @@ enum PopupDetailText: CaseIterable {
     case infoSecondary
     /// "운영 중" 배지
     case openBadge
+    /// 지도 마커 이름표
+    case markerName
     /// 길찾기 버튼
     case directions
     /// 팝업 소개 · SNS · 홈페이지 · 이런 팝업은 어때요?
@@ -197,7 +230,8 @@ enum PopupDetailText: CaseIterable {
 
     var weight: UIFont.NotoSansKR {
         switch self {
-        case .title, .categoryChip, .openBadge, .directions, .sectionTitle, .sectionTitleLarge, .recommendTitle, .share: .bold
+        case .title, .categoryChip, .openBadge, .markerName, .directions, .sectionTitle, .sectionTitleLarge,
+             .recommendTitle, .share: .bold
         case .badge, .infoPrimary, .more, .cardChip, .cardName, .favoriteCount: .medium
         case .infoSecondary, .body, .recommendItem, .cardPeriod: .regular
         }
@@ -216,7 +250,7 @@ enum PopupDetailText: CaseIterable {
         case .infoSecondary, .recommendItem, .more, .cardPeriod, .favoriteCount: 14
         case .categoryChip, .badge, .recommendTitle: 13
         case .cardChip: 12
-        case .openBadge: 11
+        case .openBadge, .markerName: 11
         }
     }
 
@@ -235,13 +269,16 @@ enum PopupDetailText: CaseIterable {
         case .more, .favoriteCount: 17
         case .categoryChip, .badge, .recommendTitle: 16
         case .cardChip: 14
-        case .openBadge: 13
+        case .openBadge, .markerName: 13
         }
     }
 
-    /// 자간(pt). 시안은 글자 크기의 -1%, 팝업 이름만 -2%다.
+    /// 자간(pt). 시안은 글자 크기의 -1%, 팝업 이름과 지도 마커 이름표만 -2%다.
     var tracking: CGFloat {
-        size * (self == .title ? -0.02 : -0.01)
+        switch self {
+        case .title, .markerName: size * -0.02
+        default: size * -0.01
+        }
     }
 
     var color: Color {
@@ -252,6 +289,7 @@ enum PopupDetailText: CaseIterable {
         case .infoPrimary: PopupDetailColor.info
         case .infoSecondary: PopupDetailColor.infoSecondary
         case .openBadge: PopupDetailColor.openBadge
+        case .markerName: PopupDetailColor.markerName
         case .directions, .body, .favoriteCount: PPColor.textPrimary
         case .recommendTitle: PopupDetailColor.recommendTitle
         case .recommendItem: PopupDetailColor.recommendItem
@@ -274,7 +312,7 @@ enum PopupDetailText: CaseIterable {
     /// 시안에서 행간이 "auto"인 역할. 나머지는 시안에 고정 행간(px)이 적혀 있다.
     var usesAutoLineHeight: Bool {
         switch self {
-        case .categoryChip, .badge, .openBadge, .directions, .sectionTitle, .sectionTitleLarge,
+        case .categoryChip, .badge, .openBadge, .markerName, .directions, .sectionTitle, .sectionTitleLarge,
              .recommendTitle, .more, .cardChip, .share, .favoriteCount: true
         case .title, .infoPrimary, .infoSecondary, .body, .recommendItem, .cardName, .cardPeriod: false
         }

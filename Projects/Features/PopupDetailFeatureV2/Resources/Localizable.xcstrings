@@ -112,6 +112,54 @@
         }
       }
     },
+    "찜 해제" : {
+      "comment" : "VoiceOver label of the heart button when the popup is already saved",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remove from saved"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "お気に入りから削除"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "찜 해제"
+          }
+        }
+      }
+    },
+    "찜하기" : {
+      "comment" : "VoiceOver label of the heart button when the popup is not saved yet",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Save"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "お気に入りに追加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "찜하기"
+          }
+        }
+      }
+    },
     "닫기" : {
       "comment" : "VoiceOver label of the button that closes the full-screen photo viewer",
       "extractionState" : "manual",
