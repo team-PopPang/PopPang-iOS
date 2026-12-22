@@ -77,7 +77,7 @@ struct PopupVisitInfoSection: View {
             }
             if let latitude = detail.latitude, let longitude = detail.longitude,
                NaverMapLink.isValidDestination(latitude: latitude, longitude: longitude) {
-                PopupMapPreview(latitude: latitude, longitude: longitude)
+                PopupMapPreview(latitude: latitude, longitude: longitude, name: detail.name)
             }
             if let directionsLink {
                 PopupDirectionsButton(link: directionsLink)
@@ -153,7 +153,7 @@ private struct PopupCopyAddressButton: View {
             onCopy()
         } label: {
             PopupDetailIconImage(icon: .copy, size: Self.iconSize)
-                .foregroundStyle(PPColor.textPrimary)
+                .foregroundStyle(PopupDetailColor.copyIcon)
                 .frame(width: Self.size, height: Self.size)
                 .overlay(
                     RoundedRectangle(cornerRadius: PPRadius.medium)
@@ -216,9 +216,11 @@ private struct PopupOpeningHoursRow: View {
 private struct PopupMapPreview: View {
     let latitude: Double
     let longitude: Double
+    /// 마커 이름표에 쓰는 팝업 이름
+    let name: String
 
     var body: some View {
-        PopupLocationMapView(latitude: latitude, longitude: longitude)
+        PopupLocationMapView(latitude: latitude, longitude: longitude, name: name)
             .frame(height: PopupLocationMapView.height)
             .clipShape(RoundedRectangle(cornerRadius: PopupDetailLayout.mapCornerRadius))
             .accessibilityHidden(true)

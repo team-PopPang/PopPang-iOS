@@ -2,7 +2,7 @@
 
 - 프로젝트: PopPang-iOS
 - 브랜치: `feat/popup-detail-v2` (`origin/develop` `21ebbd9`에서 땀). 스펙은 `dd54a45`에서 쓰기 시작했어요
-- 상태: 구현 중 (2026-12-09, 12/13단계 완료). 9단계 Figma 시안 반영(D-16 · D-17), 데모 화면 스택(D-19), 10단계 Noto Sans KR 글자 맞추기(D-20 · D-21 · D-22)에 이어 11단계 Figma 배치 통일(D-23 · D-25)과 "운영 중" 배지 숨김(D-24), 12단계 화면 코드 구조체 분리(D-26), 13단계 전체 화면 사진 보기 옮기기(Q8 · D-27)까지 커밋했어요. 7단계는 실기기 확인만 남았어요
+- 상태: 구현 중 (2026-12-22, 13/14단계 완료). 9단계 Figma 시안 반영(D-16 · D-17), 데모 화면 스택(D-19), 10단계 Noto Sans KR 글자 맞추기(D-20 · D-21 · D-22)에 이어 11단계 Figma 배치 통일(D-23 · D-25)과 "운영 중" 배지 숨김(D-24), 12단계 화면 코드 구조체 분리(D-26), 13단계 전체 화면 사진 보기 옮기기(Q8 · D-27)까지 커밋했고 #168로 develop에 들어갔어요. 14단계 시안 순서 · 마커 맞추기(D-28)는 `feature/#174` 브랜치에서 구현해 커밋했어요. 7단계는 실기기 확인만 남았어요
 - 작성일: 2026-12-08
 - 출처: 사용자 요청(2026-12-08) "global planning2스킬로 기획해서 spec라는폴더를 이플젝루트에두고 그폴더에 기획만들어줄래", 첨부 디자인 "팝업 상세 v2 (개선안)", 팀 슬랙 대화(서버 · Android 답변)
 - 같은 내용: `tech-spec.html`
@@ -22,15 +22,15 @@ develop `dd54a45`와 Android main `7cef3a8` 기준이에요.
 장소 · 기간          ~ 주소 줄 · 기간 ~ 표기
 운영 시간            + 운영 중 판정 (배지는 숨김)
 지도                 + 미리보기 · 네이버지도 길찾기
-팝업 소개            + 추천 대상 카드 (값이 올 때만)
 SNS · 홈페이지       ~ 출처 버튼 1개
+팝업 소개            + 추천 대상 카드 (값이 올 때만)
 이런 팝업은 어때요?  + 더보기
 이 근처 다른 팝업    + 섹션 · 더보기
 공유 · 찜            그대로
 ```
 
 - 공유 · 찜 · 조회 기록과 로딩 방식(스켈레톤, 실패 시 자동 재시도)은 그대로예요. 스켈레톤 모양만 새 배치에 맞춰요.
-- 크기 · 아이콘 · 하단 공유 막대 모양은 Figma 시안 「팝업 상세 v2 (개선안)」(2432:8829)을 따라요(D-16). 글자도 시안과 같은 Noto Sans KR이고, 크기 · 굵기 · 행간 · 자간 · 색이 시안 값이에요(D-20 · D-21 · D-22). 여백 · 모서리 · 테두리 · 띠 색까지 시안 값이에요(D-23).
+- 크기 · 아이콘 · 하단 공유 막대 모양은 Figma 시안 「팝업 상세 v2 (개선안)」(2432:8829)을 따라요(D-16). 글자도 시안과 같은 Noto Sans KR이고, 크기 · 굵기 · 행간 · 자간 · 색이 시안 값이에요(D-20 · D-21 · D-22). 여백 · 모서리 · 테두리 · 띠 색까지 시안 값이에요(D-23). 섹션 순서와 지도 마커는 2026-12-22 시안을 따라요(D-28).
 - 추천 대상 카드는 서버가 값을 줄 때만 보여요. 지금 상세 응답에는 이 값이 없어서 처음에는 안 보여요.
 
 ### ② "운영 중"은 서울 시간으로 판정하지만, 배지는 지금 숨겨요
@@ -66,8 +66,8 @@ SNS · 홈페이지       ~ 출처 버튼 1개
 - 장소 (주소 줄): 도로명 한 줄 + 복사 → *지번 + 다르면 도로명 (Q3) (복사는 도로명 그대로)
 - 기간 · 시간 (아이콘 줄): yy.MM.dd - yy.MM.dd → *yy.MM.dd ~ yy.MM.dd (HH:mm – HH:mm, 운영 중 배지는 숨김)
 - 지도 (장소 아래): 없음 → *지도 미리보기 + 길찾기 (네이버지도)
-- 소개 (구분 띠 아래): 본문만 → *팝업 소개 + 추천 대상 카드 (카드는 값이 올 때만)
-- SNS (소개 아래): SNS / 홈페이지 · 인스타 버튼 → *SNS · 홈페이지 · 출처 버튼 1개 (인스타그램 · X · 홈페이지)
+- SNS (구분 띠 아래): SNS / 홈페이지 · 인스타 버튼 → *SNS · 홈페이지 · 출처 버튼 1개 (인스타그램 · X · 홈페이지)
+- 소개 (SNS 아래): 본문만 → *팝업 소개 + 추천 대상 카드 (카드는 값이 올 때만)
 - 비슷한 팝업 (가로 카드): 이런 팝업은 어때? → *이런 팝업은 어때요? + 더보기 (카드에 칩 · 기간)
 - 근처 팝업 (가로 카드): 없음 → *이 근처 다른 팝업 + 더보기 (최대 10개)
 
@@ -133,6 +133,7 @@ instaPostUrl 하나 → 출처 버튼 1개
 - 화면 모양은 Figma 시안(2432:8829)을 따르고, 시안의 선 아이콘을 V2 모듈에 넣어요. 지구본만 쓰지 않아요(D-16).
 - 상세 화면 글자는 시안과 같은 Noto Sans KR로 그리고, 크기 · 굵기 · 행간 · 자간 · 색을 시안 값으로 맞춰요(D-20 · D-21 · D-22). 다른 화면 글자는 그대로예요.
 - 여백 · 모서리 · 테두리 · 띠 색도 시안 값으로 맞추고, 팝업 이름은 두 줄이어도 줄 높이가 시안(36)과 같게 그려요(D-23).
+- SNS 섹션을 소개 위로 옮기고, 지도 마커를 시안의 가게 동그라미와 이름표로 바꿔요(D-28).
 
 이번에 하지 않아요.
 
@@ -168,7 +169,7 @@ Q1~Q7은 2026-12-08 체크리스트를 승인할 때 모두 추천대로 정했�
 - **본 앱의 지도 미리보기**: V2 Demo는 앱과 같은 지도 키 · 번들 ID로 시뮬레이터에서 지도와 마커가 그려지는 것을 봤어요. 본 앱은 로그인해야 상세에 갈 수 있어서 화면으로 보지 못했어요. 7단계 기기 확인에서 봐요.
 - **좌표 범위**: Android는 위도 -90~90, 경도 -180~180, (0,0) 제외로 검사해요. 네이버 문서는 위도 31.43~44.35, 경도 122.37~132.00이라고 적었어요. 범위 밖 좌표면 네이버지도 길찾기가 실패할 수 있어요.
 - **시안 아이콘의 출처**: Figma 시안(2432:8829)의 선 아이콘은 오픈소스 Lucide 아이콘(ISC 라이선스)과 모양이 같아요. 디자이너가 다른 출처에서 가져왔다면 라이선스가 달라질 수 있어요. 디자이너에게 출처를 확인해요.
-- **시안과 다른 값**: 글자 · 여백 · 모서리 · 테두리 · 색은 시안과 같아요(D-20 · D-21 · D-22 · D-23). 시안을 따르지 않은 곳은 네 군데예요. SNS 줄은 시안 프레임 폭이 370이라 버튼이 화면 오른쪽 끝에서 40 떨어져 있는데, 다른 섹션처럼 20만 띄워요. 대표 이미지 · 포스터 자리의 색과 "[팝업 대표 이미지]" 글자는 시안의 자리표시라 그리지 않아요. 뒤로가기 버튼은 상단 바 왼쪽에 있어 가로 위치(16)는 같지만, 시안 프레임에는 상태 표시줄이 없어 세로 위치(24)는 맞출 수 없어요. 시안의 "운영 중" 배지는 D-24로 숨겨요.
+- **시안과 다른 값**: 글자 · 여백 · 모서리 · 테두리 · 색은 시안과 같아요(D-20 · D-21 · D-22 · D-23). 시안을 따르지 않은 곳은 네 군데예요. SNS 줄은 시안 프레임 폭이 370이라 버튼이 화면 오른쪽 끝에서 40 떨어져 있는데, 다른 섹션처럼 20만 띄워요. 대표 이미지 · 포스터 자리의 색과 "[팝업 대표 이미지]" 글자는 시안의 자리표시라 그리지 않아요. 뒤로가기 버튼은 상단 바 왼쪽에 있어 가로 위치(16)는 같지만, 시안 프레임에는 상태 표시줄이 없어 세로 위치(24)는 맞출 수 없어요. 시안의 "운영 중" 배지는 D-24로 숨겨요. 12월 22일에 폭 390으로 그려 시안과 재 보니 상자 크기는 같고, 소수점 높이가 아래로 쌓여 맨 아래 카드 목록이 1.7pt 내려가 있어요. 글자 위치는 가장 큰 차이가 2.3pt예요.
 - **시안 글자 상자의 행간 설정**: 시안에서 행간이 "auto"인 글자 상자는 글자 크기의 약 1.2배 높이예요. Figma 설정 화면은 직접 보지 못했어요. 고정 행간 글자는 시안 그림과 앱 화면의 글자 위치가 0.5pt 안에서 같았어요. "auto" 글자는 같은 상자 안에서 앱 글자가 시안보다 아래에 있어요. 소개 제목(20pt)이 1.0pt, 추천 상자 제목(13pt)이 0.7pt예요. Figma가 "auto" 상자 안에 글자를 놓는 기준을 확인하지 못해 아직 맞추지 않았어요(11단계 남은 항목).
 - **앱 용량**: Noto Sans KR 가변 글꼴 파일(10.4MB)이 앱에 한 번 들어가요. zip 최고 압축으로 5.3MB여서 App Store 내려받기 크기는 그보다 적게 늘 것으로 봐요. 실제 App Store 크기는 재지 않았어요. 글꼴을 쓰는 글자만 남겨 줄이는 일은 후속 작업이에요(D-20).
 - **지도 미리보기를 눌렀을 때**: 디자인 의도를 몰라요. Android는 동작이 없어서 iOS도 동작을 두지 않아요. 디자이너에게 확인해요.
@@ -561,7 +562,7 @@ case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
 | D-13 | 추천 대상 문구는 받은 그대로 한 덩어리로 보여 주고 줄바꿈만 살려요. 한 덩어리 부분은 대체됨: D-23 | 문구 형식(글머리표 포함 여부)을 아직 몰라요. Android도 같아요 |
 | D-14 | 새 문구는 상세 화면 문구 목록에 ko · en · ja로 넣고, en · ja는 검토 전으로 표시해요 | 다국어 문구 규칙이에요 |
 | D-15 | 새 상세 화면은 새 모듈 `PopupDetailFeatureV2`에 두고 MainTab이 이 모듈을 써요. 기존 `PopupDetailFeature`는 develop 상태로 되돌려 남기고 앱에서 쓰지 않아요. 타입 이름은 그대로이고 타깃 · 번들 ID에만 V2(`.v2`)를 붙여요 | 정한 사람: 사용자(2026-12-08 요청 "팝업상세모듈 지금꺼 두고 v버전 높인 새로운 모듈 하나만들어서 진행해"). 홈 · 달력 · 지도 · 인증 · 온보딩의 V2 모듈과 같은 방식이라, 문제가 생기면 MainTab 의존성만 되돌리면 돼요 |
-| D-16 | 상세 화면 모양은 Figma 시안 「팝업 상세 v2 (개선안)」(2432:8829)을 따라요. 아이콘은 시안의 선 아이콘 9개를 V2 모듈 에셋으로 넣고, 지구본은 쓰지 않아요(웹 주소 출처는 DSKit 집 모양 `homepage`). 색은 앱 브랜드 색(#FF7A00)을 그대로 쓰고, DSKit 토큰에 없는 값은 가장 가까운 토큰으로 그려요. 지도 미리보기는 임시 주황 핀을 쓰고 핀 몸통이 지도 한가운데에 오게 맞춰요. 색 부분은 대체됨: D-17 | 정한 사람: 사용자(2026-12-09 요청 "피그마 확인해서 상세페이지 디자인 다른부분 이걸로 참고해서 반영해 … 지구본만없게", "아이콘들도 다르고 … 더보기모양도 다르고", "지도에서 마커가 가운데가야하는데"). 계획의 Q1~Q3(홈페이지 아이콘, 브랜드 색, 가까운 토큰)은 승인 때 추천을 채택했어요. DSKit을 바꾸지 않아 다른 화면에 영향이 없어요 |
+| D-16 | 상세 화면 모양은 Figma 시안 「팝업 상세 v2 (개선안)」(2432:8829)을 따라요. 아이콘은 시안의 선 아이콘 9개를 V2 모듈 에셋으로 넣고, 지구본은 쓰지 않아요(웹 주소 출처는 DSKit 집 모양 `homepage`). 색은 앱 브랜드 색(#FF7A00)을 그대로 쓰고, DSKit 토큰에 없는 값은 가장 가까운 토큰으로 그려요. 지도 미리보기는 임시 주황 핀을 쓰고 핀 몸통이 지도 한가운데에 오게 맞춰요. 색 부분은 대체됨: D-17. 지도 핀 부분은 대체됨: D-28 | 정한 사람: 사용자(2026-12-09 요청 "피그마 확인해서 상세페이지 디자인 다른부분 이걸로 참고해서 반영해 … 지구본만없게", "아이콘들도 다르고 … 더보기모양도 다르고", "지도에서 마커가 가운데가야하는데"). 계획의 Q1~Q3(홈페이지 아이콘, 브랜드 색, 가까운 토큰)은 승인 때 추천을 채택했어요. DSKit을 바꾸지 않아 다른 화면에 영향이 없어요 |
 | D-17 | 공유 버튼 배경과 주소 · 기간 · 운영 시간 아이콘은 시안의 진한 주황(#E8590C)으로 칠해요. 이 색은 DSKit 토큰 `PPColor.brandStrong`으로 더하고, 다른 화면의 `brand`(#FF7A00)는 그대로 둬요 | 정한 사람: 사용자(2026-12-09 "친구한테 공유하기 색상이 피그마는 더진한주황인데 시뮬은 조금 밝은 주황같은이유" 뒤 계획 승인, 범위는 추천대로 버튼과 아이콘). 화면 코드에 hex 색을 쓰지 않는 규칙이라 토큰을 먼저 더했어요. 값만 더해서 다른 화면 색은 바뀌지 않아요 |
 | D-18 | 상세 화면 글자는 앱 글꼴(S-Core Dream)과 DSKit 글자 크기 · 굵기를 그대로 쓰고, 행간과 자간만 시안 값으로 맞춰요. 자간은 글자 크기의 -1%(팝업 이름만 -2%)예요. 행간은 시안에 pt 값이 있는 글자(팝업 이름 36, 주소 · 기간 · 시간 23, 보조 주소 · 카드 기간 20, 소개 본문 26, 추천 항목 22, 카드 이름 24)는 그 값을, "auto"인 글자는 글꼴 고유 줄 높이를 써요. V2 모듈의 `PopupDetailText`에 모으고 DSKit 기본값(행간 1.4배, 자간 +2%)은 바꾸지 않아요. 대체됨: D-20 · D-21 · D-22 | 정한 사람: 사용자(2026-12-09 "자간행간 폰트도 피그마랑 같은지봐" 뒤 계획 승인, Q1 글꼴은 추천대로 S-Core Dream 유지). DSKit 기본값을 바꾸면 앱 모든 화면 글자가 함께 바뀌어서 V2 안에만 뒀어요 |
 | D-19 | 데모 앱은 데모 전용 스택(`PopupDetailDemoFeature`)으로 상세의 더보기 · 카드 선택 delegate를 받아 더보기 목록과 카드 상세를 쌓아요. 가짜 client는 데모 전체가 하나를 함께 써서 `-demoDetail failed`는 처음 연 상세의 첫 요청만 실패해요 | 정한 사람: 사용자(2026-12-09 "더보기 누르면 왜아무반응없니" 뒤 계획 승인). 앱의 탭 공통 스택(`MainTabFeature`)과 같은 delegate를 받아 상세 모듈 코드는 바꾸지 않아요 |
@@ -573,6 +574,7 @@ case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
 | D-25 | 시안에서 행간이 "auto"인 글자(섹션 제목 · 칩 · 배지 · 더보기 · 길찾기 · 공유 · 찜 수 등 11개 역할)는 크기의 약 5.6%만큼 위로 옮겨 그려요(`PopupDetailText.glyphOffset`). 글상자 크기는 그대로예요. 고정 행간 글자는 옮기지 않아요 | 정한 사람: 사용자(2026-12-09 "글자크기, 자간, 행간, 폰트, 버튼크기 등등 정확히 일치하지 않는 부분이있어서 … 맞추고"). Figma는 auto 글자를 글꼴의 OS/2 typo 지표(위 0.88, 아래 0.12)로, iOS는 hhea 지표(위 1.16, 아래 0.288)로 글상자에 놓아요. 그래서 "팝업 소개"(20pt)가 약 1pt, 공유 버튼 글자(18pt)가 0.9pt, "이런 분께 추천해요"(13pt)가 0.7pt 시안보다 아래에 있었어요. 고정 행간인 소개 본문 · 주소 줄은 시안과 같은 높이였어요 |
 | D-26 | 상세 화면을 그리는 코드는 섹션 · 줄 · 버튼 · 배지까지 모두 `struct ...: View`로 나눠요. `some View`를 돌려주는 계산 프로퍼티 · 함수와 `@ViewBuilder` 프로퍼티는 쓰지 않아요. 하위 view는 `body`에서 읽는 값과 `onXxx` closure만 받아요. 아이콘 함수도 `PopupDetailIconImage` 구조체로 바꿨어요. 화면 모양은 그대로예요 | 정한 사람: 사용자(2026-12-09 "버튼같은거 따로 구조체로 만들고 섹션별로 구조체로분리하고. 변수나 함수로 뷰를 만드는건금지야", 아이콘 함수 · 문서 기록은 추천대로 승인). 같은 기준을 팀 문서(`tca-feature.md` "하위 view 나누기", `swiftstyle.md`, `AGENTS.md`)에 적었어요. 근거는 [SwiftUI Diffing 글](https://indextrown.github.io/SwiftUI-diff/)이에요 |
 | D-27 | 기존 상세 모듈의 전체 화면 사진 보기(#166, `PopupPhotoViewer` · `ZoomableRemoteImage`)를 V2 모듈로 옮겨요. 대표 이미지 사진을 누르면 `fullScreenCover`로 열고, 사진 위치(`selectedIndex`)는 대표 이미지와 뷰어가 함께 써요. 열림 상태는 화면 전용이라 대표 이미지 섹션의 `@State`에 둬요. 뷰어 위쪽 막대 · 닫기 버튼은 D-26에 맞춰 구조체로 나눴어요. 기존 모듈은 그대로 두고, 사진 보기 브랜치(`feature/popup-detail-photo-viewer`)와 그 워크트리는 지웠어요 | 정한 사람: 사용자(2026-12-09, Q8). Reducer · 화면 전환(Path · Destination)을 바꾸지 않으려고 섹션 안에서 열어요. 기존 모듈과 같은 방식이라 좌우 넘기기와 사진 누르기가 함께 동작해요 |
+| D-28 | 12월 22일에 다시 받은 시안(2432:8829)과 달랐던 곳을 시안대로 바꿔요. 섹션 순서는 방문 정보 → SNS → 소개 → 카드 목록이에요. 회색 띠는 방문 정보 아래 16, SNS 아래 8이고, 소개와 카드 목록 사이에는 없어요. 지도 마커는 시안 마커(2623:5528: 테두리 #F04438 동그라미 30, 가게 아이콘, 이름표)로 바꾸고, 동그라미 가운데가 팝업 위치를 가리켜요. 동그라미와 이름표를 합친 마커 전체는 지도 한가운데에 둬요. 뒤로가기 아이콘은 #1A1A1A, 복사 아이콘은 #555555, 빈 하트는 시안 아이콘이에요. 채운 하트는 시안에 없어서 DSKit 이미지를 그대로 써요. 이름표 최대 너비 160은 시안에 없는 값이고, 넘치면 "…"로 줄여요 | 정한 사람: 사용자(2026-12-22 "피그마 있는 그대로해라고 팝업상세화면", 계획 승인 "응 진행해"). 노드 번호로 보면 시안에서 소개 섹션이 SNS 아래로 옮겨졌고, 마커는 뒤에 더해졌어요. 띠 두 개가 붙은 것은 섹션을 옮기고 남은 것일 수 있지만, 시안 그대로 그려요. "운영 중" 배지 숨김(D-24), 집 모양 홈페이지 아이콘(D-16), SNS 줄 오른쪽 여백 20(D-23)은 그대로예요 |
 
 ### 질문
 
@@ -830,6 +832,20 @@ case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
 - [x] 앱과 데모를 빌드하고 시뮬레이터에서 눌러 봐요. 확인: V2 Demo 빌드 명령(iPhone 17) `** BUILD SUCCEEDED **` 종료 코드 0, `PopPangApp` 빌드 명령(iPhone 17) 종료 코드 0. 눈 확인: Device Hub 시뮬레이터(iPhone 17)에서 대표 이미지를 누르면 검은 전체 화면 뷰어가 "1 / 2"로 열렸고, 왼쪽으로 밀면 "2 / 2"로 넘어갔고, 두 번 탭하면 확대됐어요. 닫으면 대표 이미지가 "2 / 2"에 남았고, 사진 위에서 시작한 세로 스크롤도 그대로 됐어요
 - [x] 사진 보기 브랜치를 지워요. 확인: `orca worktree rm --worktree branch:feature/popup-detail-photo-viewer --delete-branch` 결과 `removed: true`, `git push origin --delete feature/popup-detail-photo-viewer` 결과 `[deleted]`, `git ls-remote --heads origin feature/popup-detail-photo-viewer` 결과 0줄, 세 명령 모두 종료 코드 0. 지우기 전에 그 브랜치에 미커밋 변경이 없고 내용이 `21ebbd9`(#166)와 같은 것을 `git diff 21ebbd9 HEAD`로 봤어요
 
+### 14. 시안 순서 · 지도 마커 맞추기 (D-28)
+
+대상: V2 모듈 `PopupDetailFeatureView.swift`, `PopupDetailSkeletonView.swift`, `Sections/PopupDetailStyle.swift`, `Sections/PopupLocationMapView.swift`, `Sections/PopupVisitInfoSection.swift`, `Resources/Assets.xcassets/Icon`(아이콘 2개), `Tests/PopupDetailTextTests.swift` / `Docs/architecture/design-system.md`, `Docs/development/testing.md`, 이 테크 스펙
+
+건드리지 않을 것: 기존 상세 모듈 `PopupDetailFeature`, Reducer · State · Action, 화면 전환(Path · Destination), API · DTO, 모듈 의존성, Tuist 설정
+
+완료 조건: V2 상세 테스트, V2 Demo 빌드, `PopPangApp` 빌드가 모두 종료 코드 0이고, 폭 390으로 그린 화면의 섹션 순서와 띠가 시안과 같아요
+
+- [x] 섹션을 방문 정보 → SNS → 소개 → 카드 목록 순서로 바꾸고 띠를 방문 정보 아래 16, SNS 아래 8로 둬요(D-28). 눈 확인: 시안과 같은 내용을 넣어 폭 390으로 그린 그림에서 띠가 852.3~868.3, 957.3~965.3이에요(시안 852~868, 957~965)
+- [x] 임시 주황 핀을 시안 마커로 바꾸고 마커 뒤 지도 기호를 숨겨요(D-28). 확인: `지도_마커는_이름_길이와_상관없이_시안_높이다` · `지도_마커_이름표는_글자_너비에_맞춘다` · `지도_마커는_동그라미_가운데가_팝업_위치를_가리킨다` 통과. 첫 실행은 배율 2에서 그림 높이가 73.5로 올림돼 실패했고, 배율 3으로 재서 통과했어요. push 전 리뷰에서 뷰가 화면에 붙기 전 배율로 그린 마커가 흐리게 남을 수 있다고 해서, 배율을 SwiftUI 환경값으로 받고 바뀌면 다시 그려요(`지도_마커는_화면_배율이_바뀌면_다시_그린다` 통과). 눈 확인: Demo 지도에서 마커가 가운데에 있고 뒤로 지도 기호가 비치지 않아요
+- [x] 뒤로가기 · 복사 아이콘 색과 빈 하트 아이콘을 시안대로 바꿔요(D-28). 눈 확인: Demo 화면에서 세 아이콘을 봤어요
+- [x] 로딩 자리 화면을 새 배치에 맞춰요. 눈 확인: 폭 390으로 그린 그림에서 사진 340, 주소 두 줄, 띠 16, SNS 줄 순서를 봤어요
+- [x] 테스트와 빌드를 돌려요. 확인: V2 상세 테스트(iPhone 17e) 종료 코드 0, `** TEST EXECUTE SUCCEEDED **`, 42개 통과. V2 Demo 빌드와 `PopPangApp` 빌드 종료 코드 0
+
 ## 근거 1. iOS 코드 (develop `dd54a45`)
 
 <details>
@@ -939,7 +955,7 @@ Features MainTabFeature  ~ MainTabFeature · View  탭 공통 Path에 popupColle
                          ~ Project.swift · Dependencies (MainTab)  의존성 · import를 PopupDetailFeatureV2로 (D-15)
 Features DetailV2        + PopupDetailFeature · View  근처 목록 · 카드 · 더보기 delegate · 화면 전환 closure 없음
                          + 상세 섹션 뷰 · PopupPosterCard  대표 이미지 · 방문 정보 · 소개 · SNS · 카드 목록 · Figma 시안 모양 · 선 아이콘 (D-16) · 글자 역할 (D-21 · D-22)
-                         + PopupLocationMapView · ContainerView  NMFMapView, 제스처 끔, 임시 주황 핀 · pivot으로 핀 몸통을 가운데에
+                         + PopupLocationMapView · ContainerView  NMFMapView, 제스처 끔, 시안 마커(D-28) · pivot으로 마커 전체를 가운데에
                          + PopupOpenStatus · NaverMapLink  운영 중 판정 · nmap URL
                          + PopupDetailFormat  기간 · 카드 기간 · 운영 시간 표기
                          + PopupCollectionFeature · View  더보기 2열 목록, 중복 제거
@@ -1008,6 +1024,7 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 | `Sections/PopupVisitInfoSection.swift`(`showsOpenBadge`), `Sections/PopupDetailStyle.swift`(`glyphOffset`), `Tests/PopupDetailTextTests.swift`, `Demo/Sources/PopupDetailFeatureV2DemoApp.swift`(주석), `Docs/architecture/design-system.md` | 사용자가 "운영 중" 배지를 숨기라고 했고, 글자 크기 · 자간 · 행간까지 시안과 정확히 맞추라고 해서 auto 행간 글자 위치를 고쳤어요. 11단계에 넣었어요 | D-24 · D-25 |
 | `PopupDetailFeatureView.swift`, `PopupDetailSkeletonView.swift`, `Sections/` 파일 5개(`PopupDetailStyle` · `PopupVisitInfoSection` · `PopupHeroImageSection` · `PopupSourceSection` · `PopupCardListSection`), `AGENTS.md`, `Docs/architecture/tca-feature.md`, `Docs/development/swiftstyle.md` | 사용자가 변수 · 함수로 만든 뷰를 금지하고 버튼 · 섹션을 구조체로 나누라고 했고, 그 기준을 하네스에 적으라고 했어요. 12단계로 더했어요 | D-26 |
 | `Sources/Presentation/PopupPhotoViewer.swift`(새 파일), `Sources/Presentation/ZoomableRemoteImage.swift`(새 파일), `Sections/PopupHeroImageSection.swift`, `Resources/Localizable.xcstrings`(문구 2개) | 사용자가 사진 보기 브랜치를 없애고 그 기능을 이 브랜치로 가져오라고 했어요. 13단계로 더했어요 | D-27 |
+| `PopupDetailFeatureView.swift`, `PopupDetailSkeletonView.swift`, `Sections/PopupDetailStyle.swift`, `Sections/PopupLocationMapView.swift`, `Sections/PopupVisitInfoSection.swift`, `Resources/Assets.xcassets/Icon`(`detail_heart` · `detail_store`), `Tests/PopupDetailTextTests.swift`, `Docs/architecture/design-system.md`, `Docs/development/testing.md` | 사용자가 시안과 다시 비교해 다른 곳을 시안대로 고치라고 했어요. 14단계로 더했어요 | D-28 |
 
 **10단계에서 더한 파일** (`2e3b4aa`, D-20 · D-21 · D-22)
 
@@ -1022,6 +1039,12 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 - 테스트: `Projects/Features/PopupDetailFeatureV2/Tests/PopupDetailTextTests.swift`
 - 문서: `Docs/architecture/design-system.md`
 - 새 파일은 없어요.
+
+**14단계에서 더하고 고친 파일** (D-28)
+
+- 새 파일: `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_heart.imageset/Contents.json`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_heart.imageset/detail_heart.svg`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_store.imageset/Contents.json`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_store.imageset/detail_store.svg`
+- 고친 파일: `PopupDetailFeatureView.swift`, `PopupDetailSkeletonView.swift`, `Sections/PopupDetailStyle.swift`, `Sections/PopupLocationMapView.swift`, `Sections/PopupVisitInfoSection.swift`, `Tests/PopupDetailTextTests.swift`
+- 문서: `Docs/architecture/design-system.md`(아이콘 목록), `Docs/development/testing.md`(테스트 수)
 
 **13단계에서 더하고 고친 파일** (D-27)
 
@@ -1141,6 +1164,7 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 - 2026-12-09: 사용자 요청으로 글자 위치를 옮긴 뒤 나머지 버튼 · 칩 · 배지를 시뮬레이터 스크린샷으로 다시 쟀어요. 크기는 모두 시안과 같고 글자 위치 차이는 0.7pt 이하라 코드는 바꾸지 않았어요.
 - 2026-12-09: 사용자 승인으로 12단계(D-26)를 더해 상세 화면의 변수 · 함수 뷰와 버튼을 모두 구조체로 나눴어요. 테스트 38개, Demo · 앱 빌드가 모두 종료 코드 0이고, 바꾸기 전 코드로 지은 Demo와 스크린샷을 픽셀로 비교해 화면이 같은 것을 확인했어요. 같은 기준을 `AGENTS.md` · `tca-feature.md` · `swiftstyle.md`에 적었어요.
 - 2026-12-09: 사용자가 Q8을 옮기기로 정해 13단계(D-27)를 더했어요. 기존 모듈의 전체 화면 사진 보기를 V2로 옮기고, 사진 보기 브랜치와 hatchetfish 워크트리 · 원격 브랜치를 지웠어요. 테스트 38개, Demo · 앱 빌드가 모두 종료 코드 0이고, 시뮬레이터에서 열기 · 넘기기 · 확대 · 닫기를 눌러 봤어요.
+- 2026-12-22: 사용자가 시안(2432:8829)과 다시 비교해 고치라고 해서 14단계(D-28)를 더했어요. 섹션 순서 · 띠 · 지도 마커 · 아이콘 색 · 빈 하트 · 로딩 자리 화면을 맞췄어요. push 전 리뷰 지적으로 마커를 화면 배율에 맞춰 다시 그리게 했어요. 테스트 42개, Demo · 앱 빌드가 모두 종료 코드 0이에요. 시안과 같은 내용을 넣고 폭 390으로 그려 상자와 글자 위치를 픽셀로 비교했어요. 비교용 코드는 지웠어요.
 
 ### 버전 히스토리
 
@@ -1159,5 +1183,6 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 | 2026-12-09 | D-23 · D-24 · D-25 · 11단계(Figma 배치 통일, 운영 중 배지 숨김, auto 행간 글자 위치) 추가 |
 | 2026-12-09 | D-26 · 12단계(화면 코드 구조체 분리, 뷰 작성 기준 문서화) 추가 |
 | 2026-12-09 | Q8 결정, D-27 · 13단계(전체 화면 사진 보기를 V2로 옮김) 추가 |
+| 2026-12-22 | D-28 · 14단계(시안 순서 · 띠 · 지도 마커 · 아이콘 맞추기) 추가 |
 
 </details>

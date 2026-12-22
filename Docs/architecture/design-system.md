@@ -27,7 +27,7 @@
 
 Figma 같은 디자인 원본이 없다. 그래서 토큰의 역할과 단계는 2026-10-09 기준 화면 코드에서 많이 쓰는 값으로 정했다.
 
-화면 하나 단위로는 Figma 시안을 따르는 화면이 있다. 팝업 상세(`PopupDetailFeatureV2`)는 Figma 「팝업 상세 v2 (개선안)」(파일 `asdKpjfFHPVtvKvDT3mMLs`, 노드 2432:8829)을 따른다. 시안의 진한 주황은 `brandStrong` 토큰으로 더했다. 글자와 배치는 시안과 똑같이 그린다. 글꼴은 시안의 Noto Sans KR이고, 시안 전용 글자색 · 크기 · 행간과 토큰에 없는 여백 · 모서리 · 테두리 · 띠 색은 토큰에 더하지 않고 그 모듈의 `PopupDetailStyle.swift`(`PopupDetailText` · `PopupDetailColor` · `PopupDetailLayout`)에 모은다. 시안은 테두리 두께도 크기에 넣으므로 테두리는 안쪽으로 그린다(`strokeBorder`). 시안의 선 아이콘(뒤로 · 눈 · 핀 · 달력 · 시계 · 복사 · 길찾기 · › · 인스타그램)은 DSKit이 아니라 그 모듈의 `Resources/Assets.xcassets/Icon`에 템플릿 이미지로 있다. 다른 화면에서도 쓰게 되면 DSKit으로 옮긴다.
+화면 하나 단위로는 Figma 시안을 따르는 화면이 있다. 팝업 상세(`PopupDetailFeatureV2`)는 Figma 「팝업 상세 v2 (개선안)」(파일 `asdKpjfFHPVtvKvDT3mMLs`, 노드 2432:8829)을 따른다. 시안의 진한 주황은 `brandStrong` 토큰으로 더했다. 글자와 배치는 시안과 똑같이 그린다. 글꼴은 시안의 Noto Sans KR이고, 시안 전용 글자색 · 크기 · 행간과 토큰에 없는 여백 · 모서리 · 테두리 · 띠 색은 토큰에 더하지 않고 그 모듈의 `PopupDetailStyle.swift`(`PopupDetailText` · `PopupDetailColor` · `PopupDetailLayout`)에 모은다. 시안은 테두리 두께도 크기에 넣으므로 테두리는 안쪽으로 그린다(`strokeBorder`). 시안의 선 아이콘(뒤로 · 눈 · 핀 · 달력 · 시계 · 복사 · 길찾기 · › · 인스타그램 · 빈 하트 · 가게)은 DSKit이 아니라 그 모듈의 `Resources/Assets.xcassets/Icon`에 템플릿 이미지로 있다. 다른 화면에서도 쓰게 되면 DSKit으로 옮긴다.
 
 ## 색
 

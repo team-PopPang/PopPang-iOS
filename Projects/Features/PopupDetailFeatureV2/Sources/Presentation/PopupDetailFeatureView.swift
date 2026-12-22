@@ -5,7 +5,7 @@ import DSKit
 import SwiftUI
 import UIKit
 
-/// 팝업 상세 화면. 섹션은 디자인 순서대로 대표 이미지, 이름, 방문 정보, 소개, SNS, 카드 목록이고 하단에 공유 · 찜 막대가 붙는다.
+/// 팝업 상세 화면. 섹션은 디자인 순서대로 대표 이미지, 이름, 방문 정보, SNS, 소개, 카드 목록이고 하단에 공유 · 찜 막대가 붙는다.
 ///
 /// 카드 선택 · 더보기 · 비활성화 완료는 모두 `store` action으로 보내고, 상세를 연 스택이 delegate를 받아 화면을 바꾼다.
 public struct PopupDetailFeatureView: View {
@@ -115,6 +115,9 @@ private struct PopupDetailContentView: View {
     let onMore: (PopupCollectionKind) -> Void
 
     var body: some View {
+        let showsIntro = PopupIntroSection.isVisible(detail)
+        let showsCardLists = relatedPopupList.isEmpty == false || nearbyPopupList.isEmpty == false
+
         GeometryReader { proxy in
             ZStack(alignment: .bottom) {
                 ScrollView(showsIndicators: false) {
@@ -137,24 +140,30 @@ private struct PopupDetailContentView: View {
                             .padding(.top, PPSpacing.s12)
                             .padding(.bottom, PopupDetailLayout.visitInfoBottomPadding)
 
-                        if PopupIntroSection.isVisible(detail) {
-                            PopupDetailSectionBand()
+                        // 띠는 시안처럼 방문 정보 아래(16)와 SNS 아래(8)에만 둔다. 소개와 카드 목록 사이에는 여백만 있다 (D-28).
+                        if detail.sourceLink != nil || showsIntro || showsCardLists {
+                            PopupDetailSectionBand(height: PopupDetailLayout.visitInfoBandHeight)
+                        }
+
+                        if let sourceLink = detail.sourceLink {
+                            PopupSourceSection(link: sourceLink)
+                                .padding(.horizontal, PopupDetailLayout.horizontalPadding)
+                                .padding(.top, PopupDetailLayout.sourceTopPadding)
+                                .padding(.bottom, PopupDetailLayout.sourceBottomPadding)
+
+                            if showsIntro || showsCardLists {
+                                PopupDetailSectionBand()
+                            }
+                        }
+
+                        if showsIntro {
                             PopupIntroSection(detail: detail)
                                 .padding(.horizontal, PopupDetailLayout.horizontalPadding)
                                 .padding(.top, PopupDetailLayout.introTopPadding)
                                 .padding(.bottom, PopupDetailLayout.introBottomPadding)
                         }
 
-                        if let sourceLink = detail.sourceLink {
-                            PopupDetailSectionBand()
-                            PopupSourceSection(link: sourceLink)
-                                .padding(.horizontal, PopupDetailLayout.horizontalPadding)
-                                .padding(.top, PopupDetailLayout.sourceTopPadding)
-                                .padding(.bottom, PopupDetailLayout.sourceBottomPadding)
-                        }
-
-                        if relatedPopupList.isEmpty == false || nearbyPopupList.isEmpty == false {
-                            PopupDetailSectionBand()
+                        if showsCardLists {
                             PopupCardListsSection(
                                 relatedPopupList: relatedPopupList,
                                 nearbyPopupList: nearbyPopupList,
@@ -192,7 +201,7 @@ private struct PopupDetailContentView: View {
     }
 }
 
-/// 비슷한 팝업과 근처 팝업. 둘 중 하나라도 있을 때만 부르고, 위에 구분 띠를 하나 둔다. 두 섹션 사이에는 띠 없이 여백만 둔다 (R12, R13).
+/// 비슷한 팝업과 근처 팝업. 둘 중 하나라도 있을 때만 부른다. 두 섹션 사이에는 띠 없이 여백만 둔다 (R12, R13).
 /// 시안은 섹션마다 위아래 여백이 28이라 두 섹션 사이는 56이다 (2432:8920, 2432:8933).
 private struct PopupCardListsSection: View {
     let relatedPopupList: [Popup]
@@ -282,12 +291,14 @@ struct PopupDetailDivider: View {
     }
 }
 
-/// 섹션 사이의 굵은 회색 띠 (Figma 2432:8898)
+/// 섹션 사이의 굵은 회색 띠 (Figma 2432:8898). 방문 정보 아래 띠만 두 배로 두껍다.
 struct PopupDetailSectionBand: View {
+    var height: CGFloat = PopupDetailLayout.sectionBandHeight
+
     var body: some View {
         Rectangle()
             .fill(PopupDetailColor.sectionBand)
-            .frame(height: PopupDetailLayout.sectionBandHeight)
+            .frame(height: height)
     }
 }
 
@@ -343,7 +354,8 @@ private struct PopupShareButton: View {
     }
 }
 
-/// 찜 하트 버튼과 그 아래 찜 수. 찜했으면 주황 채운 하트다.
+/// 찜 하트 버튼과 그 아래 찜 수. 빈 하트는 시안 아이콘(2432:8950)이고, 찜했으면 주황 채운 하트다.
+/// 시안에 채운 하트가 없어서 채운 하트는 다른 화면과 같은 DSKit 이미지를 쓴다.
 private struct PopupFavoriteButton: View {
     let isFavorited: Bool
     let favoriteCount: Int
@@ -354,12 +366,17 @@ private struct PopupFavoriteButton: View {
     var body: some View {
         VStack(spacing: PPSpacing.s4 / 2) {
             Button(action: action) {
-                DSKitResource.image(isFavorited ? "favorite_fill" : "favorite")
-                    .renderingMode(.template)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(width: Self.heartSize, height: Self.heartSize)
-                    .foregroundStyle(isFavorited ? PPColor.brand : PPColor.textPrimary)
+                if isFavorited {
+                    DSKitResource.image("favorite_fill")
+                        .renderingMode(.template)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: Self.heartSize, height: Self.heartSize)
+                        .foregroundStyle(PPColor.brand)
+                } else {
+                    PopupDetailIconImage(icon: .heart, size: Self.heartSize)
+                        .foregroundStyle(PPColor.textPrimary)
+                }
             }
             .buttonStyle(PressableButtonStyle())
 
@@ -398,7 +415,7 @@ private struct PopupDetailBackButton: View {
     var body: some View {
         Button(action: action) {
             PopupDetailIconImage(icon: .back, size: Self.iconSize)
-                .foregroundStyle(PPColor.textPrimary)
+                .foregroundStyle(PopupDetailColor.backIcon)
                 .frame(width: Self.size, height: Self.size)
                 .background(Circle().fill(PPColor.background))
                 .applyShadow(color: PPColor.textStrong, alpha: 0.08, x: 0, y: 2, blur: 10)
