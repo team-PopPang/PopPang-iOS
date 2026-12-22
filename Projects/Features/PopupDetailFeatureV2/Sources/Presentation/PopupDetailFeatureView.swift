@@ -379,6 +379,7 @@ private struct PopupFavoriteButton: View {
                 }
             }
             .buttonStyle(PressableButtonStyle())
+            .accessibilityLabel(isFavorited ? Text("찜 해제", bundle: .module) : Text("찜하기", bundle: .module))
 
             Text(verbatim: "\(favoriteCount)")
                 .popupDetailText(.favoriteCount)

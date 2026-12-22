@@ -834,7 +834,7 @@ case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
 
 ### 14. 시안 순서 · 지도 마커 맞추기 (D-28)
 
-대상: V2 모듈 `PopupDetailFeatureView.swift`, `PopupDetailSkeletonView.swift`, `Sections/PopupDetailStyle.swift`, `Sections/PopupLocationMapView.swift`, `Sections/PopupVisitInfoSection.swift`, `Resources/Assets.xcassets/Icon`(아이콘 2개), `Tests/PopupDetailTextTests.swift` / `Docs/architecture/design-system.md`, `Docs/development/testing.md`, 이 테크 스펙
+대상: V2 모듈 `PopupDetailFeatureView.swift`, `PopupDetailSkeletonView.swift`, `Sections/PopupDetailStyle.swift`, `Sections/PopupLocationMapView.swift`, `Sections/PopupVisitInfoSection.swift`, `Resources/Assets.xcassets/Icon`(아이콘 2개), `Resources/Localizable.xcstrings`(찜 버튼 라벨), `Tests/PopupDetailTextTests.swift` / `Docs/architecture/design-system.md`, `Docs/development/testing.md`, 이 테크 스펙
 
 건드리지 않을 것: 기존 상세 모듈 `PopupDetailFeature`, Reducer · State · Action, 화면 전환(Path · Destination), API · DTO, 모듈 의존성, Tuist 설정
 
@@ -843,6 +843,7 @@ case showPopupCollection(kind: PopupCollectionKind, popups: [Popup])
 - [x] 섹션을 방문 정보 → SNS → 소개 → 카드 목록 순서로 바꾸고 띠를 방문 정보 아래 16, SNS 아래 8로 둬요(D-28). 눈 확인: 시안과 같은 내용을 넣어 폭 390으로 그린 그림에서 띠가 852.3~868.3, 957.3~965.3이에요(시안 852~868, 957~965)
 - [x] 임시 주황 핀을 시안 마커로 바꾸고 마커 뒤 지도 기호를 숨겨요(D-28). 확인: `지도_마커는_이름_길이와_상관없이_시안_높이다` · `지도_마커_이름표는_글자_너비에_맞춘다` · `지도_마커는_동그라미_가운데가_팝업_위치를_가리킨다` 통과. 첫 실행은 배율 2에서 그림 높이가 73.5로 올림돼 실패했고, 배율 3으로 재서 통과했어요. push 전 리뷰에서 뷰가 화면에 붙기 전 배율로 그린 마커가 흐리게 남을 수 있다고 해서, 배율을 SwiftUI 환경값으로 받고 바뀌면 다시 그려요(`지도_마커는_화면_배율이_바뀌면_다시_그린다` 통과). 눈 확인: Demo 지도에서 마커가 가운데에 있고 뒤로 지도 기호가 비치지 않아요
 - [x] 뒤로가기 · 복사 아이콘 색과 빈 하트 아이콘을 시안대로 바꿔요(D-28). 눈 확인: Demo 화면에서 세 아이콘을 봤어요
+- [x] 찜 버튼에 VoiceOver 라벨("찜하기" · "찜 해제")을 ko · en · ja로 넣어요. 눈 확인: 임시 테스트로 화면의 접근성 요소를 읽어, 고치기 전 `detail_heart` · `favorite_fill`이던 이름이 "찜하기" · "찜 해제"로 바뀐 것을 봤어요. 임시 테스트는 지웠어요
 - [x] 로딩 자리 화면을 새 배치에 맞춰요. 눈 확인: 폭 390으로 그린 그림에서 사진 340, 주소 두 줄, 띠 16, SNS 줄 순서를 봤어요
 - [x] 테스트와 빌드를 돌려요. 확인: V2 상세 테스트(iPhone 17e) 종료 코드 0, `** TEST EXECUTE SUCCEEDED **`, 42개 통과. V2 Demo 빌드와 `PopPangApp` 빌드 종료 코드 0
 
@@ -1043,7 +1044,7 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 **14단계에서 더하고 고친 파일** (D-28)
 
 - 새 파일: `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_heart.imageset/Contents.json`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_heart.imageset/detail_heart.svg`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_store.imageset/Contents.json`, `Projects/Features/PopupDetailFeatureV2/Resources/Assets.xcassets/Icon/detail_store.imageset/detail_store.svg`
-- 고친 파일: `PopupDetailFeatureView.swift`, `PopupDetailSkeletonView.swift`, `Sections/PopupDetailStyle.swift`, `Sections/PopupLocationMapView.swift`, `Sections/PopupVisitInfoSection.swift`, `Tests/PopupDetailTextTests.swift`
+- 고친 파일: `PopupDetailFeatureView.swift`, `PopupDetailSkeletonView.swift`, `Sections/PopupDetailStyle.swift`, `Sections/PopupLocationMapView.swift`, `Sections/PopupVisitInfoSection.swift`, `Projects/Features/PopupDetailFeatureV2/Resources/Localizable.xcstrings`(찜 버튼 라벨 2개), `Tests/PopupDetailTextTests.swift`
 - 문서: `Docs/architecture/design-system.md`(아이콘 목록), `Docs/development/testing.md`(테스트 수)
 
 **13단계에서 더하고 고친 파일** (D-27)
@@ -1165,6 +1166,7 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 - 2026-12-09: 사용자 승인으로 12단계(D-26)를 더해 상세 화면의 변수 · 함수 뷰와 버튼을 모두 구조체로 나눴어요. 테스트 38개, Demo · 앱 빌드가 모두 종료 코드 0이고, 바꾸기 전 코드로 지은 Demo와 스크린샷을 픽셀로 비교해 화면이 같은 것을 확인했어요. 같은 기준을 `AGENTS.md` · `tca-feature.md` · `swiftstyle.md`에 적었어요.
 - 2026-12-09: 사용자가 Q8을 옮기기로 정해 13단계(D-27)를 더했어요. 기존 모듈의 전체 화면 사진 보기를 V2로 옮기고, 사진 보기 브랜치와 hatchetfish 워크트리 · 원격 브랜치를 지웠어요. 테스트 38개, Demo · 앱 빌드가 모두 종료 코드 0이고, 시뮬레이터에서 열기 · 넘기기 · 확대 · 닫기를 눌러 봤어요.
 - 2026-12-22: 사용자가 시안(2432:8829)과 다시 비교해 고치라고 해서 14단계(D-28)를 더했어요. 섹션 순서 · 띠 · 지도 마커 · 아이콘 색 · 빈 하트 · 로딩 자리 화면을 맞췄어요. push 전 리뷰 지적으로 마커를 화면 배율에 맞춰 다시 그리게 했어요. 테스트 42개, Demo · 앱 빌드가 모두 종료 코드 0이에요. 시안과 같은 내용을 넣고 폭 390으로 그려 상자와 글자 위치를 픽셀로 비교했어요. 비교용 코드는 지웠어요.
+- 2026-12-23: 사용자 요청으로 찜 버튼의 VoiceOver 라벨을 14단계에 더했어요. en · ja 번역은 검토 전(`needs_review`)이에요.
 
 ### 버전 히스토리
 
@@ -1184,5 +1186,6 @@ Tuist                    ~ Package.swift (Tuist)  KakaoSDK 주석에 V2 모듈 �
 | 2026-12-09 | D-26 · 12단계(화면 코드 구조체 분리, 뷰 작성 기준 문서화) 추가 |
 | 2026-12-09 | Q8 결정, D-27 · 13단계(전체 화면 사진 보기를 V2로 옮김) 추가 |
 | 2026-12-22 | D-28 · 14단계(시안 순서 · 띠 · 지도 마커 · 아이콘 맞추기) 추가 |
+| 2026-12-23 | 14단계에 찜 버튼 VoiceOver 라벨 추가 |
 
 </details>
