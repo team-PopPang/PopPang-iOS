@@ -74,7 +74,21 @@ tuist version
 
 ### 1. 비밀 설정 파일 배치
 
-`Projects/App/Secrets.xcconfig`와 `GoogleService-Info.plist`는 저장소에 없다(`.gitignore`). 팀에서 받아 배치한다. 예전 `make download-privates` 타깃은 주석 처리되어 있다. 이 파일들의 내용을 문서나 로그에 옮기지 않는다.
+`Projects/App/Secrets.xcconfig`와 `GoogleService-Info.plist`는 저장소에 없다(`.gitignore`). 이 파일들의 내용을 문서나 로그에 옮기지 않는다.
+
+`Secrets.xcconfig`의 키는 AWS Secrets Manager의 `poppang/prod/ios`에 있다. AWS CLI와 jq를 설치하고 로그인한 뒤 `make secrets`로 받는다.
+
+```bash
+brew install awscli jq
+aws login        # 처음 한 번. 리전은 ap-northeast-2(서울)
+make secrets
+```
+
+- 값은 화면에 출력하지 않는다. `SWAGGER_ID`처럼 AWS에 없는 줄은 지우지 않고 남긴다.
+- AWS 키 이름 중 세 개는 iOS 이름으로 바꿔 넣는다. `NAVER_MAP_CLIENT_ID` → `NMFClientID`, `GOOGLE_CLIENT_ID` → `GIDClientID`, `GOOGLE_URL_SCHEME` → `GoogleURLScheme`이다. 나머지 `KAKAO_NATIVE_APP_KEY`, `ADMOB_APP_ID`, `ADMOB_NATIVE_AD_UNIT_ID`는 이름이 같다.
+- 시크릿을 읽을 권한이 없으면 `make secrets`가 실패하고 파일은 그대로 둔다.
+
+`GoogleService-Info.plist`는 AWS에 없으므로 팀에서 받아 `Projects/App/Resources/`에 둔다. 예전 `make download-privates` 타깃은 주석 처리되어 있다.
 
 ### 2. React Native 패키지
 
@@ -107,6 +121,7 @@ Makefile 타깃은 아래와 같다. `make`만 실행하면 `default: all`의 `a
 
 | 타깃 | 하는 일 |
 | --- | --- |
+| `make secrets` | AWS Secrets Manager의 `poppang/prod/ios`를 `Projects/App/Secrets.xcconfig`에 넣는다. [비밀 설정 파일 배치](#1-비밀-설정-파일-배치)를 본다. |
 | `make module-help` | 모듈 생성 사용법과 layer 목록을 출력한다. |
 | `make module LAYER=<layer> NAME=<Name>` | `tuist scaffold`로 모듈을 만든다. feature는 `INTERFACE=true`를 줄 수 있다. 주의할 점은 [모듈 구조](../architecture/modules.md#새-모듈-만들기)를 본다. |
 | `make regen` | `Projects/**/*.xcodeproj`와 `Derived`를 지우고 `tuist generate`를 실행한다. |
