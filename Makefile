@@ -110,6 +110,15 @@ default: all
 
 
 # -----------------------------
+# 🔐 AWS에서 비밀 설정 받기
+# -----------------------------
+# AWS Secrets Manager의 poppang/prod/ios를 Projects/App/Secrets.xcconfig에 넣는다.
+# AWS CLI 로그인(aws login)이 필요하다. 값은 출력하지 않고, AWS에 없는 줄(SWAGGER_* 등)은 남긴다.
+.PHONY: secrets
+secrets:
+	@./scripts/fetch-secrets.sh
+
+# -----------------------------
 # 🧱 Tuist 모듈 스캐폴드
 # -----------------------------
 LAYER ?=
